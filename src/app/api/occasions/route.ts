@@ -33,12 +33,8 @@ export async function GET(request: NextRequest) {
 
     const data = await response.json();
 
-    // Return the data array wrapped in ApiResponse format
-    return NextResponse.json({
-      status: true,
-      code: 200,
-      payload: data.payload?.data || data.data || [],
-    });
+    // Pass the backend body through: the occasion filter needs payload.data and payload.metadata
+    return NextResponse.json(data, { status: response.status });
   } catch (error) {
     console.error("occasions proxy error:", error);
 
