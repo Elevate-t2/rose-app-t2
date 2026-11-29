@@ -11,22 +11,6 @@ function toErrorCode(status: number): CartErrorCode {
   return "unknown";
 }
 
-// Reads `message` from an error body without trusting its shape
-async function readErrorMessage(response: Response): Promise<string | undefined> {
-  try {
-    const body: unknown = await response.json();
-
-    if (typeof body === "object" && body !== null && "message" in body) {
-      const { message } = body;
-      if (typeof message === "string" && message.trim()) return message;
-    }
-  } catch {
-    // Empty or non-JSON body: no message to show
-  }
-
-  return undefined;
-}
-
 // Logged-in add to cart. The token stays on the server.
 export async function addToCartAction(input: AddToCartInput): Promise<CartActionResult> {
   const parsed = addToCartSchema.safeParse(input);
@@ -41,7 +25,7 @@ export async function addToCartAction(input: AddToCartInput): Promise<CartAction
   let response: Response;
 
   try {
-    response = await fetch(`${baseUrl}${CART_ENDPOINTS.ADD}`, {
+    response = await fetch(`${baseUrl}${CART_ENDPOINTS.CART}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -54,11 +38,5 @@ export async function addToCartAction(input: AddToCartInput): Promise<CartAction
     return { ok: false, code: "network" };
   }
 
-  if (response.ok) return { ok: true };
-
-  return {
-    ok: false,
-    code: toErrorCode(response.status),
-    message: await readErrorMessage(response),
-  };
+  return response.ok ? { ok: true } : { ok: false, code: toErrorCode(response.status) };
 }

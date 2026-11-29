@@ -53,7 +53,7 @@ function withNewFlag(products: Product[]): Product[] {
 }
 
 export async function fetchBestSellingProducts(limit = 10): Promise<Product[]> {
-    const url = buildUrl("/products", {
+    const url = buildUrl("/api/products", {
         sortBy: "bestSelling",
         sortOrder: "desc",
         limit,
@@ -67,7 +67,7 @@ export async function fetchMostPopularProducts(
     occasionId?: string,
     limit = 12
 ): Promise<Product[]> {
-    const url = buildUrl("/products", {
+    const url = buildUrl("/api/products", {
         sortBy: "mostPopular",
         sortOrder: "desc",
         occasionId,
@@ -82,14 +82,14 @@ export async function fetchMostPopularProducts(
 export async function fetchProductsPage(
     query: Record<string, QueryValue>
 ): Promise<PaginatedPayload<Product>> {
-    const url = buildUrl("/products", query);
+    const url = buildUrl("/api/products", query);
     const payload = await fetchJson<PaginatedPayload<Product>>(url);
 
     return { data: withNewFlag(payload.data), metadata: payload.metadata };
 }
 
 export async function fetchOccasions(limit = 4): Promise<Occasion[]> {
-    const url = buildUrl("/occasions", { limit });
+    const url = buildUrl("/api/occasions", { limit });
     const payload = await fetchJson<PaginatedPayload<Occasion>>(url);
 
     return payload.data;

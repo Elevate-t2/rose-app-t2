@@ -355,13 +355,20 @@
     "metaTitle": "Products",
     "empty": "No products match your filters.",
     "loadError": "We couldn't load products.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "inStock": "{count} in stock"
   },
   "cart": {
+    "add": "Add to cart",
+    "inCart": "In your cart, add one more",
+    "outOfStock": "Out of stock",
     "added": "Added to cart",
     "addError": "Couldn't add to cart. Please try again.",
     "sessionExpired": "Your session has expired. Please log in again.",
-    "storageError": "Your browser blocked saving the cart."
+    "loginTitle": "Log in to add to cart",
+    "loginDescription": "You need an account to save products to your cart.",
+    "loginAction": "Log in",
+    "loginCancel": "Not now"
   },
   "pagination": {
     "label": "Pagination",

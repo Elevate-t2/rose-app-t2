@@ -18,6 +18,8 @@ interface ProductCardProps {
   className?: string;
   /** Overrides the cover frame (e.g. the Products page radius) */
   coverClassName?: string;
+  /** Translated stock text, e.g. "12 in stock" (Products page) */
+  stockLabel?: string;
 }
 
 const HOT_ORDER_THRESHOLD = 20;
@@ -28,6 +30,7 @@ export function ProductCard({
   wishlistSlot,
   className,
   coverClassName,
+  stockLabel,
 }: ProductCardProps) {
   // Translation
   const t = useTranslations("home.product");
@@ -106,7 +109,10 @@ export function ProductCard({
           <h3 className="truncate text-lg font-semibold text-text-primary-strong">
             {product.title}
           </h3>
-          <RatingStars value={product.rating} className="mt-1" />
+          <div className="mt-1 flex items-center gap-2">
+            <RatingStars value={product.rating} />
+            {stockLabel && <span className="text-xs text-text-soft">{stockLabel}</span>}
+          </div>
           <p className="mt-1 flex items-center gap-2 text-sm">
             <span className="font-semibold text-text-primary-strong">
               {Number(pricing.current).toFixed(2)} {t("currency")}

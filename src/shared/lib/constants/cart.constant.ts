@@ -1,3 +1,2 @@
-export const GUEST_CART_STORAGE_KEY = "rose-guest-cart";
-
+// One click on the card's cart button adds one item (same as Product Overview)
 export const DEFAULT_ADD_QUANTITY = 1;

@@ -20,7 +20,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     const occasionId = searchParams.get("occasionId") ?? undefined;
     const limit = searchParams.get("limit") ?? String(DEFAULT_LIMIT);
 
-    const upstream = new URL(`${API_BASE_URL}/products`);
+    const upstream = new URL(`${API_BASE_URL}/api/products`);
     upstream.searchParams.set("sortBy", "mostPopular");
     upstream.searchParams.set("sortOrder", "desc");
     upstream.searchParams.set("limit", limit);

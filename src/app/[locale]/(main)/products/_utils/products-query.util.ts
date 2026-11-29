@@ -28,6 +28,9 @@ const TEXT_FILTER_KEYS: readonly TextFilterKey[] = ["categoryId", "subCategoryId
 const SORT_BY_VALUES = ["title", "price", "rating", "createdAt", "bestSelling", "mostPopular"];
 const SORT_ORDER_VALUES = ["asc", "desc"];
 
+const MIN_RATING = 0;
+const MAX_RATING = 5;
+
 // Stable key order used by serializeProductsQuery
 const QUERY_KEY_ORDER: readonly (keyof ProductsQuery)[] = [
   "page",
@@ -52,13 +55,18 @@ function getTrimmedText(value: string | string[] | undefined): string | undefine
   return trimmed ? trimmed : undefined;
 }
 
-function getNonNegativeNumberText(value: string | string[] | undefined): string | undefined {
+// Keeps the trimmed text only when it is a number in [min, max]
+function getNumberInRange(
+  value: string | string[] | undefined,
+  min: number,
+  max: number
+): string | undefined {
   const trimmed = getTrimmedText(value);
   if (trimmed === undefined) return undefined;
 
   const parsed = Number(trimmed);
 
-  return Number.isFinite(parsed) && parsed >= 0 ? trimmed : undefined;
+  return Number.isFinite(parsed) && parsed >= min && parsed <= max ? trimmed : undefined;
 }
 
 function getPositiveInteger(value: string | string[] | undefined, fallback: number): number {
@@ -70,13 +78,11 @@ function getPositiveInteger(value: string | string[] | undefined, fallback: numb
   return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
 }
 
-export function buildProductsQuery(
-  searchParams: ProductsSearchParams,
-  pageSize: number = PRODUCTS_PAGE_SIZE
-): ProductsQuery {
+export function buildProductsQuery(searchParams: ProductsSearchParams): ProductsQuery {
+  // The page size is fixed by Figma; a `limit` in the URL is ignored
   const query: ProductsQuery = {
     page: getPositiveInteger(searchParams.page, 1),
-    limit: getPositiveInteger(searchParams.limit, pageSize),
+    limit: PRODUCTS_PAGE_SIZE,
   };
 
   // Text filters: first value, trimmed, omitted if empty
@@ -92,10 +98,10 @@ export function buildProductsQuery(
   if (sortBy !== undefined && SORT_BY_VALUES.includes(sortBy)) query.sortBy = sortBy;
   if (sortOrder !== undefined && SORT_ORDER_VALUES.includes(sortOrder)) query.sortOrder = sortOrder;
 
-  // Numeric filters: finite and >= 0, sent as the trimmed original string
-  const minPrice = getNonNegativeNumberText(searchParams.minPrice);
-  const maxPrice = getNonNegativeNumberText(searchParams.maxPrice);
-  const minRating = getNonNegativeNumberText(searchParams.rating);
+  // Numeric filters: out-of-range values are dropped so the API never returns 400
+  const minPrice = getNumberInRange(searchParams.minPrice, 0, Number.MAX_SAFE_INTEGER);
+  const maxPrice = getNumberInRange(searchParams.maxPrice, 0, Number.MAX_SAFE_INTEGER);
+  const minRating = getNumberInRange(searchParams.rating, MIN_RATING, MAX_RATING);
 
   if (minPrice !== undefined) query.minPrice = minPrice;
   if (maxPrice !== undefined) query.maxPrice = maxPrice;
@@ -124,7 +130,7 @@ export function buildFirstPageHref(searchParams: ProductsSearchParams): FirstPag
 
   for (const [key, value] of Object.entries(searchParams)) {
     const firstValue = getFirstValue(value);
-    if (firstValue !== undefined) query[key] = firstValue;
+    if (firstValue !== undefined && key !== "limit") query[key] = firstValue;
   }
 
   query.page = "1";

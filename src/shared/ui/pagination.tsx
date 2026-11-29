@@ -194,6 +194,8 @@ type PaginationControlsProps = {
   totalItems: number
   /** Page size used when `limit` is missing from the URL */
   defaultLimit?: number
+  /** Fixed page size: `limit` is then neither read from nor written to the URL */
+  pageSize?: number
   className?: string
 }
 
@@ -202,6 +204,7 @@ type PaginationControlsProps = {
 function PaginationControls({
   totalItems,
   defaultLimit = DEFAULT_LIMIT,
+  pageSize,
   className,
 }: PaginationControlsProps) {
   // Translation
@@ -214,8 +217,9 @@ function PaginationControls({
 
   // Variables
   const rawPage = searchParams.get("page")
-  const rawLimit = searchParams.get("limit")
-  const limit = toPositiveInt(rawLimit, defaultLimit)
+  const isLimitFixed = pageSize !== undefined
+  const rawLimit = isLimitFixed ? null : searchParams.get("limit")
+  const limit = pageSize ?? toPositiveInt(rawLimit, defaultLimit)
   const totalPages = Math.max(1, Math.ceil(Math.max(0, totalItems) / limit))
   const requestedPage = toPositiveInt(rawPage, FIRST_PAGE)
   const page = Math.min(requestedPage, totalPages)
@@ -231,7 +235,8 @@ function PaginationControls({
   const buildUrl = (targetPage: number) => {
     const params = new URLSearchParams(searchParams.toString())
     params.set("page", String(targetPage))
-    params.set("limit", String(limit))
+    if (isLimitFixed) params.delete("limit")
+    else params.set("limit", String(limit))
     return `${pathname}?${params.toString()}`
   }
 

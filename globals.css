@@ -413,7 +413,6 @@
   --font-arabic: var(--font-tajawal);
 
   /* radius — preserved */
-  --radius-xs: calc(var(--radius) - 8px);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -556,10 +555,9 @@
   body {
     @apply min-h-svh bg-background text-foreground antialiased;
   }
-
   .font-script {
-    font-family: var(--font-pinyon-script);
-  }
+  font-family: var(--font-pinyon-script);
+}
 }
 
 /* ============================================================
@@ -589,7 +587,7 @@
 }
 
 .animate-marquee {
-  animation: marquee 120s linear infinite;
+  animation: marquee 40s linear infinite;
 }
 
 [dir="rtl"] .animate-marquee {

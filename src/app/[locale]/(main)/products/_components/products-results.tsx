@@ -34,7 +34,7 @@ export async function ProductsResults({ query, searchParams, locale }: ProductsR
       <ProductsGrid products={data} />
       <PaginationControls
         totalItems={metadata.total}
-        defaultLimit={PRODUCTS_PAGE_SIZE}
+        pageSize={PRODUCTS_PAGE_SIZE}
         className="mt-10"
       />
     </>
