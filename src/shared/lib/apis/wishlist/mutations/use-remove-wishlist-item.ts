@@ -1,30 +1,30 @@
-
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { removeWishlistItem } from "../wishlist.api";
+import { removeWishlistAction } from "@/shared/lib/actions/wishlist/remove-wishlist.action";
 import { wishlistKeys } from "../wishlist.keys";
 
 export function useRemoveWishlistItem() {
   const queryClient = useQueryClient();
-  const { data: session } = useSession();
+  const t = useTranslations("wishlist");
 
   return useMutation({
-    mutationFn: (id: string) => removeWishlistItem(id, session?.accessToken || ""),
-
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: wishlistKeys.all,
-      });
-
-      toast.success("Item removed from wishlist");
+    mutationFn: async (id: string) => {
+      const result = await removeWishlistAction(id);
+      if (!result.success) {
+        throw new Error(result.error);
+      }
+      return result.data;
     },
-
-    onError: (error: Error) => {
-      toast.error(error.message || "Failed to remove item");
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: wishlistKeys.all });
+      toast.success(t("removedFromWishlist"));
+    },
+    onError: () => {
+      toast.error(t("removeError"));
     },
   });
 }

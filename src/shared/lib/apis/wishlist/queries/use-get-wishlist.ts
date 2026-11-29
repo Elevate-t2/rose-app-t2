@@ -1,19 +1,23 @@
-
 "use client";
 
-import { useSession } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
 
-import { getWishlist } from "../wishlist.api";
+import { getWishlistAction } from "@/shared/lib/actions/wishlist/get-wishlist.action";
+import type { WishlistItem } from "@/shared/lib/types/wishlist/wishlist";
 import { wishlistKeys } from "../wishlist.keys";
 
-export function useGetWishlist() {
-  const { data: session, status } = useSession();
+export function useGetWishlist(initialData?: WishlistItem[]) {
+  const { status } = useSession();
 
   return useQuery({
     queryKey: wishlistKeys.list(),
-    queryFn: () => getWishlist(session!.accessToken!),
-    enabled: status === "authenticated" && !!session?.accessToken,
-    select: (response) => response.payload.wishlistItems,
+    queryFn: async () => {
+      const result = await getWishlistAction();
+      if (!result.success) throw new Error(result.error);
+      return result.data;
+    },
+    enabled: status === "authenticated",
+    initialData,
   });
 }

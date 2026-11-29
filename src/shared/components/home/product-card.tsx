@@ -1,7 +1,10 @@
-import { ShoppingCart } from "lucide-react";
+"use client";
+
+import { Heart, LoaderCircle, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
+import { useWishlist } from "@/shared/lib/apis/wishlist/use-wishlist";
 import { getProductPricing, isOutOfStock } from "@/shared/lib/utils/product";
 import { cn } from "@/shared/lib/utils/tailwindcn.utils";
 import type { Product } from "@/types/product";
@@ -18,11 +21,14 @@ const HOT_ORDER_THRESHOLD = 20;
 export function ProductCard({ product, isNew = false }: ProductCardProps) {
     // Translation
     const t = useTranslations("home.product");
+    const { isInWishlist, isToggling, toggleWishlist } = useWishlist();
 
     // Variables
     const pricing = getProductPricing(product);
     const outOfStock = isOutOfStock(product);
     const isHot = product._count.orderItems >= HOT_ORDER_THRESHOLD;
+    const isWishlisted = isInWishlist(product.id);
+    const isPendingWishlist = isToggling(product.id);
 
     return (
         <article className="group flex flex-col gap-4">
@@ -64,8 +70,25 @@ export function ProductCard({ product, isNew = false }: ProductCardProps) {
 
                 {/* Hover overlay — quick actions */}
                 <div className="product-cover-overlay absolute inset-0 flex items-center justify-center gap-2.5 bg-bg-secondary-saturated/50">
-                    <button type="button" aria-label={t("addToFavorite")} className="transition-transform hover:scale-110">
-                        <Image src="/icons/heart.svg" alt="" aria-hidden="true" width={30} height={30} />
+                    <button
+                        type="button"
+                        aria-label={isWishlisted ? t("removeFromFavorite") : t("addToFavorite")}
+                        aria-pressed={isWishlisted}
+                        disabled={isPendingWishlist}
+                        onClick={() => toggleWishlist(product)}
+                        className="cursor-pointer transition-transform hover:scale-110 disabled:opacity-60"
+                    >
+                        {isPendingWishlist ? (
+                            <span className="grid size-[30px] place-items-center rounded-full bg-bg-plain text-text-primary">
+                                <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+                            </span>
+                        ) : isWishlisted ? (
+                            <span className="grid size-[30px] place-items-center rounded-full bg-bg-plain text-text-primary">
+                                <Heart className="size-4 fill-current" aria-hidden="true" />
+                            </span>
+                        ) : (
+                            <Image src="/icons/heart.svg" alt="" aria-hidden="true" width={30} height={30} />
+                        )}
                     </button>
                     <button type="button" aria-label={t("preview")} className="transition-transform hover:scale-110">
                         <Image src="/icons/eye.svg" alt="" aria-hidden="true" width={30} height={30} />

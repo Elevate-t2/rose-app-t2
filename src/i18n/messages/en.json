@@ -6,6 +6,7 @@
       "outOfStock": "OUT OF STOCK",
       "addToCart": "Add to cart",
       "addToFavorite": "Add to favorite",
+      "removeFromFavorite": "Remove from favorite",
       "preview": "Quick view",
       "currency": "EGP"
     },
@@ -292,7 +293,6 @@
     "createAccount": "Don't have an account?",
     "createOneNow": "Create one now"
   },
-<<<<<<< Updated upstream
   "account": {
     "title": "Account Settings",
     "sidebar": {
@@ -351,7 +351,7 @@
       "badRequest": "The request was rejected. Please check your input and try again.",
       "unknown": "Something went wrong. Please try again."
     }
-=======
+  },
   "wishlist": {
     "title": "Wishlist",
     "itemsCount": "{count, plural, one {# item} other {# items}}",
@@ -374,7 +374,13 @@
     "addedToCart": "Added to cart successfully",
     "needLogin": "Sign in to view your wishlist",
     "needLoginDescription": "Save your favorite items by logging in to your account.",
-    "loginCta": "Sign In"
->>>>>>> Stashed changes
+    "guestNotice": "Sign in to save your wishlist across devices.",
+    "loginCta": "Sign In",
+    "addedToWishlist": "Added to wishlist",
+    "removedFromWishlist": "Item removed from wishlist",
+    "clearedSuccess": "Wishlist cleared successfully",
+    "addError": "Failed to add item to wishlist",
+    "removeError": "Failed to remove item from wishlist",
+    "clearError": "Failed to clear wishlist"
   }
 }

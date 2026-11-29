@@ -6,6 +6,7 @@
       "outOfStock": "نفد المخزون",
       "addToCart": "أضف إلى السلة",
       "addToFavorite": "أضف إلى المفضلة",
+      "removeFromFavorite": "إزالة من المفضلة",
       "preview": "عرض سريع",
       "currency": "ج.م"
     },
@@ -294,7 +295,6 @@
     "requestFailed": "تعذّر إكمال طلبك. يُرجى المحاولة مرة أخرى.",
     "DontHaveAccount": "ألا تملك حساباً بعد؟"
   },
-<<<<<<< Updated upstream
   "account": {
     "title": "إعدادات الحساب",
     "sidebar": {
@@ -353,14 +353,14 @@
       "badRequest": "تم رفض الطلب. راجع البيانات التي أدخلتها وحاول مرة أخرى.",
       "unknown": "حدث خطأ ما. حاول مرة أخرى."
     }
-=======
+  },
   "wishlist": {
     "title": "قائمة المفضلة",
     "itemsCount": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} other {# منتج}}",
     "clear": "مسح المفضلة",
     "inStock": "متوفر في المخزون",
     "outOfStock": "نفد المخزون",
-    "ratings": "({count} تقييم)",
+    "ratings": "{count} تقييم",
     "currency": "ج.م",
     "remove": "حذف من المفضلة",
     "addToCart": "أضف إلى السلة",
@@ -376,7 +376,13 @@
     "addedToCart": "تمت إضافة المنتج إلى السلة بنجاح",
     "needLogin": "سجّل الدخول لعرض قائمة المفضلة",
     "needLoginDescription": "احفظ منتجاتك المفضلة وسهّل الوصول إليها بتسجيل الدخول إلى حسابك.",
-    "loginCta": "تسجيل الدخول"
->>>>>>> Stashed changes
+    "guestNotice": "سجّل الدخول لحفظ قائمة المفضلة على حسابك ومزامنتها.",
+    "loginCta": "تسجيل الدخول",
+    "addedToWishlist": "تمت الإضافة إلى المفضلة",
+    "removedFromWishlist": "تم حذف المنتج من المفضلة",
+    "clearedSuccess": "تم مسح قائمة المفضلة بنجاح",
+    "addError": "فشل إضافة المنتج إلى المفضلة",
+    "removeError": "فشل حذف المنتج من المفضلة",
+    "clearError": "فشل مسح قائمة المفضلة"
   }
 }
