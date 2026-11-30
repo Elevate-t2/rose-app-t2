@@ -11,13 +11,9 @@ import { ProductCard } from "./product-card";
 
 interface ProductCarouselProps {
     products: Product[];
-    linkToProductDetails?: boolean;
 }
 
-export function ProductCarousel({
-    products,
-    linkToProductDetails = false,
-}: ProductCarouselProps) {
+export function ProductCarousel({ products }: ProductCarouselProps) {
     // Translation
     const t = useTranslations("home.carousel");
 
@@ -56,9 +52,6 @@ export function ProductCarousel({
                         <ProductCard
                             product={product}
                             isNew={product.isNew}
-                            detailsHref={
-                                linkToProductDetails ? `/product/${product.id}` : undefined
-                            }
                         />
                     </div>
                 ))}

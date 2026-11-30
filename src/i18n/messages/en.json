@@ -14,6 +14,10 @@
       "addToCart": "Add to cart",
       "addToFavorite": "Add to favorite",
       "preview": "Quick view",
+      "loadingDetails": "Loading product details...",
+      "loadErrorTitle": "Unable to load this product",
+      "loadErrorMessage": "Please check your connection and try again.",
+      "retry": "Retry",
       "currency": "EGP"
     },
     "carousel": {

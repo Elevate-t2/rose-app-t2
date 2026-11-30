@@ -14,6 +14,10 @@
       "addToCart": "أضف إلى السلة",
       "addToFavorite": "أضف إلى المفضلة",
       "preview": "عرض سريع",
+      "loadingDetails": "جارٍ تحميل تفاصيل المنتج...",
+      "loadErrorTitle": "تعذر تحميل هذا المنتج",
+      "loadErrorMessage": "يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة",
       "currency": "ج.م"
     },
     "carousel": {

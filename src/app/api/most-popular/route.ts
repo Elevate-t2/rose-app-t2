@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { buildUrl } from "@/shared/lib/utils/api";
 import { isNewProduct } from "@/shared/lib/utils/product";
 import type { ApiResponse, PaginatedPayload, Product } from "@/types/product";
 
@@ -20,7 +21,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     const occasionId = searchParams.get("occasionId") ?? undefined;
     const limit = searchParams.get("limit") ?? String(DEFAULT_LIMIT);
 
-    const upstream = new URL(`${API_BASE_URL}/products`);
+    const upstream = new URL(buildUrl("/products"));
     upstream.searchParams.set("sortBy", "mostPopular");
     upstream.searchParams.set("sortOrder", "desc");
     upstream.searchParams.set("limit", limit);
