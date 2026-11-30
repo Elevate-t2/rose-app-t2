@@ -7,20 +7,18 @@ export interface ProductPricing {
 }
 
 // Prices arrive as strings; discounts as PERCENT or FIXED off the base price.
-export function getProductPricing(product: {
-    price: string;
-    discountType: string | null;
-    discountValue: string | null;
-}): ProductPricing {
+export function getProductPricing(
+    product: Pick<Product, "price" | "discountValue" | "discountType">
+): ProductPricing {
     const original = Number(product.price) || 0;
     const value = Number(product.discountValue) || 0;
+    const discountType: string | null = product.discountType;
 
-    if (!product.discountType || value <= 0) {
+    if (!discountType || value <= 0) {
         return { current: original, original, hasDiscount: false };
     }
 
-    const isPercent =
-        product.discountType === "PERCENT" || product.discountType === "PERCENTAGE";
+    const isPercent = discountType === "PERCENT" || discountType === "PERCENTAGE";
 
     const current = isPercent
         ? original - (original * value) / 100
@@ -29,7 +27,7 @@ export function getProductPricing(product: {
     return { current: Math.max(current, 0), original, hasDiscount: true };
 }
 
-export function isOutOfStock(product: Product): boolean {
+export function isOutOfStock(product: Pick<Product, "stock">): boolean {
     return product.stock <= 0;
 }
 

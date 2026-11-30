@@ -2,11 +2,7 @@
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import {
-  Pinyon_Script,
-  Sarabun,
-  Tajawal,
-} from "next/font/google";
+import { Pinyon_Script, Sarabun, Tajawal } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import { FAVICON } from "@/../public/assets";

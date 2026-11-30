@@ -1,20 +1,42 @@
 import "server-only";
 
-import { isNewProduct } from "@/shared/lib/utils/product";
+import { isNewProduct, parseGallery } from "@/shared/lib/utils/product";
 import type {
     ApiResponse,
     Occasion,
     PaginatedPayload,
     Product,
+    ProductDetails,
 } from "@/types/product";
 
 // Use internal API routes instead of direct backend calls
 const API_BASE_URL = "";
 
 type QueryValue = string | number | undefined;
+type ProductListItem = Omit<Product, "cover"> & { cover: string | null };
 
-function buildUrl(path: string, query: Record<string, QueryValue> = {}) {
-    const url = new URL(`/api${path}`, "http://localhost:3000");
+const RELATED_PRODUCTS_LIMIT = 12;
+const RELATED_PRODUCTS_FALLBACK_COVER = "/assets/images/logo.png";
+
+export class ApiRequestError extends Error {
+    constructor(
+        public readonly status: number,
+        url: string
+    ) {
+        super(`Request failed (${status}) for ${url}`);
+        this.name = "ApiRequestError";
+    }
+}
+
+export function buildUrl(path: string, query: Record<string, QueryValue> = {}) {
+    if (!API_BASE_URL) {
+        throw new Error("API_URL environment variable is not set");
+    }
+
+    const url = new URL(API_BASE_URL);
+    const basePath = url.pathname.replace(/\/+$/, "").replace(/(?:\/api)+$/i, "");
+    const resourcePath = path.replace(/^(?:\/api)+(?=\/)/i, "");
+    url.pathname = `${basePath}/api${resourcePath}`;
 
     for (const [key, value] of Object.entries(query)) {
         if (value !== undefined && value !== "") url.searchParams.set(key, String(value));
@@ -30,7 +52,7 @@ async function fetchJson<T>(url: string): Promise<T> {
     });
 
     if (!response.ok) {
-        throw new Error(`Request failed (${response.status}) for ${url}`);
+        throw new ApiRequestError(response.status, url);
     }
 
     const body = (await response.json()) as ApiResponse<T>;
@@ -51,6 +73,80 @@ function withNewFlag(products: Product[]): Product[] {
 export async function fetchBestSellingProducts(limit = 10): Promise<Product[]> {
     const url = buildUrl("/best-selling", { limit });
     return await fetchJson<Product[]>(url);
+}
+
+export async function fetchProductById(id: string): Promise<ProductDetails> {
+    const productId = id.trim();
+
+    if (!productId) {
+        throw new Error("Product ID is required");
+    }
+
+    const url = buildUrl(`/products/${encodeURIComponent(productId)}`);
+    const payload = await fetchJson<{ product: ProductDetails }>(url);
+
+    return payload.product;
+}
+
+async function fetchRelatedProductsByFilter(
+    productId: string,
+    filter: { categoryId: string } | { subCategoryId: string }
+): Promise<Product[]> {
+    const url = buildUrl("/products", {
+        page: 1,
+        limit: RELATED_PRODUCTS_LIMIT + 1,
+        ...filter,
+    });
+    const payload = await fetchJson<PaginatedPayload<ProductListItem>>(url);
+    const uniqueProducts = new Map(
+        payload.data
+            .filter((product) => product.id !== productId)
+            .map((product) => [product.id, product] as const)
+    );
+
+    return [...uniqueProducts.values()]
+        .slice(0, RELATED_PRODUCTS_LIMIT)
+        .map((product): Product => ({
+            ...product,
+            cover:
+                product.cover ||
+                parseGallery(product.gallery)[0] ||
+                RELATED_PRODUCTS_FALLBACK_COVER,
+        }));
+}
+
+export async function fetchRelatedProducts({
+    productId,
+    categoryId,
+    subCategoryId,
+}: {
+    productId: string;
+    categoryId: string;
+    subCategoryId: string | null;
+}): Promise<Product[]> {
+    const currentProductId = productId.trim();
+    const normalizedCategoryId = categoryId.trim();
+    const normalizedSubCategoryId = subCategoryId?.trim();
+
+    if (!currentProductId || (!normalizedSubCategoryId && !normalizedCategoryId)) {
+        return [];
+    }
+
+    let relatedProducts: Product[] = [];
+
+    if (normalizedSubCategoryId) {
+        relatedProducts = await fetchRelatedProductsByFilter(currentProductId, {
+            subCategoryId: normalizedSubCategoryId,
+        });
+    }
+
+    if (relatedProducts.length === 0 && normalizedCategoryId) {
+        relatedProducts = await fetchRelatedProductsByFilter(currentProductId, {
+            categoryId: normalizedCategoryId,
+        });
+    }
+
+    return withNewFlag(relatedProducts);
 }
 
 export async function fetchMostPopularProducts(

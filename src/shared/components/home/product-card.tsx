@@ -4,6 +4,7 @@ import { Heart, LoaderCircle, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
+import { Link } from "@/i18n/navigation";
 import { useWishlist } from "@/shared/lib/apis/wishlist/use-wishlist";
 import { getProductPricing, isOutOfStock } from "@/shared/lib/utils/product";
 import { cn } from "@/shared/lib/utils/tailwindcn.utils";
@@ -34,16 +35,18 @@ export function ProductCard({ product, isNew = false }: ProductCardProps) {
         <article className="group flex flex-col gap-4">
             {/* Cover image — fixed height per Figma, radius 16px */}
             <div className="product-cover relative h-68 overflow-hidden rounded-2xl bg-bg-muted">
-                <Image
-                    src={product.cover}
-                    alt={product.title}
-                    fill
-                    sizes="(max-width: 640px) 82vw, (max-width: 1024px) 45vw, 30vw"
-                    className={cn(
-                        "product-cover-img object-cover transition-transform duration-300",
-                        outOfStock && "opacity-80"
-                    )}
-                />
+                <Link href={`/product/${product.id}`} className="absolute inset-0 block">
+                    <Image
+                        src={product.cover}
+                        alt={product.title}
+                        fill
+                        sizes="(max-width: 640px) 82vw, (max-width: 1024px) 45vw, 30vw"
+                        className={cn(
+                            "product-cover-img object-cover transition-transform duration-300",
+                            outOfStock && "opacity-80"
+                        )}
+                    />
+                </Link>
 
                 {/* Badges — top corners */}
                 <div className="pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between">
@@ -69,14 +72,14 @@ export function ProductCard({ product, isNew = false }: ProductCardProps) {
                 </div>
 
                 {/* Hover overlay — quick actions */}
-                <div className="product-cover-overlay absolute inset-0 flex items-center justify-center gap-2.5 bg-bg-secondary-saturated/50">
+                <div className="product-cover-overlay pointer-events-none absolute inset-0 flex items-center justify-center gap-2.5 bg-bg-secondary-saturated/50">
                     <button
                         type="button"
                         aria-label={isWishlisted ? t("removeFromFavorite") : t("addToFavorite")}
                         aria-pressed={isWishlisted}
                         disabled={isPendingWishlist}
                         onClick={() => toggleWishlist(product)}
-                        className="cursor-pointer transition-transform hover:scale-110 disabled:opacity-60"
+                        className="pointer-events-auto cursor-pointer transition-transform hover:scale-110 disabled:opacity-60"
                     >
                         {isPendingWishlist ? (
                             <span className="grid size-[30px] place-items-center rounded-full bg-bg-plain text-text-primary">
@@ -90,7 +93,7 @@ export function ProductCard({ product, isNew = false }: ProductCardProps) {
                             <Image src="/icons/heart.svg" alt="" aria-hidden="true" width={30} height={30} />
                         )}
                     </button>
-                    <button type="button" aria-label={t("preview")} className="transition-transform hover:scale-110">
+                    <button type="button" aria-label={t("preview")} className="pointer-events-auto transition-transform hover:scale-110">
                         <Image src="/icons/eye.svg" alt="" aria-hidden="true" width={30} height={30} />
                     </button>
                 </div>
@@ -99,7 +102,9 @@ export function ProductCard({ product, isNew = false }: ProductCardProps) {
             {/* Info row */}
             <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-lg font-semibold text-text-primary-strong">{product.title}</h3>
+                    <h3 className="truncate text-lg font-semibold text-text-primary-strong">
+                        <Link href={`/product/${product.id}`}>{product.title}</Link>
+                    </h3>
                     <RatingStars value={product.rating} className="mt-1" />
                     <p className="mt-1 flex items-center gap-2 text-sm">
                         <span className="font-semibold text-text-primary-strong">
