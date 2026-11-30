@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+import { useId } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 import { Button } from "@/shared/ui/button";
@@ -21,6 +22,9 @@ export function ReviewForm({ productId }: ReviewFormProps) {
 
   // Mutation
   const { mutate, isPending } = useAddReviewMutation();
+
+  // Id that links the rating error message to the rating group
+  const ratingErrorId = useId();
 
   // Form & validation
   const {
@@ -47,15 +51,24 @@ export function ReviewForm({ productId }: ReviewFormProps) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <div className="space-y-1">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-sm font-medium text-text-plain">{t("yourRating")}</span>
+          <span aria-hidden="true" className="text-sm font-medium text-text-plain">
+            {t("yourRating")}
+          </span>
           <Controller
             name="rating"
             control={control}
-            render={({ field }) => <RatingInput value={field.value} onChange={field.onChange} />}
+            render={({ field }) => (
+              <RatingInput
+                value={field.value}
+                onChange={field.onChange}
+                invalid={!!errors.rating}
+                errorId={errors.rating ? ratingErrorId : undefined}
+              />
+            )}
           />
         </div>
         {errors.rating && (
-          <p role="alert" className="text-sm text-text-danger">
+          <p id={ratingErrorId} role="alert" className="text-sm text-text-danger">
             {errorText(errors.rating.message)}
           </p>
         )}

@@ -36,7 +36,13 @@ export async function ProductReviews({ productId, rating, ratings }: ProductRevi
 
       <div className="grid gap-8 md:grid-cols-[3fr_auto_2fr]">
         {result.ok ? (
-          <ReviewsList reviews={result.payload.data} />
+          // key = total reviews: after a new review the list starts again from page 1
+          <ReviewsList
+            key={result.payload.metadata.total}
+            productId={productId}
+            initialReviews={result.payload.data}
+            totalPages={result.payload.metadata.totalPages}
+          />
         ) : (
           <p role="alert" className="py-8 text-center text-sm text-text-danger">
             {t("loadError")}
