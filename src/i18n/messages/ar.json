@@ -368,6 +368,29 @@
       "unknown": "حدث خطأ ما. حاول مرة أخرى."
     }
   },
+  "reviews": {
+    "title": "تقييمات المنتج",
+    "generalRating": "التقييم العام:",
+    "ratingsCount": "{count, plural, one {(# تقييم)} two {(# تقييمان)} few {(# تقييمات)} many {(# تقييمًا)} other {(# تقييم)}}",
+    "empty": "لا توجد تقييمات بعد. كن أول من يشارك رأيه.",
+    "loadError": "تعذّر تحميل التقييمات. حاول مرة أخرى لاحقًا.",
+    "loading": "جارٍ تحميل التقييمات...",
+    "yourRating": "تقييمك:",
+    "starsLabel": "{count, plural, one {نجمة} two {نجمتان} few {# نجوم} many {# نجمة} other {# نجمة}}",
+    "loadMore": "عرض المزيد من التقييمات",
+    "loadMoreError": "تعذّر تحميل المزيد من التقييمات. حاول مرة أخرى.",
+    "titleLabel": "العنوان",
+    "titlePlaceholder": "أدخل عنوان التقييم",
+    "reviewLabel": "التقييم",
+    "reviewPlaceholder": "ما رأيك في هذا المنتج؟",
+    "submit": "إضافة تقييم",
+    "addSuccess": "تمت إضافة تقييمك",
+    "loginToReview": "يرجى تسجيل الدخول لتتمكن من تقييم المنتج",
+    "validation": {
+      "required": "هذا الحقل مطلوب",
+      "ratingRequired": "يرجى اختيار تقييم"
+    }
+  },
   "wishlist": {
     "title": "قائمة المفضلة",
     "itemsCount": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} other {# منتج}}",

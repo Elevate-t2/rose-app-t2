@@ -9,8 +9,8 @@ import type {
     ProductDetails,
 } from "@/types/product";
 
-// Use internal API routes instead of direct backend calls
-const API_BASE_URL = "";
+// Server-only API host. Never exposed to the browser.
+const API_BASE_URL = process.env.API_URL;
 
 type QueryValue = string | number | undefined;
 type ProductListItem = Omit<Product, "cover"> & { cover: string | null };
