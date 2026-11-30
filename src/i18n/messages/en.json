@@ -13,7 +13,12 @@
       "selectImage": "Select image {number}",
       "addToCart": "Add to cart",
       "addToFavorite": "Add to favorite",
+      "removeFromFavorite": "Remove from favorite",
       "preview": "Quick view",
+      "loadingDetails": "Loading product details...",
+      "loadErrorTitle": "Unable to load this product",
+      "loadErrorMessage": "Please check your connection and try again.",
+      "retry": "Retry",
       "currency": "EGP"
     },
     "carousel": {
@@ -383,5 +388,36 @@
       "required": "This field is required",
       "ratingRequired": "Please choose a rating"
     }
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "itemsCount": "{count, plural, one {# item} other {# items}}",
+    "clear": "Clear Wishlist",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "ratings": "{count} ratings",
+    "currency": "EGP",
+    "remove": "Remove from wishlist",
+    "addToCart": "Add to Cart",
+    "exploreSimilar": "Explore Similar Products",
+    "continueShopping": "Continue Shopping",
+    "clearConfirm": "Are you sure you want to clear your Wishlist?",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "empty": "Your wishlist is empty",
+    "emptyDescription": "Explore our collection and add your favorite items to your wishlist.",
+    "error": "Failed to load wishlist. Please try again.",
+    "retry": "Try Again",
+    "addedToCart": "Added to cart successfully",
+    "needLogin": "Sign in to view your wishlist",
+    "needLoginDescription": "Save your favorite items by logging in to your account.",
+    "guestNotice": "Sign in to save your wishlist across devices.",
+    "loginCta": "Sign In",
+    "addedToWishlist": "Added to wishlist",
+    "removedFromWishlist": "Item removed from wishlist",
+    "clearedSuccess": "Wishlist cleared successfully",
+    "addError": "Failed to add item to wishlist",
+    "removeError": "Failed to remove item from wishlist",
+    "clearError": "Failed to clear wishlist"
   }
 }

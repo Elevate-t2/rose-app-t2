@@ -97,7 +97,10 @@ export default function ProductImageGallery({ product }: ProductImageGalleryProp
             onClick={() => setSelectedImageSource(image)}
             className={cn(
               "relative size-20 shrink-0 overflow-hidden rounded-lg border-2 bg-bg-muted",
-              selectedImage === image ? "border-border-primary" : "border-border-soft"
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              selectedImage === image
+                ? "border-border-primary"
+                : "border-border-soft hover:border-border-primary"
             )}
           >
             <Image

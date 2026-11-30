@@ -61,7 +61,7 @@ export default async function ProductInformation({ product }: ProductInformation
         >
           <Heart aria-hidden="true" />
         </Button>
-        <Button type="button" variant="destructive" disabled={outOfStock} className="h-14 flex-1 rounded-xl">
+        <Button type="button" variant="primary" disabled={outOfStock} className="h-14 flex-1 rounded-xl">
           <ShoppingCart aria-hidden="true" />
           {t("addToCart")}
         </Button>

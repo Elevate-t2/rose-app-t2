@@ -9,8 +9,8 @@ import type {
     ProductDetails,
 } from "@/types/product";
 
-// Server-only API host. Never exposed to the browser.
-const API_BASE_URL = process.env.API_URL;
+// Use internal API routes instead of direct backend calls
+const API_BASE_URL = "";
 
 type QueryValue = string | number | undefined;
 type ProductListItem = Omit<Product, "cover"> & { cover: string | null };
@@ -28,12 +28,15 @@ export class ApiRequestError extends Error {
     }
 }
 
-function buildUrl(path: string, query: Record<string, QueryValue> = {}) {
+export function buildUrl(path: string, query: Record<string, QueryValue> = {}) {
     if (!API_BASE_URL) {
         throw new Error("API_URL environment variable is not set");
     }
 
-    const url = new URL(`${API_BASE_URL}/api${path}`);
+    const url = new URL(API_BASE_URL);
+    const basePath = url.pathname.replace(/\/+$/, "").replace(/(?:\/api)+$/i, "");
+    const resourcePath = path.replace(/^(?:\/api)+(?=\/)/i, "");
+    url.pathname = `${basePath}/api${resourcePath}`;
 
     for (const [key, value] of Object.entries(query)) {
         if (value !== undefined && value !== "") url.searchParams.set(key, String(value));
@@ -68,14 +71,8 @@ function withNewFlag(products: Product[]): Product[] {
 }
 
 export async function fetchBestSellingProducts(limit = 10): Promise<Product[]> {
-    const url = buildUrl("/products", {
-        sortBy: "bestSelling",
-        sortOrder: "desc",
-        limit,
-    });
-    const payload = await fetchJson<PaginatedPayload<Product>>(url);
-
-    return withNewFlag(payload.data);
+    const url = buildUrl("/best-selling", { limit });
+    return await fetchJson<Product[]>(url);
 }
 
 export async function fetchProductById(id: string): Promise<ProductDetails> {
@@ -91,6 +88,33 @@ export async function fetchProductById(id: string): Promise<ProductDetails> {
     return payload.product;
 }
 
+async function fetchRelatedProductsByFilter(
+    productId: string,
+    filter: { categoryId: string } | { subCategoryId: string }
+): Promise<Product[]> {
+    const url = buildUrl("/products", {
+        page: 1,
+        limit: RELATED_PRODUCTS_LIMIT + 1,
+        ...filter,
+    });
+    const payload = await fetchJson<PaginatedPayload<ProductListItem>>(url);
+    const uniqueProducts = new Map(
+        payload.data
+            .filter((product) => product.id !== productId)
+            .map((product) => [product.id, product] as const)
+    );
+
+    return [...uniqueProducts.values()]
+        .slice(0, RELATED_PRODUCTS_LIMIT)
+        .map((product): Product => ({
+            ...product,
+            cover:
+                product.cover ||
+                parseGallery(product.gallery)[0] ||
+                RELATED_PRODUCTS_FALLBACK_COVER,
+        }));
+}
+
 export async function fetchRelatedProducts({
     productId,
     categoryId,
@@ -101,29 +125,26 @@ export async function fetchRelatedProducts({
     subCategoryId: string | null;
 }): Promise<Product[]> {
     const currentProductId = productId.trim();
-    const categoryFilterId = subCategoryId?.trim() || categoryId.trim();
+    const normalizedCategoryId = categoryId.trim();
+    const normalizedSubCategoryId = subCategoryId?.trim();
 
-    if (!currentProductId || !categoryFilterId) return [];
+    if (!currentProductId || (!normalizedSubCategoryId && !normalizedCategoryId)) {
+        return [];
+    }
 
-    const categoryFilter = subCategoryId?.trim()
-        ? { subCategoryId: categoryFilterId }
-        : { categoryId: categoryFilterId };
-    const url = buildUrl("/products", {
-        page: 1,
-        limit: RELATED_PRODUCTS_LIMIT + 1,
-        ...categoryFilter,
-    });
-    const payload = await fetchJson<PaginatedPayload<ProductListItem>>(url);
-    const relatedProducts = payload.data
-        .filter((product) => product.id !== currentProductId)
-        .slice(0, RELATED_PRODUCTS_LIMIT)
-        .map((product): Product => ({
-            ...product,
-            cover:
-                product.cover ||
-                parseGallery(product.gallery)[0] ||
-                RELATED_PRODUCTS_FALLBACK_COVER,
-        }));
+    let relatedProducts: Product[] = [];
+
+    if (normalizedSubCategoryId) {
+        relatedProducts = await fetchRelatedProductsByFilter(currentProductId, {
+            subCategoryId: normalizedSubCategoryId,
+        });
+    }
+
+    if (relatedProducts.length === 0 && normalizedCategoryId) {
+        relatedProducts = await fetchRelatedProductsByFilter(currentProductId, {
+            categoryId: normalizedCategoryId,
+        });
+    }
 
     return withNewFlag(relatedProducts);
 }
@@ -132,20 +153,11 @@ export async function fetchMostPopularProducts(
     occasionId?: string,
     limit = 12
 ): Promise<Product[]> {
-    const url = buildUrl("/products", {
-        sortBy: "mostPopular",
-        sortOrder: "desc",
-        occasionId,
-        limit,
-    });
-    const payload = await fetchJson<PaginatedPayload<Product>>(url);
-
-    return withNewFlag(payload.data);
+    const url = buildUrl("/most-popular", { occasionId, limit });
+    return await fetchJson<Product[]>(url);
 }
 
 export async function fetchOccasions(limit = 4): Promise<Occasion[]> {
     const url = buildUrl("/occasions", { limit });
-    const payload = await fetchJson<PaginatedPayload<Occasion>>(url);
-
-    return payload.data;
+    return await fetchJson<Occasion[]>(url);
 }
