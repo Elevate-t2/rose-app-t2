@@ -1,16 +1,15 @@
+
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-
+import { setRequestLocale } from "next-intl/server";
 import { Pinyon_Script, Sarabun, Tajawal } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import { FAVICON } from "@/../public/assets";
 import { routing } from "@/i18n/routing";
-
 import { AppProviders } from "../../shared/providers/app-providers";
 
 import "../../../globals.css";
-import { setRequestLocale } from "next-intl/server";
 
 const sarabun = Sarabun({
   subsets: ["latin"],
@@ -24,10 +23,6 @@ const tajawal = Tajawal({
   variable: "--font-tajawal",
 });
 
-// Font stack configuration:
-// - English pages: Poppins (primary) → Cairo (fallback for Arabic text)
-// - Arabic pages: Cairo (primary) → Poppins (fallback for Latin text)
-// This ensures proper rendering of mixed-language content
 const pinyonScript = Pinyon_Script({
   subsets: ["latin"],
   weight: "400",
@@ -46,7 +41,10 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
+export default async function LocaleLayout({
+  children,
+  params,
+}: LayoutProps<"/[locale]">) {
   const { locale } = await params;
 
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -66,7 +64,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body className={fontClass}>
         <NextIntlClientProvider>
           <AppProviders>
-            <main className="min-h-screen">{children}</main>
+            {children}
           </AppProviders>
         </NextIntlClientProvider>
       </body>

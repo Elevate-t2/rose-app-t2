@@ -12,15 +12,17 @@ export function getProductPricing(
 ): ProductPricing {
     const original = Number(product.price) || 0;
     const value = Number(product.discountValue) || 0;
+    const discountType: string | null = product.discountType;
 
-    if (!product.discountType || value <= 0) {
+    if (!discountType || value <= 0) {
         return { current: original, original, hasDiscount: false };
     }
 
-    const current =
-        product.discountType === "PERCENT"
-            ? original - (original * value) / 100
-            : original - value;
+    const isPercent = discountType === "PERCENT" || discountType === "PERCENTAGE";
+
+    const current = isPercent
+        ? original - (original * value) / 100
+        : original - value;
 
     return { current: Math.max(current, 0), original, hasDiscount: true };
 }
