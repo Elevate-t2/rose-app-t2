@@ -1,10 +1,12 @@
 "use client";
 
-import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
+import { addWishlistAction } from "@/shared/lib/actions/wishlist/add-wishlist.action";
 import type {
   WishlistItem,
   WishlistProduct,
@@ -21,6 +23,9 @@ import { useAddWishlistItem } from "./mutations/use-add-wishlist-item";
 import { useClearWishlist } from "./mutations/use-clear-wishlist";
 import { useRemoveWishlistItem } from "./mutations/use-remove-wishlist-item";
 import { useGetWishlist } from "./queries/use-get-wishlist";
+import { wishlistKeys } from "./wishlist.keys";
+
+let isSyncingGuestWishlist = false;
 
 interface UseWishlistOptions {
   initialItems?: WishlistItem[];
@@ -29,6 +34,7 @@ interface UseWishlistOptions {
 
 export function useWishlist(options?: UseWishlistOptions) {
   const t = useTranslations("wishlist");
+  const queryClient = useQueryClient();
   const { status } = useSession();
   const [removingIds, setRemovingIds] = useState<Record<string, boolean>>({});
   const [togglingIds, setTogglingIds] = useState<Record<string, boolean>>({});
@@ -54,6 +60,40 @@ export function useWishlist(options?: UseWishlistOptions) {
     getGuestWishlistSnapshot,
     getGuestWishlistServerSnapshot
   );
+
+  // Merge guest wishlist items into the authenticated user's account on login
+  useEffect(() => {
+    if (
+      status !== "authenticated" ||
+      !query.isSuccess ||
+      guestItems.length === 0 ||
+      isSyncingGuestWishlist
+    ) {
+      return;
+    }
+
+    isSyncingGuestWishlist = true;
+    const serverProductIds = new Set(query.data.map((item) => item.productId));
+    const missingItems = guestItems.filter(
+      (item) => !serverProductIds.has(item.productId)
+    );
+
+    Promise.allSettled(
+      missingItems.map((item) => addWishlistAction(item.productId))
+    )
+      .then((results) => {
+        const allSucceeded = results.every(
+          (res) => res.status === "fulfilled" && res.value.success
+        );
+        if (allSucceeded) {
+          clearGuestWishlist();
+        }
+        return queryClient.invalidateQueries({ queryKey: wishlistKeys.all });
+      })
+      .finally(() => {
+        isSyncingGuestWishlist = false;
+      });
+  }, [guestItems, query.data, query.isSuccess, queryClient, status]);
 
   const items = useMemo(
     () => (isAuthenticated ? (query.data ?? []) : isGuest ? guestItems : []),

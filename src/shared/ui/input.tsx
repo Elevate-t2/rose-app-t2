@@ -403,7 +403,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const shared: SharedProps = {
       id: inputId,
       disabled,
-      "aria-invalid": error ? true : undefined,
+      "aria-invalid": error ? true : props["aria-invalid"],
       "aria-describedby": messageId,
     };
 

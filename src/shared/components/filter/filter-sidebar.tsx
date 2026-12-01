@@ -9,14 +9,16 @@ import { RatingFilter } from "./rating-filter";
 import { PriceFilter } from "./price-filter";
 
 import { Button } from "@/shared/ui/button";
-import type {
-
-  ProductFilters,
+import {
+  DEFAULT_MAX_PRICE,
+  DEFAULT_MIN_PRICE,
+  type ProductFilters,
 } from "@/shared/lib/types/product-filter/product-filter";
 import { PriceRange } from "@/shared/lib/types/product-filter/categories";
 
 type FiltersSidebarProps = {
   filters: ProductFilters;
+  resetKey?: number;
   onCategoryChange: (value: string | null) => void;
   onOccasionChange: (value: string | null) => void;
   onRatingChange: (value: number | null) => void;
@@ -26,6 +28,7 @@ type FiltersSidebarProps = {
 
 export function FiltersSidebar({
   filters,
+  resetKey,
   onCategoryChange,
   onOccasionChange,
   onRatingChange,
@@ -38,8 +41,8 @@ export function FiltersSidebar({
     filters.categoryId !== null ||
     filters.occasionId !== null ||
     filters.rating !== null ||
-    filters.minPrice !== 0 ||
-    filters.maxPrice !== 1_000_000;
+    filters.minPrice !== DEFAULT_MIN_PRICE ||
+    filters.maxPrice !== DEFAULT_MAX_PRICE;
 
   return (
     <aside className="w-full space-y-4">
@@ -50,6 +53,7 @@ export function FiltersSidebar({
       <RatingFilter value={filters.rating} onChange={onRatingChange} />
 
       <PriceFilter
+        key={resetKey}
         minPrice={filters.minPrice}
         maxPrice={filters.maxPrice}
         onPriceChange={onPriceChange}

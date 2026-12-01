@@ -22,5 +22,6 @@ export async function getMostPopularProducts(
         throw new Error("Failed to fetch most popular products");
     }
 
-    return response.json();
+    const body = (await response.json()) as Product[] | { payload?: Product[] };
+    return Array.isArray(body) ? body : (body.payload ?? []);
 }
