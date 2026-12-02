@@ -27,7 +27,7 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
   } = useOccasions();
 
   const occasions = useMemo(() => {
-    return data?.pages.flatMap((page) => page.payload.data) ?? [];
+    return data?.pages.flatMap((page) => page.payload?.data ?? []) ?? [];
   }, [data]);
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
           fetchNextPage();
         }
       },
-      { threshold: 1 }
+      { threshold: 0.1 }
     );
 
     observer.observe(target);

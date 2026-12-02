@@ -6,15 +6,16 @@ import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
+import {
+  DEFAULT_MAX_PRICE,
+  DEFAULT_MIN_PRICE,
+} from "@/shared/lib/types/product-filter/product-filter";
 
 type PriceRange = { minPrice: number; maxPrice: number };
 
 type PriceFilterProps = PriceRange & {
   onPriceChange: (range: PriceRange) => void;
 };
-
-const DEFAULT_MIN_PRICE = 0;
-const DEFAULT_MAX_PRICE = 1_000_000;
 
 function toDisplay(value: number, defaultValue: number) {
   return value === defaultValue ? "" : String(value);
@@ -48,7 +49,7 @@ export function PriceFilter({
 
   const isMinInvalid = parsedMin < 0 || Number.isNaN(parsedMin);
   const isMaxInvalid = parsedMax < 0 || Number.isNaN(parsedMax);
-  const isRangeInvalid = !isMinInvalid && !isMaxInvalid && parsedMin >= parsedMax;
+  const isRangeInvalid = !isMinInvalid && !isMaxInvalid && parsedMin > parsedMax;
   const isInvalid = isMinInvalid || isMaxInvalid || isRangeInvalid;
 
   const isPriceChanged = from !== "" || to !== "";
@@ -60,7 +61,7 @@ export function PriceFilter({
     const min = nextFrom === "" ? DEFAULT_MIN_PRICE : Number(nextFrom);
     const max = nextTo === "" ? DEFAULT_MAX_PRICE : Number(nextTo);
 
-    if (Number.isNaN(min) || Number.isNaN(max) || min < 0 || max < 0 || min >= max) {
+    if (Number.isNaN(min) || Number.isNaN(max) || min < 0 || max < 0 || min > max) {
       return;
     }
 

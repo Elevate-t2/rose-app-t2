@@ -13,7 +13,6 @@ import { WishlistItemRow } from "./wishlist-item-row";
 import {
   WishlistEmptyState,
   WishlistErrorState,
-  WishlistGuestState,
   WishlistLoadingSkeleton,
 } from "./wishlist-states";
 
@@ -40,7 +39,6 @@ export function WishlistView({
     items,
     isLoading,
     isError,
-    isGuest,
     isClearing,
     isRemoving,
     refetch,
@@ -53,14 +51,11 @@ export function WishlistView({
 
   // Variables
   const showList = !isLoading && !isError && items.length > 0;
-  const showEmpty = !isLoading && !isError && !isGuest && items.length === 0;
-  const showGuestLogin =
-    !isLoading && !isError && isGuest && items.length === 0;
-  const showCount = !isLoading && !isError && (!isGuest || items.length > 0);
+  const showEmpty = !isLoading && !isError && items.length === 0;
+  const showCount = !isLoading && !isError;
 
   // Functions
   const goToProducts = () => router.push("/product");
-  const goToLogin = () => router.push("/login");
   const handleClear = () => clearAll(() => setConfirmOpen(false));
 
   return (
@@ -93,28 +88,7 @@ export function WishlistView({
         )}
       </div>
 
-      {showList && isGuest && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-soft bg-bg-muted px-4 py-3">
-          <p className="text-sm text-text-soft">{t("guestNotice")}</p>
-          <Button
-            variant="primary"
-            size="sm"
-            className="rounded-lg bg-bg-primary text-text-inverse hover:bg-bg-primary-saturated"
-            onClick={goToLogin}
-          >
-            {t("loginCta")}
-          </Button>
-        </div>
-      )}
-
       {isLoading && <WishlistLoadingSkeleton />}
-
-      {showGuestLogin && (
-        <WishlistGuestState
-          onLogin={goToLogin}
-          onContinueShopping={goToProducts}
-        />
-      )}
 
       {isError && <WishlistErrorState onRetry={() => refetch()} />}
 

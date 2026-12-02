@@ -1,3 +1,4 @@
+
 import "server-only";
 
 import { isNewProduct, parseGallery } from "@/shared/lib/utils/product";
@@ -28,7 +29,10 @@ export class ApiRequestError extends Error {
     }
 }
 
-export function buildUrl(path: string, query: Record<string, QueryValue> = {}) {
+export function buildUrl(
+    path: string,
+    query: Record<string, QueryValue> = {}
+): string {
     if (!API_BASE_URL) {
         throw new Error("API_URL environment variable is not set");
     }
@@ -36,10 +40,13 @@ export function buildUrl(path: string, query: Record<string, QueryValue> = {}) {
     const url = new URL(API_BASE_URL);
     const basePath = url.pathname.replace(/\/+$/, "").replace(/(?:\/api)+$/i, "");
     const resourcePath = path.replace(/^(?:\/api)+(?=\/)/i, "");
+
     url.pathname = `${basePath}/api${resourcePath}`;
 
     for (const [key, value] of Object.entries(query)) {
-        if (value !== undefined && value !== "") url.searchParams.set(key, String(value));
+        if (value !== undefined && value !== "") {
+            url.searchParams.set(key, String(value));
+        }
     }
 
     return url.toString();
@@ -57,22 +64,41 @@ async function fetchJson<T>(url: string): Promise<T> {
 
     const body = (await response.json()) as ApiResponse<T>;
 
+    if (body.status === false) {
+        throw new Error(body.message || `Request failed for ${url}`);
+    }
+
     return body.payload;
 }
 
-// Tags each product with a server-computed "isNew" flag so components never
-// call Date.now() during render (which breaks purity and hydration).
+// Tags each product with a server-computed "isNew" flag.
 function withNewFlag(products: Product[]): Product[] {
     const nowMs = Date.now();
+
     return products.map((product) => ({
         ...product,
         isNew: isNewProduct(product.createdAt, nowMs),
     }));
 }
 
+async function fetchProducts(
+    sortBy: "bestSelling" | "mostPopular",
+    query: Record<string, QueryValue>
+): Promise<Product[]> {
+    const url = buildUrl("/api/products", {
+        sortBy,
+        sortOrder: "desc",
+        ...query,
+    });
+
+    const payload = await fetchJson<PaginatedPayload<Product> | Product[]>(url);
+    const products = Array.isArray(payload) ? payload : (payload.data ?? []);
+
+    return withNewFlag(products);
+}
+
 export async function fetchBestSellingProducts(limit = 10): Promise<Product[]> {
-    const url = buildUrl("/best-selling", { limit });
-    return await fetchJson<Product[]>(url);
+    return fetchProducts("bestSelling", { limit });
 }
 
 export async function fetchProductById(id: string): Promise<ProductDetails> {
@@ -97,7 +123,9 @@ async function fetchRelatedProductsByFilter(
         limit: RELATED_PRODUCTS_LIMIT + 1,
         ...filter,
     });
+
     const payload = await fetchJson<PaginatedPayload<ProductListItem>>(url);
+
     const uniqueProducts = new Map(
         payload.data
             .filter((product) => product.id !== productId)
@@ -153,11 +181,22 @@ export async function fetchMostPopularProducts(
     occasionId?: string,
     limit = 12
 ): Promise<Product[]> {
-    const url = buildUrl("/most-popular", { occasionId, limit });
-    return await fetchJson<Product[]>(url);
+    return fetchProducts("mostPopular", { occasionId, limit });
 }
 
 export async function fetchOccasions(limit = 4): Promise<Occasion[]> {
-    const url = buildUrl("/occasions", { limit });
-    return await fetchJson<Occasion[]>(url);
+    const url = buildUrl("/api/occasions", { limit });
+    const payload = await fetchJson<PaginatedPayload<Occasion> | Occasion[]>(url);
+
+    return Array.isArray(payload) ? payload : (payload.data ?? []);
+}
+
+export async function fetchCatalogProducts(
+    query: Record<string, QueryValue> = {}
+): Promise<Product[]> {
+    const url = buildUrl("/api/products", { limit: 20, ...query });
+    const payload = await fetchJson<PaginatedPayload<Product> | Product[]>(url);
+    const products = Array.isArray(payload) ? payload : (payload.data ?? []);
+
+    return withNewFlag(products);
 }
