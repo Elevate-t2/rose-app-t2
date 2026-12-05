@@ -22,7 +22,7 @@ export function CartButton() {
 
       {/* Number of unique products in the cart */}
       {itemsCount > 0 && (
-        <span className="absolute -end-2 -top-2 grid min-w-5 place-items-center rounded-full bg-bg-primary-fixed px-1 text-xs leading-5 font-semibold text-text-inverse">
+        <span className="absolute -end-2 -top-2 grid min-w-5 place-items-center rounded-full bg-bg-primary-fixed px-1 text-xs leading-5 font-semibold text-text-on-primary-fixed">
           {itemsCount}
         </span>
       )}

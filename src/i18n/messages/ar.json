@@ -4,9 +4,21 @@
       "new": "جديد",
       "hot": "الأكثر رواجًا",
       "outOfStock": "نفد المخزون",
+      "inStock": "متوفر في المخزون",
+      "description": "الوصف",
+      "ratingCount": "عدد التقييمات: {count}",
+      "ratingValue": "التقييم: {rating}/5",
+      "ratingCountDisplay": "({count} تقييم)",
+      "stockQuantity": "متبقي {count} في المخزون",
+      "selectImage": "اختيار الصورة {number}",
       "addToCart": "أضف إلى السلة",
       "addToFavorite": "أضف إلى المفضلة",
+      "removeFromFavorite": "إزالة من المفضلة",
       "preview": "عرض سريع",
+      "loadingDetails": "جارٍ تحميل تفاصيل المنتج...",
+      "loadErrorTitle": "تعذر تحميل هذا المنتج",
+      "loadErrorMessage": "يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة",
       "currency": "ج.م"
     },
     "carousel": {
@@ -26,6 +38,9 @@
       "title": "الأكثر شهرة",
       "viewMore": "عرض المزيد",
       "empty": "لا توجد منتجات متاحة لهذه الفئة بعد."
+    },
+    "relatedProducts": {
+      "title": "منتجات ذات صلة"
     },
     "gallery": {
       "eyebrow": "المعرض",
@@ -381,13 +396,36 @@
     "page": "الذهاب إلى الصفحة {page}",
     "morePages": "صفحات أخرى"
   },
+  "reviews": {
+    "title": "تقييمات المنتج",
+    "generalRating": "التقييم العام:",
+    "ratingsCount": "{count, plural, one {(# تقييم)} two {(# تقييمان)} few {(# تقييمات)} many {(# تقييمًا)} other {(# تقييم)}}",
+    "empty": "لا توجد تقييمات بعد. كن أول من يشارك رأيه.",
+    "loadError": "تعذّر تحميل التقييمات. حاول مرة أخرى لاحقًا.",
+    "loading": "جارٍ تحميل التقييمات...",
+    "yourRating": "تقييمك:",
+    "starsLabel": "{count, plural, one {نجمة} two {نجمتان} few {# نجوم} many {# نجمة} other {# نجمة}}",
+    "loadMore": "عرض المزيد من التقييمات",
+    "loadMoreError": "تعذّر تحميل المزيد من التقييمات. حاول مرة أخرى.",
+    "titleLabel": "العنوان",
+    "titlePlaceholder": "أدخل عنوان التقييم",
+    "reviewLabel": "التقييم",
+    "reviewPlaceholder": "ما رأيك في هذا المنتج؟",
+    "submit": "إضافة تقييم",
+    "addSuccess": "تمت إضافة تقييمك",
+    "loginToReview": "يرجى تسجيل الدخول لتتمكن من تقييم المنتج",
+    "validation": {
+      "required": "هذا الحقل مطلوب",
+      "ratingRequired": "يرجى اختيار تقييم"
+    }
+  },
   "wishlist": {
     "title": "قائمة المفضلة",
     "itemsCount": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} other {# منتج}}",
     "clear": "مسح المفضلة",
     "inStock": "متوفر في المخزون",
     "outOfStock": "نفد المخزون",
-    "ratings": "({count} تقييم)",
+    "ratings": "{count} تقييم",
     "currency": "ج.م",
     "remove": "حذف من المفضلة",
     "addToCart": "أضف إلى السلة",
@@ -403,6 +441,13 @@
     "addedToCart": "تمت إضافة المنتج إلى السلة بنجاح",
     "needLogin": "سجّل الدخول لعرض قائمة المفضلة",
     "needLoginDescription": "احفظ منتجاتك المفضلة وسهّل الوصول إليها بتسجيل الدخول إلى حسابك.",
-    "loginCta": "تسجيل الدخول"
+    "guestNotice": "سجّل الدخول لحفظ قائمة المفضلة على حسابك ومزامنتها.",
+    "loginCta": "تسجيل الدخول",
+    "addedToWishlist": "تمت الإضافة إلى المفضلة",
+    "removedFromWishlist": "تم حذف المنتج من المفضلة",
+    "clearedSuccess": "تم مسح قائمة المفضلة بنجاح",
+    "addError": "فشل إضافة المنتج إلى المفضلة",
+    "removeError": "فشل حذف المنتج من المفضلة",
+    "clearError": "فشل مسح قائمة المفضلة"
   }
 }

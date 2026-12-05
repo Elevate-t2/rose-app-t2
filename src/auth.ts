@@ -69,7 +69,6 @@ export const authOptions: NextAuthOptions = {
 async session({ session, token }) {
   session.user.role = token.role;
   session.user.username = token.username;
-  session.accessToken = token.accessToken;
 
   return session;
 },

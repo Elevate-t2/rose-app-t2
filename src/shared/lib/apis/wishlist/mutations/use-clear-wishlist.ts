@@ -1,30 +1,30 @@
-
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { clearWishlist } from "../wishlist.api";
+import { clearWishlistAction } from "@/shared/lib/actions/wishlist/clear-wishlist.action";
 import { wishlistKeys } from "../wishlist.keys";
 
 export function useClearWishlist() {
   const queryClient = useQueryClient();
-  const { data: session } = useSession();
+  const t = useTranslations("wishlist");
 
   return useMutation({
-    mutationFn: () => clearWishlist(session?.accessToken || ""),
-
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: wishlistKeys.all,
-      });
-
-      toast.success("Wishlist cleared successfully");
+    mutationFn: async () => {
+      const result = await clearWishlistAction();
+      if (!result.success) {
+        throw new Error(result.error);
+      }
+      return result.data;
     },
-
-    onError: (error: Error) => {
-      toast.error(error.message || "Failed to clear wishlist");
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: wishlistKeys.all });
+      toast.success(t("clearedSuccess"));
+    },
+    onError: () => {
+      toast.error(t("clearError"));
     },
   });
 }

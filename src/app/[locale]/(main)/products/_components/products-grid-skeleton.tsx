@@ -1,21 +1,8 @@
-import { PRODUCTS_GRID_CLASS } from "@/shared/lib/constants/products.constant";
+import { PRODUCTS_GRID_CLASS, PRODUCTS_PAGE_SIZE } from "@/shared/lib/constants/products.constant";
 import { cn } from "@/shared/lib/utils/tailwindcn.utils";
 
-// One stable id per placeholder (PRODUCTS_PAGE_SIZE = 12)
-const SKELETON_SLOTS = [
-  "slot-1",
-  "slot-2",
-  "slot-3",
-  "slot-4",
-  "slot-5",
-  "slot-6",
-  "slot-7",
-  "slot-8",
-  "slot-9",
-  "slot-10",
-  "slot-11",
-  "slot-12",
-] as const;
+// Placeholders never reorder, so their position is a stable key
+const SKELETON_SLOTS = Array.from({ length: PRODUCTS_PAGE_SIZE }, (_, index) => index);
 
 export function ProductsGridSkeleton({ className }: { className?: string }) {
   return (

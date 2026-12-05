@@ -50,9 +50,7 @@ export function CategoryFilter({ value, onChange }: CategoryFilterProps) {
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   const categories = useMemo(() => {
-    const items = data?.pages.flatMap((page) => page.payload.data) ?? [];
-
-    return [...items].sort((a, b) => a.title.localeCompare(b.title));
+    return data?.pages.flatMap((page) => page.payload?.data ?? []) ?? [];
   }, [data]);
 
   if (isLoading) {

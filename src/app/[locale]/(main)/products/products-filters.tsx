@@ -1,32 +1,42 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { FiltersSidebar } from "@/shared/components/filter/filter-sidebar";
-import type { ProductFilters } from "@/shared/lib/types/product-filter/product-filter";
+import {
+  DEFAULT_MAX_PRICE,
+  DEFAULT_MIN_PRICE,
+  type ProductFilters,
+} from "@/shared/lib/types/product-filter/product-filter";
 
-const DEFAULT_MIN_PRICE = 0;
-const DEFAULT_MAX_PRICE = 1_000_000;
 const PRICE_DEBOUNCE_MS = 300;
 const FILTER_KEYS = ["categoryId", "occasionId", "rating", "minPrice", "maxPrice"] as const;
+
+function parseNumberParam(value: string | null, fallback: number): number;
+function parseNumberParam(value: string | null, fallback: null): number | null;
+function parseNumberParam(
+  value: string | null,
+  fallback: number | null
+): number | null {
+  if (value === null || value.trim() === "") return fallback;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
 
 export function ProductsFilters() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const [resetKey, setResetKey] = useState(0);
 
   const filters: ProductFilters = {
     categoryId: searchParams.get("categoryId"),
     occasionId: searchParams.get("occasionId"),
-    rating: searchParams.has("rating") ? Number(searchParams.get("rating")) : null,
-    minPrice: searchParams.has("minPrice")
-      ? Number(searchParams.get("minPrice"))
-      : DEFAULT_MIN_PRICE,
-    maxPrice: searchParams.has("maxPrice")
-      ? Number(searchParams.get("maxPrice"))
-      : DEFAULT_MAX_PRICE,
+    rating: parseNumberParam(searchParams.get("rating"), null),
+    minPrice: parseNumberParam(searchParams.get("minPrice"), DEFAULT_MIN_PRICE),
+    maxPrice: parseNumberParam(searchParams.get("maxPrice"), DEFAULT_MAX_PRICE),
   };
 
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -85,6 +95,7 @@ export function ProductsFilters() {
 
   function handleResetAll() {
     clearPending();
+    setResetKey((k) => k + 1);
 
     const params = new URLSearchParams(window.location.search);
     FILTER_KEYS.forEach((key) => params.delete(key));
@@ -99,6 +110,7 @@ export function ProductsFilters() {
   return (
     <FiltersSidebar
       filters={filters}
+      resetKey={resetKey}
       onCategoryChange={(value) => updateFilters({ categoryId: value })}
       onOccasionChange={(value) => updateFilters({ occasionId: value })}
       onRatingChange={(value) => updateFilters({ rating: value })}

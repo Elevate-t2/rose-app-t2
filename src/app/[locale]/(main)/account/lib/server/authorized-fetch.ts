@@ -28,6 +28,30 @@ function toErrorCode(status: number): ActionErrorCode {
   return "unknown";
 }
 
+function buildAuthorizedUrl(baseUrl: string, path: string): string | null {
+  try {
+    const url = new URL(baseUrl);
+    const basePath = url.pathname.replace(/\/+$/, "");
+    const [rawPathname, search = ""] = path.split("?");
+    const normalizedPath = rawPathname.startsWith("/")
+      ? rawPathname
+      : `/${rawPathname}`;
+    const endpointPath =
+      basePath.endsWith("/api") &&
+      (normalizedPath === "/api" || normalizedPath.startsWith("/api/"))
+        ? normalizedPath.slice("/api".length)
+        : normalizedPath;
+
+    url.pathname = `${basePath}${endpointPath}` || "/";
+    if (search) {
+      url.search = search;
+    }
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
 export async function authorizedFetch<T>(
   path: string,
   init: RequestInit = {}
@@ -35,15 +59,19 @@ export async function authorizedFetch<T>(
   const baseUrl = process.env.API_URL;
   if (!baseUrl) return { ok: false, code: "notConfigured" };
 
+  const targetUrl = buildAuthorizedUrl(baseUrl, path);
+  if (!targetUrl) return { ok: false, code: "notConfigured" };
+
   const token = await getToken();
   if (!token) return { ok: false, code: "unauthenticated" };
 
   let response: Response;
   try {
-    response = await fetch(`${baseUrl}${path}`, {
+    response = await fetch(targetUrl, {
       ...init,
       headers: {
         "Content-Type": "application/json",
+        ...init.headers,
         Authorization: `Bearer ${token}`,
       },
       cache: "no-store",

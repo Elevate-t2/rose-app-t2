@@ -17,9 +17,11 @@ export function useCategories(search?: string) {
       }),
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
-      const { page, totalPages } = lastPage.payload.metadata;
+      const metadata = lastPage.payload?.metadata;
 
-      return page < totalPages ? page + 1 : undefined;
+      if (!metadata) return undefined;
+
+      return metadata.page < metadata.totalPages ? metadata.page + 1 : undefined;
     },
   });
 }

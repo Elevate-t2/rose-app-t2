@@ -1,4 +1,4 @@
-import type { ApiResponse, Product } from "@/types/product";
+import type { Product } from "@/types/product";
 
 /**
  * Fetch most popular products from the local Route Handler.
@@ -22,8 +22,6 @@ export async function getMostPopularProducts(
         throw new Error("Failed to fetch most popular products");
     }
 
-    // The route returns { status, code, payload: Product[] }
-    const body = (await response.json()) as ApiResponse<Product[]>;
-
-    return body.payload;
+    const body = (await response.json()) as Product[] | { payload?: Product[] };
+    return Array.isArray(body) ? body : (body.payload ?? []);
 }
