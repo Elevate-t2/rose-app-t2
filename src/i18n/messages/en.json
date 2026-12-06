@@ -419,5 +419,19 @@
     "addError": "Failed to add item to wishlist",
     "removeError": "Failed to remove item from wishlist",
     "clearError": "Failed to clear wishlist"
+  },
+  "checkout": {
+    "shipping": {
+      "stepsLabel": "Checkout steps",
+      "shippingStep": "Shipping Address",
+      "paymentStep": "Payment",
+      "title": "Shipping Address",
+      "addressListLabel": "Saved shipping addresses",
+      "or": "OR",
+      "addAddress": "Add a New Address",
+      "next": "Next",
+      "loadError": "We could not load your saved addresses. Please try again later.",
+      "emptyAddresses": "You have no saved addresses yet."
+    }
   }
 }
