@@ -1,9 +1,5 @@
 const TOKEN_KEY = "auth_token";
 
-// Default token for development (your provided token)
-const DEFAULT_DEV_TOKEN =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMmNmODIyNS05MjlhLTQ3OGItYmM0Zi1hMGQwMzk4NGNhMGYiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3OTM5MDk5OTQsImV4cCI6MTc5NDUxNDc5NH0.U3j5rGFt4I_Is1le6HS2mBNb-rmWR46poU4nWHupsDE";
-
 /**
  * Get a cookie value by name
  */
@@ -48,20 +44,12 @@ function deleteCookie(name: string): void {
 }
 
 /**
- * Get auth token from cookies
- * Falls back to dev token in development if none exists
+ * Get auth token from custom cookie
  */
 export function getAuthToken(): string | null {
   if (typeof window === "undefined") return null;
 
-  const token = getCookie(TOKEN_KEY);
-
-  // If no token exists in cookies, use dev token in development
-  if (!token && process.env.NODE_ENV === "development") {
-    return DEFAULT_DEV_TOKEN;
-  }
-
-  return token;
+  return getCookie(TOKEN_KEY);
 }
 
 /**
@@ -85,14 +73,4 @@ export function removeAuthToken(): void {
  */
 export function isAuthenticated(): boolean {
   return !!getAuthToken();
-}
-
-/**
- * Set default dev token (for development only)
- */
-export function setDevToken(): void {
-  if (typeof window === "undefined") return;
-  if (process.env.NODE_ENV === "development") {
-    setAuthToken(DEFAULT_DEV_TOKEN);
-  }
 }
