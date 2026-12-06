@@ -1,6 +1,7 @@
-import { Heart, Package, ShoppingCart, Star } from "lucide-react";
+import { Heart, Package, Star } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { AddToCartCta } from "@/shared/components/cart/add-to-cart-cta";
 import { getProductPricing, isOutOfStock } from "@/shared/lib/utils/product";
 import { Button } from "@/shared/ui/button";
 import type { Product, ProductDetails } from "@/types/product";
@@ -61,10 +62,7 @@ export default async function ProductInformation({ product }: ProductInformation
         >
           <Heart aria-hidden="true" />
         </Button>
-        <Button type="button" variant="primary" disabled={outOfStock} className="h-14 flex-1 rounded-xl">
-          <ShoppingCart aria-hidden="true" />
-          {t("addToCart")}
-        </Button>
+        <AddToCartCta productId={product.id} isOutOfStock={outOfStock} />
       </div>
     </section>
   );

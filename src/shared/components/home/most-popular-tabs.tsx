@@ -93,7 +93,7 @@ export function MostPopularTabs({
             {/* View more */}
             <div className="mt-8 flex justify-end">
                 <Link
-                    href="/product"
+                    href="/products"
                     className="inline-flex items-center gap-1 text-base font-semibold leading-none text-text-primary-strong hover:text-text-primary"
                 >
                     {viewMoreLabel}

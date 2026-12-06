@@ -153,6 +153,8 @@
   --bg-primary-fixed: var(--maroon-500);
   --bg-primary-fixed-fade: var(--maroon-50);
   --text-primary-fixed: var(--maroon-800);
+  /* White on the fixed maroon in both themes (--text-inverse turns dark in .dark) */
+  --text-on-primary-fixed: var(--white);
 
   /* Fixed neutral — always dark text on white card surface (testimonials, etc.) */
   --text-on-elevated: var(--zinc-800);
@@ -459,6 +461,7 @@
   --color-bg-primary-fixed: var(--bg-primary-fixed);
   --color-bg-primary-fixed-fade: var(--bg-primary-fixed-fade);
   --color-text-primary-fixed: var(--text-primary-fixed);
+  --color-text-on-primary-fixed: var(--text-on-primary-fixed);
   --color-text-on-elevated: var(--text-on-elevated);
   --color-text-on-elevated-soft: var(--text-on-elevated-soft);
   --color-text-on-elevated-muted: var(--text-on-elevated-muted);
@@ -555,9 +558,10 @@
   body {
     @apply min-h-svh bg-background text-foreground antialiased;
   }
+
   .font-script {
-  font-family: var(--font-pinyon-script);
-}
+    font-family: var(--font-pinyon-script);
+  }
 }
 
 /* ============================================================

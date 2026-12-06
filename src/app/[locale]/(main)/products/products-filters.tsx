@@ -12,13 +12,7 @@ import {
 } from "@/shared/lib/types/product-filter/product-filter";
 
 const PRICE_DEBOUNCE_MS = 300;
-const FILTER_KEYS = [
-  "categoryId",
-  "occasionId",
-  "rating",
-  "minPrice",
-  "maxPrice",
-] as const;
+const FILTER_KEYS = ["categoryId", "occasionId", "rating", "minPrice", "maxPrice"] as const;
 
 function parseNumberParam(value: string | null, fallback: number): number;
 function parseNumberParam(value: string | null, fallback: null): number | null;
@@ -73,6 +67,8 @@ export function ProductsFilters() {
       }
     }
 
+    params.delete("page");
+
     const queryString = params.toString();
     router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
       scroll: false,
@@ -92,7 +88,7 @@ export function ProductsFilters() {
 
       timerRef.current = setTimeout(flush, PRICE_DEBOUNCE_MS);
     },
-    [flush],
+    [flush]
   );
 
   useEffect(() => clearPending, [clearPending]);
@@ -103,6 +99,7 @@ export function ProductsFilters() {
 
     const params = new URLSearchParams(window.location.search);
     FILTER_KEYS.forEach((key) => params.delete(key));
+    params.delete("page");
 
     const queryString = params.toString();
     router.replace(queryString ? `${pathname}?${queryString}` : pathname, {

@@ -191,12 +191,12 @@ export async function fetchOccasions(limit = 4): Promise<Occasion[]> {
     return Array.isArray(payload) ? payload : (payload.data ?? []);
 }
 
-export async function fetchCatalogProducts(
-    query: Record<string, QueryValue> = {}
-): Promise<Product[]> {
-    const url = buildUrl("/api/products", { limit: 20, ...query });
-    const payload = await fetchJson<PaginatedPayload<Product> | Product[]>(url);
-    const products = Array.isArray(payload) ? payload : (payload.data ?? []);
+// Products page: one page of products filtered by the URL query
+export async function fetchProductsPage(
+    query: Record<string, QueryValue>
+): Promise<PaginatedPayload<Product>> {
+    const url = buildUrl("/api/products", query);
+    const payload = await fetchJson<PaginatedPayload<Product>>(url);
 
-    return withNewFlag(products);
+    return { data: withNewFlag(payload.data), metadata: payload.metadata };
 }

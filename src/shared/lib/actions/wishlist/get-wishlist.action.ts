@@ -1,6 +1,6 @@
 "use server";
 
-import { authorizedFetch } from "@/app/[locale]/account/lib/server/authorized-fetch";
+import { authorizedFetch } from "@/app/[locale]/(main)/account/lib/server/authorized-fetch";
 import { WISHLIST_ENDPOINTS } from "@/shared/lib/apis/wishlist/wishlist.endpoint";
 import type { WishlistItem } from "@/shared/lib/types/wishlist/wishlist";
 
