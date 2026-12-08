@@ -421,5 +421,44 @@
     "addError": "فشل إضافة المنتج إلى المفضلة",
     "removeError": "فشل حذف المنتج من المفضلة",
     "clearError": "فشل مسح قائمة المفضلة"
+  },
+  "orders": {
+    "title": "الطلبات",
+    "orderNumber": "طلب رقم {number}",
+    "createdAt": "تاريخ الإنشاء:",
+    "totalPrice": "السعر الإجمالي:",
+    "currency": "ج.م",
+    "paid": "تم الدفع",
+    "status": "الحالة:",
+    "paymentMethod": "طريقة الدفع:",
+    "deliveryStatus": "حالة التوصيل:",
+    "orderItems": "عناصر الطلب:",
+    "showAll": "عرض الكل",
+    "ratingOutOf": "التقييم: {rating}/5",
+    "ratingsCount": "{count, plural, one {(تقييم واحد)} two {(تقييمان)} few {(# تقييمات)} many {(# تقييمًا)} other {(# تقييم)}}",
+    "quantity": "(×{count})",
+    "loadMore": "عرض المزيد من الطلبات",
+    "loadMoreError": "تعذّر تحميل المزيد من الطلبات. حاول مرة أخرى.",
+    "loading": "جارٍ تحميل الطلبات...",
+    "empty": "ليس لديك أي طلبات بعد.",
+    "emptyDescription": "عند إتمام طلب سيظهر هنا.",
+    "startShopping": "ابدأ التسوق",
+    "statusValue": {
+      "inProgress": "قيد التنفيذ",
+      "canceled": "ملغي",
+      "done": "مكتمل",
+      "unknown": "غير معروف"
+    },
+    "paymentValue": {
+      "cash": "نقدًا",
+      "card": "بطاقة ائتمان",
+      "unknown": "غير معروف"
+    },
+    "deliveryValue": {
+      "pending": "قيد الانتظار",
+      "canceled": "ملغي",
+      "delivered": "تم التوصيل",
+      "unknown": "غير معروف"
+    }
   }
 }
