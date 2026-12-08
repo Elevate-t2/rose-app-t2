@@ -34,7 +34,7 @@ export async function BestSellingSection() {
                         <span className="text-text-primary">{t("word4")}</span>
                     </h2>
                     <p className="mt-2 text-base font-normal leading-[1.2] text-text-soft">{t("description")}</p>
-                    <Link href="/product" className={cn(buttonVariants(), "mt-4 w-fit bg-bg-primary-strong hover:bg-bg-primary")}>
+                    <Link href="/products" className={cn(buttonVariants(), "mt-4 w-fit bg-bg-primary-strong hover:bg-bg-primary")}>
                         {t("cta")}
                         <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
                     </Link>
