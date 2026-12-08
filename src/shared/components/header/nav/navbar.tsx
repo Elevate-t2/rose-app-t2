@@ -1,8 +1,5 @@
 import { NavMenu } from "./nav-menu";
 
-
-
-
 export function Navbar() {
 
   return (

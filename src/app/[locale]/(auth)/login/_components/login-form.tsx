@@ -68,7 +68,7 @@ export default function LoginForm() {
 
           <Link
             href="/forgot-password"
-            className="absolute end-0 top-0 text-sm font-medium text-bg-primary hover:underline"
+            className="absolute end-0 top-0 text-sm font-medium text-text-primary hover:underline"
           >
             {t("forgotPassword")}
           </Link>
@@ -91,7 +91,7 @@ export default function LoginForm() {
       <div className="mt-6 border-t border-border-soft pt-4 text-center">
         <p className="text-xs font-medium text-text-plain">
           {t("createAccount")} {" "}
-          <Link href="/register" className="font-bold text-bg-primary hover:underline">
+          <Link href="/register" className="font-bold text-text-primary hover:underline">
             {t("createOneNow")}
           </Link>
         </p>

@@ -19,7 +19,7 @@ export function WishlistButton() {
     >
       <Heart className="h-6 w-6 group-hover:text-primary" />
       {count > 0 && (
-        <span className="absolute -top-1 -end-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground">
+        <span className="absolute -top-1 -end-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-text-inverse">
           {count > 9 ? "9+" : count}
         </span>
       )}
