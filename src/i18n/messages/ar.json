@@ -21,6 +21,25 @@
       "retry": "إعادة المحاولة",
       "currency": "ج.م"
     },
+    "dashboard": {
+  "previewWebsite": "معاينة الموقع",
+  "userMenu": "قائمة المستخدم",
+  "breadcrumb": "مسار التنقل",
+  "navigation": {
+    "overview": "نظرة عامة",
+    "categories": "الفئات",
+    "occasions": "المناسبات",
+    "products": "المنتجات"
+  },
+  "breadcrumbLabels": {
+    "add": "إضافة",
+    "edit": "تعديل"
+  }
+},"account": "الحساب",
+"logout": "تسجيل الخروج",
+"overviewDescription": "أدر متجرك من مكان واحد.",
+"welcomeTitle": "مرحبًا بك في لوحة تحكم روز",
+"welcomeDescription": "مساحة العمل الخاصة بك جاهزة. ستتوفر المزيد من أدوات الإدارة قريبًا.",
     "carousel": {
       "previous": "المنتجات السابقة",
       "next": "المنتجات التالية"
@@ -421,5 +440,29 @@
     "addError": "فشل إضافة المنتج إلى المفضلة",
     "removeError": "فشل حذف المنتج من المفضلة",
     "clearError": "فشل مسح قائمة المفضلة"
+  },
+  "dashboard": {
+    "logoAlt": "تطبيق روز",
+    "previewWebsite": "معاينة الموقع",
+    "breadcrumb": "مسار التنقل في لوحة التحكم",
+    "breadcrumbRoot": "لوحة التحكم",
+    "userMenu": "قائمة المستخدم",
+    "fallbackUser": "مستخدم لوحة التحكم",
+    "account": "الحساب",
+    "profile": "الملف الشخصي",
+    "logout": "تسجيل الخروج",
+    "overviewDescription": "إدارة أقسام المتجر والتصنيفات والمناسبات والمنتجات.",
+    "welcomeTitle": "مرحبًا بك في لوحة تحكم روز",
+    "welcomeDescription": "استخدم قائمة التنقل لاستعراض وإدارة أقسام متجرك.",
+    "navigation": {
+      "overview": "نظرة عامة",
+      "categories": "التصنيفات",
+      "occasions": "المناسبات",
+      "products": "المنتجات"
+    },
+    "breadcrumbLabels": {
+      "add": "إضافة",
+      "edit": "تعديل"
+    }
   }
 }
