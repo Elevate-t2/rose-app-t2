@@ -6,9 +6,11 @@ export interface ProductPricing {
     hasDiscount: boolean;
 }
 
-// Prices arrive as strings; discounts as PERCENT or FIXED off the base price.
+// Prices arrive as strings; discounts as PERCENT, PERCENTAGE, or FIXED off the base price.
 export function getProductPricing(
-    product: Pick<Product, "price" | "discountValue" | "discountType">
+    product: Pick<Product, "price" | "discountValue"> & {
+        discountType: Product["discountType"] | "PERCENTAGE";
+    }
 ): ProductPricing {
     const original = Number(product.price) || 0;
     const value = Number(product.discountValue) || 0;
