@@ -338,6 +338,8 @@
       "uploadHint": "يمكنك رفع صورة بصيغة .jpg أو .png أو .gif بحد أقصى 5 ميجابايت.",
       "avatarInvalidType": "يُسمح فقط بملفات .jpg و .png و .gif.",
       "avatarTooLarge": "يجب ألا يتجاوز حجم الصورة 5 ميجابايت.",
+      "avatarUploading": "جارٍ رفع الصورة…",
+      "avatarUploadSuccess": "تم رفع الصورة بنجاح.",
       "save": "حفظ التغييرات",
       "saveSuccess": "تم تحديث الملف الشخصي بنجاح",
       "delete": "حذف حسابي",

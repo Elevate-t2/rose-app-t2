@@ -336,6 +336,8 @@
       "uploadHint": "You can upload a .jpg, .png, or .gif photo with max size of 5MB.",
       "avatarInvalidType": "Only .jpg, .png and .gif files are allowed.",
       "avatarTooLarge": "The photo must be 5MB or smaller.",
+      "avatarUploading": "Uploading photo…",
+      "avatarUploadSuccess": "Photo uploaded successfully.",
       "save": "Save Changes",
       "saveSuccess": "Profile updated successfully",
       "delete": "Delete My Account",
