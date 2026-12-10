@@ -6,13 +6,16 @@ export interface ProductPricing {
     hasDiscount: boolean;
 }
 
+// Some endpoints (e.g. wishlist) send "PERCENTAGE" instead of "PERCENT"
+type PricingInput = Pick<Product, "price" | "discountValue"> & {
+    discountType: Product["discountType"] | "PERCENTAGE";
+};
+
 // Prices arrive as strings; discounts as PERCENT or FIXED off the base price.
-export function getProductPricing(
-    product: Pick<Product, "price" | "discountValue" | "discountType">
-): ProductPricing {
+export function getProductPricing(product: PricingInput): ProductPricing {
     const original = Number(product.price) || 0;
     const value = Number(product.discountValue) || 0;
-    const discountType: string | null = product.discountType;
+    const { discountType } = product;
 
     if (!discountType || value <= 0) {
         return { current: original, original, hasDiscount: false };

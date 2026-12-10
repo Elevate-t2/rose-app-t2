@@ -135,12 +135,12 @@ export function ProfileForm({ user }: ProfileFormProps) {
         </Select>
       </div>
 
-      <div className="flex items-center justify-between pt-6">
+      <div className="flex flex-col-reverse items-stretch gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <DeleteAccountDialog
           isPending={isDeleting}
           onConfirm={handleDeleteAccount}
         />
-        <Button type="submit" loading={isSaving} className="min-w-52">
+        <Button type="submit" loading={isSaving} className="w-full sm:w-auto sm:min-w-52">
           {t("profile.save")}
         </Button>
       </div>

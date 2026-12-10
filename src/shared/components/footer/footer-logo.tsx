@@ -9,13 +9,13 @@ export function FooterLogo() {
 
   return (
     <div className="space-y-6">
-      <Link href="/" className="inline-block">
+      <Link href="/" className="mx-auto block w-fit md:mx-0">
         <Image
           src={LOGO}
           alt={t("logoAlt")}
           width={240}
           height={225}
-          className="h-[225px] w-auto"
+          className="h-40 w-auto md:h-56"
         />
       </Link>
 

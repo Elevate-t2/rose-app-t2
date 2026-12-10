@@ -361,7 +361,7 @@ function OtpControl({
           <InputOTPSlot
             index={i}
             className={cn(
-              "h-12 w-full rounded-xl border border-border-soft bg-bg-plain text-base text-text-plain shadow-xs first:rounded-l-xl last:rounded-r-xl",
+              "h-12 w-full rounded-xl border border-border-soft bg-bg-plain text-base text-text-plain shadow-xs first:rounded-s-xl last:rounded-e-xl",
               invalid && "border-border-danger",
               props.disabled && "opacity-50",
               className

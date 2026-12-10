@@ -27,7 +27,7 @@ export function SectionHeading({
 
             <h2
                 className={cn(
-                    "mt-2 text-4xl font-bold leading-none text-text-primary-strong",
+                    "mt-2 text-3xl font-bold sm:text-4xl leading-none text-text-primary-strong",
                     center && "inline-block"
                 )}
             >

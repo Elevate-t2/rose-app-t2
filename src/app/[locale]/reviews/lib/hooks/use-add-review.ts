@@ -4,8 +4,8 @@ import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { ActionError } from "@/app/[locale]/account/lib/errors/action-error";
-import { useErrorMessage } from "@/app/[locale]/account/lib/hooks/use-error-message";
+import { ActionError } from "@/app/[locale]/(main)/account/lib/errors/action-error";
+import { useErrorMessage } from "@/app/[locale]/(main)/account/lib/hooks/use-error-message";
 import { useRouter } from "@/i18n/navigation";
 import { addReviewAction } from "../actions/review.action";
 import type { AddReviewBody } from "../types/review";

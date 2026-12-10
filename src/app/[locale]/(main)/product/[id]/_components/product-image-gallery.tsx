@@ -76,7 +76,7 @@ export default function ProductImageGallery({ product }: ProductImageGalleryProp
             alt={product.title}
             fill
             priority
-            sizes="50vw"
+            sizes="(max-width: 1024px) 100vw, 50vw"
             onError={() => handleImageError(selectedImage)}
             className="object-contain"
           />

@@ -10,9 +10,9 @@ export default async function AccountLayout({
   const t = await getTranslations("account");
 
   return (
-    <main className="mx-auto max-w-6xl p-8">
+    <main className="mx-auto max-w-6xl p-4 sm:p-8">
       <h1 className="mb-8 text-3xl font-bold">{t("title")}</h1>
-      <div className="grid gap-8 md:grid-cols-[280px_1fr]">
+      <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
         <AccountSidebar />
         <section>{children}</section>
       </div>

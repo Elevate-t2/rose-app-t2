@@ -27,10 +27,10 @@ export function LocaleSwitcher() {
       variant="ghost"
       onClick={toggleLocale}
       aria-label={t("label")}
-      className="gap-2 hover:bg-transparent"
+      className="h-10 gap-2 px-2 hover:bg-transparent sm:px-4"
     >
       <span
-        className={cn(`text-base font-normal`, locale === "en" ? "font-arabic" : "font-english")}
+        className={cn(`text-sm font-normal sm:text-base`, locale === "en" ? "font-arabic" : "font-english")}
       >
         {locale === "en" ? "العربية" : "English"}
       </span>
