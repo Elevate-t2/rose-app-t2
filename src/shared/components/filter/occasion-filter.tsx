@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import { X } from "lucide-react";
 import Image from "next/image";
 import { useOccasions } from "@/shared/hooks/product-filter/use-ossasion";
@@ -15,7 +15,6 @@ type OccasionFilterProps = {
 
 export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
   const t = useTranslations("filters.occasion");
-  const observerTarget = useRef<HTMLDivElement>(null);
 
   const {
     data,
@@ -30,25 +29,12 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
     return data?.pages.flatMap((page) => page.payload?.data ?? []) ?? [];
   }, [data]);
 
+  // The list is short, so load every page right away. An IntersectionObserver
+  // never fires while the filters panel is collapsed on mobile/tablet.
   useEffect(() => {
-    const target = observerTarget.current;
-
-    if (!target || !hasNextPage || isFetchingNextPage) {
-      return;
+    if (hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
     }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          fetchNextPage();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(target);
-
-    return () => observer.disconnect();
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   if (isLoading) {
@@ -77,7 +63,7 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
         {occasions.map((occasion) => {
           const isSelected = value === occasion.id;
 
@@ -118,13 +104,8 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
         })}
       </div>
 
-      {hasNextPage && (
-        <div
-          ref={observerTarget}
-          className="py-2 text-center text-sm text-text-muted"
-        >
-          {isFetchingNextPage ? t("loadingMore") : ""}
-        </div>
+      {isFetchingNextPage && (
+        <p className="py-2 text-center text-sm text-text-muted">{t("loadingMore")}</p>
       )}
     </section>
   );

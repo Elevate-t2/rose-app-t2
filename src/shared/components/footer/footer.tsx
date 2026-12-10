@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="bg-bg-inverse dark:bg-bg-muted text-text-plain">
       {/* Main Footer */}
       <div className="container mx-auto px-4 py-12">
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-8 md:flex-row md:gap-4">
           {/* Left Section - Logo & Copyright */}
           <FooterLogo />
 
@@ -17,7 +17,7 @@ export function Footer() {
           <FooterLinks />
 
           {/* Right Section - Newsletter */}
-          <div className="space-y-5 min-w-[375px]">
+          <div className="space-y-5 md:w-80 md:shrink-0 lg:w-94">
             <div>
               <h3 className="text-lg font-semibold text-text-secondary dark:text-text-primary">
                 {t.rich("newsletter.title", {

@@ -9,7 +9,7 @@ export function ProductsGridSkeleton({ className }: { className?: string }) {
     <div className={cn(PRODUCTS_GRID_CLASS, className)} aria-hidden="true">
       {SKELETON_SLOTS.map((slot) => (
         <div key={slot} className="flex flex-col gap-4">
-          <div className="h-68 animate-pulse rounded-lg bg-bg-muted" />
+          <div className="h-52 animate-pulse sm:h-68 rounded-lg bg-bg-muted" />
           <div className="h-4 w-3/4 animate-pulse rounded bg-bg-muted" />
           <div className="h-4 w-1/2 animate-pulse rounded bg-bg-muted" />
         </div>

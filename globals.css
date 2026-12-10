@@ -623,3 +623,14 @@
 .product-cover:hover .product-cover-img {
   transform: scale(1.05);
 }
+
+/* Touch devices have no hover: keep quick actions visible in the bottom corner */
+@media (hover: none) {
+  .product-cover .product-cover-overlay {
+    opacity: 1;
+    background-color: transparent;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0.625rem;
+  }
+}

@@ -4,9 +4,9 @@ export default async function ProductDetailsLoading() {
   const t = await getTranslations("home.product");
 
   return (
-    <div className="container mx-auto px-8 py-12" aria-busy="true">
+    <div className="container mx-auto px-4 py-8 sm:px-8 sm:py-12" aria-busy="true">
       <span className="sr-only">{t("loadingDetails")}</span>
-      <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="space-y-4">
           <div className="aspect-square animate-pulse rounded-2xl bg-bg-muted" />
           <div className="flex gap-3">

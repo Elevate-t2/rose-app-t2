@@ -5,6 +5,8 @@ import { addToCartSchema, type AddToCartInput } from "@/shared/lib/schemes/cart.
 import { getAccessToken } from "@/shared/lib/server/access-token";
 import type { CartActionResult, CartErrorCode } from "@/shared/lib/types/cart";
 
+const CART_REQUEST_TIMEOUT_MS = 15_000;
+
 function toErrorCode(status: number): CartErrorCode {
   if (status === 401) return "unauthenticated";
   if (status === 400 || status === 422) return "badRequest";
@@ -33,6 +35,8 @@ export async function addToCartAction(input: AddToCartInput): Promise<CartAction
       },
       body: JSON.stringify(parsed.data),
       cache: "no-store",
+      // Fail instead of leaving the button spinning if the backend never answers
+      signal: AbortSignal.timeout(CART_REQUEST_TIMEOUT_MS),
     });
   } catch {
     return { ok: false, code: "network" };

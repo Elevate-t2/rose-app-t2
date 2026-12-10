@@ -17,12 +17,16 @@ export function CartButton() {
   const itemsCount = cart?.items.length ?? 0;
 
   return (
-    <Link href="/cart" aria-label={t("cart")} className="relative">
+    <Link
+      href="/cart"
+      aria-label={t("cart")}
+      className="relative flex size-10 items-center justify-center"
+    >
       <ShoppingCart className="h-6 w-6" />
 
       {/* Number of unique products in the cart */}
       {itemsCount > 0 && (
-        <span className="absolute -end-2 -top-2 grid min-w-5 place-items-center rounded-full bg-bg-primary-fixed px-1 text-xs leading-5 font-semibold text-text-on-primary-fixed">
+        <span className="absolute -end-1 -top-1 grid min-w-5 place-items-center rounded-full bg-bg-primary-fixed px-1 text-xs leading-5 font-semibold text-text-on-primary-fixed">
           {itemsCount}
         </span>
       )}

@@ -99,6 +99,7 @@
     "logoAlt": "Rose App Logo",
     "searchPlaceholder": "What awesome gift are you looking for?",
     "login": "Login",
+    "account": "My Account",
     "wishlist": "Wishlist",
     "cart": "Cart",
     "notifications": "Notifications",
@@ -204,6 +205,7 @@
       "error": "From price must be less than To price."
     },
     "resetAll": "Reset All",
+    "toggle": "Filters",
     "starLabel": "{count, plural, one {# star} other {# stars}}"
   },
   "toast": {

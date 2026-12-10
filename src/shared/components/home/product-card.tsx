@@ -51,7 +51,7 @@ export function ProductCard({
       {/* Cover image — fixed height per Figma (radius 16px on Home, overridable) */}
       <div
         className={cn(
-          "product-cover relative h-68 overflow-hidden rounded-2xl bg-bg-muted",
+          "product-cover relative h-52 overflow-hidden sm:h-68 rounded-2xl bg-bg-muted",
           coverClassName
         )}
       >
@@ -122,7 +122,7 @@ export function ProductCard({
       {/* Info row */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-lg font-semibold text-text-primary-strong">
+          <h3 className="truncate text-base font-semibold sm:text-lg text-text-primary-strong">
             <Link href={productHref}>{product.title}</Link>
           </h3>
           <div className="mt-1 flex items-center gap-2">

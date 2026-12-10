@@ -87,7 +87,7 @@ function CarouselButton({
                 "absolute top-1/2 z-10 hidden -translate-y-1/2 place-items-center md:grid",
                 "size-[38px] rounded-full bg-bg-primary-fixed text-text-inverse shadow-md",
                 "transition-opacity hover:opacity-90",
-                onLeft ? "-left-3" : "-right-3"
+                onLeft ? "left-0 lg:-left-3" : "right-0 lg:-right-3"
             )}
         >
             <Icon className="size-5" aria-hidden="true" />

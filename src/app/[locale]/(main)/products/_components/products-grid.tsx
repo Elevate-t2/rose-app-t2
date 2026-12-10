@@ -23,7 +23,7 @@ export function ProductsGrid({ products, className }: ProductsGridProps) {
             product={product}
             isNew={product.isNew}
             coverClassName="rounded-lg"
-            className="h-91"
+            className="sm:h-91"
             stockLabel={isOutOfStock(product) ? undefined : t("inStock", { count: product.stock })}
           />
         </li>

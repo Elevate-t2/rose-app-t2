@@ -15,7 +15,7 @@ export function WishlistButton() {
     <Link
       href="/wishlist"
       aria-label={t("wishlist")}
-      className="relative flex h-10 w-6 items-center justify-center group"
+      className="relative flex size-10 items-center justify-center group"
     >
       <Heart className="h-6 w-6 group-hover:text-primary" />
       {count > 0 && (

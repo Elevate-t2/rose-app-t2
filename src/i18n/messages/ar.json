@@ -99,6 +99,7 @@
     "logoAlt": "شعار تطبيق روز",
     "searchPlaceholder": "ما الهدية الرائعة التي تبحث عنها؟",
     "login": "تسجيل الدخول",
+    "account": "حسابي",
     "wishlist": "المفضلة",
     "cart": "السلة",
     "notifications": "الإشعارات",
@@ -204,6 +205,7 @@
       "error": "يجب أن يكون السعر من أقل من السعر إلى."
     },
     "resetAll": "إعادة تعيين الكل",
+    "toggle": "الفلاتر",
     "starLabel": "{count, plural, one {نجمة واحدة} two {نجمتان} few {# نجوم} other {# نجمة}}"
   },
   "toast": {

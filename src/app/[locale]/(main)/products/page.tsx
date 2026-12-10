@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
+import { FiltersCollapsible } from "./_components/filters-collapsible";
 import { ProductsErrorBoundary } from "./_components/products-error-boundary";
 import { ProductsGridSkeleton } from "./_components/products-grid-skeleton";
 import { ProductsResults } from "./_components/products-results";
@@ -36,11 +37,13 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
   return (
     <main className="container mx-auto px-4 py-8 xl:px-0">
       {/* Figma: sidebar 301px (pe 24px + 1px end border → 276px content) + 24px gap + fluid grid */}
-      <div className="flex gap-6">
-        <div className="w-75.25 shrink-0 border-e border-border-subtle pe-6">
-          <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted" />}>
-            <ProductsFilters />
-          </Suspense>
+      <div className="flex flex-col gap-6 lg:flex-row">
+        <div className="w-full shrink-0 lg:w-75.25 lg:border-e lg:border-border-subtle lg:pe-6">
+          <FiltersCollapsible>
+            <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted" />}>
+              <ProductsFilters />
+            </Suspense>
+          </FiltersCollapsible>
         </div>
 
         {/* Keyed on the query so every filter/page change shows the skeleton */}

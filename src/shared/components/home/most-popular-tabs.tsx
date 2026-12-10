@@ -53,6 +53,7 @@ export function MostPopularTabs({
                     value={activeId}
                     onValueChange={setActiveId}
                     dir={locale === "ar" ? "rtl" : "ltr"}
+                    className="max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                     <TabsList>
                         {occasions.map((occasion) => (
