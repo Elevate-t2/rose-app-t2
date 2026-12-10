@@ -86,8 +86,14 @@ export function Button({
       type={asChild ? undefined : type}
       {...props}
     >
-      {children}
-      {shouldShowSpinner && <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />}
+      {asChild ? (
+        children
+      ) : (
+        <>
+          {children}
+          {shouldShowSpinner && <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />}
+        </>
+      )}
     </Component>
   );
 }

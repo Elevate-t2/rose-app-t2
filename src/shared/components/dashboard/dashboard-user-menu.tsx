@@ -6,6 +6,7 @@ import { signOut, useSession } from "next-auth/react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/shared/lib/utils/tailwindcn.utils";
 import { Button } from "@/shared/ui/button";
 import {
   DropdownMenu,
@@ -18,6 +19,34 @@ import {
 
 interface DashboardUserMenuProps {
   variant?: "sidebar" | "header";
+}
+
+const AVATAR_COLOR_PALETTE = [
+  "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300",
+  "bg-pink-100 text-pink-700 dark:bg-pink-950/60 dark:text-pink-300",
+  "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300",
+  "bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300",
+  "bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300",
+  "bg-cyan-100 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300",
+  "bg-teal-100 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300",
+  "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300",
+  "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
+  "bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300",
+] as const;
+
+function getUserAvatarColor(seed: string): string {
+  const normalized = seed.trim().toLowerCase();
+  if (!normalized) {
+    return AVATAR_COLOR_PALETTE[0];
+  }
+
+  let hash = 2166136261;
+  for (let i = 0; i < normalized.length; i += 1) {
+    hash ^= normalized.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+
+  return AVATAR_COLOR_PALETTE[(hash >>> 0) % AVATAR_COLOR_PALETTE.length];
 }
 
 function getInitials(name: string, username?: string): string {
@@ -41,6 +70,7 @@ export function DashboardUserMenu({ variant = "sidebar" }: DashboardUserMenuProp
   const userEmail = session?.user?.email ?? "";
   const userImage = session?.user?.image;
   const initials = getInitials(session?.user?.name ?? "", session?.user?.username);
+  const avatarColorClass = getUserAvatarColor(userEmail || session?.user?.username || displayName);
 
   async function handleLogout() {
     await signOut({
@@ -57,7 +87,12 @@ export function DashboardUserMenu({ variant = "sidebar" }: DashboardUserMenuProp
       className="h-9 w-9 shrink-0 rounded-full object-cover"
     />
   ) : (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bg-primary-fade text-xs font-semibold text-text-primary">
+    <div
+      className={cn(
+        "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
+        avatarColorClass
+      )}
+    >
       {initials}
     </div>
   );
