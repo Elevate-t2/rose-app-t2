@@ -218,7 +218,7 @@ const TextControl = React.forwardRef<
           onClick={() => setShowPassword((v) => !v)}
           className={adornmentClass}
         >
-          {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+          {showPassword ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
         </button>
       )}
 
