@@ -12,12 +12,15 @@ import { RevenueActiveDot, RevenueHighlight } from "./revenue-chart-parts";
 const CHART_CONFIG: ChartConfig = {};
 const GRADIENT_ID = "revenue-gradient";
 const RTL_LOCALE = "ar";
-const Y_AXIS_WIDTH = 36;
 const Y_AXIS_TICK_COUNT = 6;
 const AXIS_TICK_MARGIN = 8;
 // Recharts sets the tick color inline, so a Tailwind fill class would not win.
-const AXIS_TICK = { fill: "var(--text-plain)", className: "text-[10px] font-bold" };
-const CHART_MARGIN = { top: 28, right: 12, bottom: 0, left: 12 };
+// The ltr direction keeps the Arabic axis numbers beside the chart, not on top of it.
+const AXIS_TICK = {
+  fill: "var(--text-plain)",
+  className: "text-[10px] font-bold [direction:ltr]",
+};
+const CHART_MARGIN = { top: 28, right: 20, bottom: 0, left: 20 };
 
 type RevenueAreaChartProps = {
   points: RevenuePoint[];
@@ -68,7 +71,7 @@ export default function RevenueAreaChart({ points, revenuePeriod }: RevenueAreaC
           <XAxis
             dataKey="label"
             reversed={isRtl}
-            interval={0}
+            interval="preserveStartEnd"
             tick={AXIS_TICK}
             tickLine={false}
             axisLine={false}
@@ -77,7 +80,7 @@ export default function RevenueAreaChart({ points, revenuePeriod }: RevenueAreaC
 
           <YAxis
             orientation={isRtl ? "right" : "left"}
-            width={Y_AXIS_WIDTH}
+            width="auto"
             domain={[0, "auto"]}
             niceTicks="snap125"
             tickCount={Y_AXIS_TICK_COUNT}
