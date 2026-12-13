@@ -3,6 +3,9 @@ import type { RevenuePeriod } from "@/shared/lib/types/dashboard/statistics";
 // The stats and lists do not depend on the revenue period, so they share the monthly request with the charts.
 export const OVERVIEW_STATS_PERIOD: RevenuePeriod = "monthly";
 
+// Used only when the API response has no currency.
+export const DEFAULT_CURRENCY = "EGP";
+
 // Taken from Figma (0 to 4 are red). Not confirmed by the mentor yet.
 export const LOW_STOCK_DANGER_MAX = 4;
 

@@ -2,14 +2,15 @@
 
 import { useTranslations } from "next-intl";
 
+import { OverviewListSkeleton } from "@/shared/components/skeletons/dashboard/overview-list.skeleton";
 import { useLowStockProducts } from "@/shared/lib/apis/dashboard/queries/use-overview-stats";
 import { LOW_STOCK_DANGER_MAX } from "@/shared/lib/constants/overview-stats.constant";
 import { cn } from "@/shared/lib/utils/tailwindcn.utils";
 import { ScrollArea } from "@/shared/ui/scroll-area";
 import { ListCard } from "./list-card";
-import { ListEmpty, ListError, ListLoading } from "./list-states";
+import { ListEmpty, ListError } from "./list-states";
 
-export function LowStockCard() {
+export function LowStockCard({ className }: { className?: string }) {
   // Translation
   const t = useTranslations("overviewStats.lowStock");
 
@@ -18,7 +19,7 @@ export function LowStockCard() {
 
   // Functions
   const renderContent = () => {
-    if (isPending) return <ListLoading label={t("loading")} />;
+    if (isPending) return <OverviewListSkeleton label={t("loading")} />;
     if (isError) return <ListError message={t("error")} onRetry={() => refetch()} />;
     if (products.length === 0) return <ListEmpty message={t("empty")} />;
 
@@ -28,15 +29,15 @@ export function LowStockCard() {
           {products.map(({ id, title, stock }) => (
             <li
               key={id}
-              className="flex items-center justify-between gap-3 border-b border-black/8 pb-2.5 text-text-plain dark:border-white/10"
+              className="flex items-center justify-between gap-3 border-b border-border-muted pb-2.5 text-text-plain"
             >
-              <span title={title} className="truncate text-base leading-[1.2]">
+              <span title={title} className="truncate text-base leading-compact">
                 {title}
               </span>
 
               <span
                 className={cn(
-                  "shrink-0 text-sm leading-[1.2]",
+                  "shrink-0 text-sm leading-compact",
                   stock <= LOW_STOCK_DANGER_MAX && "text-text-danger"
                 )}
               >
@@ -50,7 +51,7 @@ export function LowStockCard() {
   };
 
   return (
-    <ListCard title={t("title")} titleId="low-stock-title">
+    <ListCard title={t("title")} titleId="low-stock-title" className={className}>
       {renderContent()}
     </ListCard>
   );

@@ -5,7 +5,7 @@
       "statsLabel": "إحصائيات المتجر",
       "loading": "جاري التحميل...",
       "totalError": "تعذر التحميل. حاول مرة أخرى",
-      "currency": "ج.م",
+      "currency": "{currency, select, EGP {ج.م} other {{currency}}}",
       "totalProducts": "إجمالي المنتجات",
       "totalOrders": "إجمالي الطلبات",
       "totalCategories": "إجمالي التصنيفات",
@@ -13,22 +13,22 @@
     },
     "allCategories": {
       "title": "كل التصنيفات",
-      "products": "{count} منتج",
+      "products": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
       "loading": "جاري تحميل التصنيفات...",
       "empty": "لا توجد تصنيفات حتى الآن.",
       "error": "تعذر تحميل التصنيفات."
     },
     "topSelling": {
       "title": "المنتجات الأكثر مبيعًا",
-      "price": "({price} ج.م)",
-      "sales": "<bold>{count}</bold> مبيعات",
+      "price": "({price} {currency, select, EGP {ج.م} other {{currency}}})",
+      "sales": "{count, plural, one {<bold>#</bold> عملية بيع} two {<bold>#</bold> عمليتا بيع} few {<bold>#</bold> عمليات بيع} other {<bold>#</bold> عملية بيع}}",
       "loading": "جاري تحميل المنتجات الأكثر مبيعًا...",
       "empty": "لا توجد مبيعات حتى الآن.",
       "error": "تعذر تحميل المنتجات الأكثر مبيعًا."
     },
     "lowStock": {
       "title": "منتجات قليلة المخزون",
-      "stock": "{count} منتج",
+      "stock": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
       "loading": "جاري تحميل المنتجات قليلة المخزون...",
       "empty": "لا توجد منتجات قليلة المخزون.",
       "error": "تعذر تحميل المنتجات قليلة المخزون."

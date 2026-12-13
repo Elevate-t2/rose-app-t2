@@ -5,7 +5,7 @@
       "statsLabel": "Store statistics",
       "loading": "Loading...",
       "totalError": "Couldn't load. Try again",
-      "currency": "EGP",
+      "currency": "{currency}",
       "totalProducts": "Total products",
       "totalOrders": "Total orders",
       "totalCategories": "Total categories",
@@ -13,22 +13,22 @@
     },
     "allCategories": {
       "title": "All Categories",
-      "products": "{count} Products",
+      "products": "{count, plural, one {# Product} other {# Products}}",
       "loading": "Loading categories...",
       "empty": "There are no categories yet.",
       "error": "We couldn't load the categories."
     },
     "topSelling": {
       "title": "Top Selling Products",
-      "price": "({price} EGP)",
-      "sales": "<bold>{count}</bold> Sales",
+      "price": "({price} {currency})",
+      "sales": "{count, plural, one {<bold>#</bold> Sale} other {<bold>#</bold> Sales}}",
       "loading": "Loading top selling products...",
       "empty": "There are no sales yet.",
       "error": "We couldn't load the top selling products."
     },
     "lowStock": {
       "title": "Low Stock Products",
-      "stock": "{count} Products",
+      "stock": "{count, plural, one {# Product} other {# Products}}",
       "loading": "Loading low stock products...",
       "empty": "No products are low on stock.",
       "error": "We couldn't load the low stock products."

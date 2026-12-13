@@ -2,24 +2,32 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 
-import { useTopSellingProducts } from "@/shared/lib/apis/dashboard/queries/use-overview-stats";
-import { TOP_SELLING_HIGHLIGHTS } from "@/shared/lib/constants/overview-stats.constant";
+import { OverviewListSkeleton } from "@/shared/components/skeletons/dashboard/overview-list.skeleton";
+import {
+  useStatisticsCurrency,
+  useTopSellingProducts,
+} from "@/shared/lib/apis/dashboard/queries/use-overview-stats";
+import {
+  DEFAULT_CURRENCY,
+  TOP_SELLING_HIGHLIGHTS,
+} from "@/shared/lib/constants/overview-stats.constant";
 import { cn } from "@/shared/lib/utils/tailwindcn.utils";
 import { ScrollArea } from "@/shared/ui/scroll-area";
 import { ListCard } from "./list-card";
-import { ListEmpty, ListError, ListLoading } from "./list-states";
+import { ListEmpty, ListError } from "./list-states";
 
-export function TopSellingCard() {
+export function TopSellingCard({ className }: { className?: string }) {
   // Translation
   const t = useTranslations("overviewStats.topSelling");
   const format = useFormatter();
 
   // Query
   const { data: products, isPending, isError, refetch } = useTopSellingProducts();
+  const { data: currency = DEFAULT_CURRENCY } = useStatisticsCurrency();
 
   // Functions
   const renderContent = () => {
-    if (isPending) return <ListLoading label={t("loading")} />;
+    if (isPending) return <OverviewListSkeleton label={t("loading")} />;
     if (isError) return <ListError message={t("error")} onRetry={() => refetch()} />;
     if (products.length === 0) return <ListEmpty message={t("empty")} />;
 
@@ -30,7 +38,7 @@ export function TopSellingCard() {
             <li
               key={productId}
               className={cn(
-                "flex items-center justify-between gap-3 rounded-[0.25rem] bg-bg-muted px-2.5 py-1.5 text-text-plain",
+                "flex items-center justify-between gap-3 rounded-xs bg-bg-muted px-2.5 py-1.5 text-text-plain",
                 TOP_SELLING_HIGHLIGHTS[index]
               )}
             >
@@ -38,18 +46,18 @@ export function TopSellingCard() {
                 <span
                   title={title}
                   className={cn(
-                    "truncate text-base leading-[1.2]",
+                    "truncate text-base leading-compact",
                     index < TOP_SELLING_HIGHLIGHTS.length && "font-medium"
                   )}
                 >
                   {title}
                 </span>
-                <span className="shrink-0 text-[0.625rem]">
-                  {t("price", { price: format.number(unitPrice) })}
+                <span className="shrink-0 text-2xs">
+                  {t("price", { price: format.number(unitPrice), currency })}
                 </span>
               </p>
 
-              <p className="shrink-0 text-sm leading-[1.2]">
+              <p className="shrink-0 text-sm leading-compact">
                 {t.rich("sales", {
                   count: totalSales,
                   bold: (chunks) => <span className="font-bold">{chunks}</span>,
@@ -63,7 +71,7 @@ export function TopSellingCard() {
   };
 
   return (
-    <ListCard title={t("title")} titleId="top-selling-title">
+    <ListCard title={t("title")} titleId="top-selling-title" className={className}>
       {renderContent()}
     </ListCard>
   );

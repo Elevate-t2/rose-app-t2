@@ -3,7 +3,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 
-import { OVERVIEW_STATS_PERIOD } from "@/shared/lib/constants/overview-stats.constant";
+import {
+  DEFAULT_CURRENCY,
+  OVERVIEW_STATS_PERIOD,
+} from "@/shared/lib/constants/overview-stats.constant";
 import type { StatisticsTotal } from "@/shared/lib/types/dashboard/overview-statistics";
 import type { AdminStatistics } from "@/shared/lib/types/dashboard/statistics";
 import { statisticsQueryOptions } from "../statistics.options";
@@ -25,6 +28,10 @@ function useStatisticsPart<TPart>(pick: (statistics: AdminStatistics) => TPart |
 
 export function useStatisticsTotal(total: StatisticsTotal) {
   return useStatisticsPart((statistics) => statistics.summary?.[total]);
+}
+
+export function useStatisticsCurrency() {
+  return useStatisticsPart((statistics) => statistics.summary?.currency ?? DEFAULT_CURRENCY);
 }
 
 export function useCategoriesProducts() {
