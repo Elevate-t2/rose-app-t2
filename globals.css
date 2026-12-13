@@ -142,6 +142,13 @@
   --bg-companies-card: var(--maroon-50);
   --bg-heading-band: var(--maroon-50);
   --bg-overlay: color-mix(in srgb, var(--black) 50%, transparent);
+  /* dashboard overview (Figma) */
+  --stat-products: var(--maroon-600);
+  --stat-categories: #753cbf;
+  --stat-revenue: #008961;
+  --rank-gold: #dfac16;
+  --rank-silver: #757f95;
+  --rank-bronze: #914400;
 
   --bg-primary: var(--maroon-800);
   --bg-primary-saturated: var(--maroon-700);
@@ -451,6 +458,12 @@
   --color-bg-companies-card: var(--bg-companies-card);
   --color-bg-heading-band: var(--bg-heading-band);
   --color-bg-overlay: var(--bg-overlay);
+  --color-stat-products: var(--stat-products);
+  --color-stat-categories: var(--stat-categories);
+  --color-stat-revenue: var(--stat-revenue);
+  --color-rank-gold: var(--rank-gold);
+  --color-rank-silver: var(--rank-silver);
+  --color-rank-bronze: var(--rank-bronze);
   --color-bg-primary: var(--bg-primary);
   --color-bg-primary-saturated: var(--bg-primary-saturated);
   --color-bg-primary-strong: var(--bg-primary-strong);
