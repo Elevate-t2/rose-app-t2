@@ -6,8 +6,8 @@ export const OVERVIEW_STATS_PERIOD: RevenuePeriod = "monthly";
 // Used only when the API response has no currency.
 export const DEFAULT_CURRENCY = "EGP";
 
-// Taken from Figma (0 to 4 are red). Not confirmed by the mentor yet.
-export const LOW_STOCK_DANGER_MAX = 4;
+// Confirmed by the mentor: a stock of 5 or less is shown in red.
+export const LOW_STOCK_DANGER_MAX = 5;
 
 // Gold, silver and bronze rows for ranks 1 to 3.
 export const TOP_SELLING_HIGHLIGHTS = [
