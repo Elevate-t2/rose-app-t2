@@ -99,7 +99,6 @@
     "logoAlt": "Rose App Logo",
     "searchPlaceholder": "What awesome gift are you looking for?",
     "login": "Login",
-    "account": "My Account",
     "wishlist": "Wishlist",
     "cart": "Cart",
     "notifications": "Notifications",
@@ -189,8 +188,7 @@
       "title": "Occasion",
       "loading": "Loading occasions...",
       "error": "Failed to load occasions.",
-      "reset": "Reset",
-      "loadingMore": "Loading..."
+      "reset": "Reset"
     },
     "rating": {
       "title": "Rating",

@@ -30,7 +30,10 @@ export function LocaleSwitcher() {
       className="h-10 gap-2 px-2 hover:bg-transparent sm:px-4"
     >
       <span
-        className={cn(`text-sm font-normal sm:text-base`, locale === "en" ? "font-arabic" : "font-english")}
+        className={cn(
+          "text-sm font-normal sm:text-base",
+          locale === "en" ? "font-arabic" : "font-english"
+        )}
       >
         {locale === "en" ? "العربية" : "English"}
       </span>

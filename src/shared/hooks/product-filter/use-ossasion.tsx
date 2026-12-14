@@ -1,27 +1,15 @@
 "use client";
 
-
+import { useQuery } from "@tanstack/react-query";
 
 import { getOccasions } from "@/shared/lib/apis/product-filter/occasions/ossasion.service";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { OCCASIONS_FILTER_LIMIT } from "@/shared/lib/constants/products.constant";
 
-
+// The filter shows every occasion, so one request with a high limit is enough.
 export function useOccasions(search?: string) {
-  return useInfiniteQuery({
+  return useQuery({
     queryKey: ["occasions", search],
-    queryFn: ({ pageParam }) =>
-      getOccasions({
-        page: pageParam,
-        limit: 20,
-        search,
-      }),
-    initialPageParam: 1,
-    getNextPageParam: (lastPage) => {
-      const metadata = lastPage.payload?.metadata;
-
-      if (!metadata) return undefined;
-
-      return metadata.page < metadata.totalPages ? metadata.page + 1 : undefined;
-    },
+    queryFn: () => getOccasions({ limit: OCCASIONS_FILTER_LIMIT, search }),
+    select: (response) => response.payload?.data ?? [],
   });
 }

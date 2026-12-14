@@ -5,8 +5,6 @@ import { useTranslations } from "next-intl";
 import { LoaderCircle, ShoppingCart, Star, Trash2 } from "lucide-react";
 
 import { LOGO } from "@/../public/assets";
-import { LoginPromptDialog } from "@/shared/components/cart/login-prompt-dialog";
-import { useCartItemAction } from "@/shared/hooks/cart/use-cart-item-action";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils/tailwindcn.utils";
 import { getProductPricing } from "@/shared/lib/utils/product";
@@ -27,24 +25,14 @@ export function WishlistItemRow({
   onRemove,
   onExploreSimilar,
 }: WishlistItemRowProps) {
+  // Translation
   const t = useTranslations("wishlist");
 
+  // Variables
   const { product } = item;
-  const inStock = product.stock > 0;
-
-  // Same cart rule as the product card and details page
-  const {
-    label: cartLabel,
-    isInCart,
-    isPending: isAddingToCart,
-    isDisabled: isCartDisabled,
-    isLoginPromptOpen,
-    setIsLoginPromptOpen,
-    handleAdd,
-  } = useCartItemAction({ productId: product.id, isOutOfStock: !inStock });
+  const isInStock = product.stock > 0;
   const pricing = getProductPricing(product);
-  // One decimal, e.g. 3.666… → 3.7, 4.0 → 4
-  const rating = Number((product.rating ?? 0).toFixed(1));
+  const rating = product.rating ?? 0;
   const ratingsCount = product.ratings ?? 0;
 
   return (
@@ -57,7 +45,7 @@ export function WishlistItemRow({
           sizes="117px"
           className={cn(
             "object-cover transition-opacity",
-            inStock ? "opacity-100" : "opacity-60"
+            isInStock ? "opacity-100" : "opacity-60"
           )}
         />
       </div>
@@ -67,10 +55,10 @@ export function WishlistItemRow({
           <span
             className={cn(
               "block text-xs font-medium",
-              inStock ? "text-text-success" : "text-text-danger"
+              isInStock ? "text-text-success" : "text-text-danger"
             )}
           >
-            {inStock ? t("inStock") : t("outOfStock")}
+            {isInStock ? t("inStock") : t("outOfStock")}
           </span>
 
           <h2 className="truncate text-base font-bold text-text-plain sm:text-lg">
@@ -92,11 +80,9 @@ export function WishlistItemRow({
           <span className="text-lg font-bold leading-none text-text-plain sm:text-xl">
             {formatPrice(pricing.current)}
           </span>
-          <span className="text-xs font-semibold text-text-plain">
-            {t("currency")}
-          </span>
+          <span className="text-xs font-semibold text-text-plain">{t("currency")}</span>
           {pricing.hasDiscount && (
-            <span className="text-xs text-text-muted line-through sm:text-sm ltr:ml-1 rtl:mr-1">
+            <span className="text-xs text-text-muted line-through sm:text-sm ms-1">
               {formatPrice(pricing.original)} {t("currency")}
             </span>
           )}
@@ -118,21 +104,15 @@ export function WishlistItemRow({
           )}
         </button>
 
-        {inStock ? (
+        {isInStock ? (
           <Button
             variant="primary"
             size="sm"
-            disabled={isCartDisabled}
-            aria-busy={isAddingToCart}
-            onClick={handleAdd}
-            className="flex h-9 cursor-pointer items-center gap-2 rounded-lg bg-bg-primary px-4 text-xs font-medium text-text-inverse shadow-none disabled:opacity-60 sm:text-sm"
+            disabled
+            className="flex h-9 items-center gap-2 rounded-lg bg-bg-primary px-4 text-xs font-medium text-text-inverse opacity-60 shadow-none sm:text-sm"
           >
-            {isAddingToCart ? (
-              <LoaderCircle className="size-4 animate-spin" />
-            ) : (
-              <ShoppingCart className="size-4" />
-            )}
-            {isInCart ? cartLabel : t("addToCart")}
+            <ShoppingCart className="size-4" />
+            {t("addToCart")}
           </Button>
         ) : (
           <Button
@@ -145,8 +125,6 @@ export function WishlistItemRow({
           </Button>
         )}
       </div>
-
-      <LoginPromptDialog isOpen={isLoginPromptOpen} onOpenChange={setIsLoginPromptOpen} />
     </li>
   );
 }

@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
-import { X } from "lucide-react";
 import Image from "next/image";
-import { useOccasions } from "@/shared/hooks/product-filter/use-ossasion";
-import { Button } from "@/shared/ui/button";
-import { cn } from "@/shared/lib/utils/tailwindcn.utils";
+import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
+
+import { useOccasions } from "@/shared/hooks/product-filter/use-ossasion";
+import { cn } from "@/shared/lib/utils/tailwindcn.utils";
+import { Button } from "@/shared/ui/button";
 
 type OccasionFilterProps = {
   value: string | null;
@@ -14,28 +14,11 @@ type OccasionFilterProps = {
 };
 
 export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
+  // Translation
   const t = useTranslations("filters.occasion");
 
-  const {
-    data,
-    isLoading,
-    isError,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-  } = useOccasions();
-
-  const occasions = useMemo(() => {
-    return data?.pages.flatMap((page) => page.payload?.data ?? []) ?? [];
-  }, [data]);
-
-  // The list is short, so load every page right away. An IntersectionObserver
-  // never fires while the filters panel is collapsed on mobile/tablet.
-  useEffect(() => {
-    if (hasNextPage && !isFetchingNextPage) {
-      fetchNextPage();
-    }
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+  // Query
+  const { data: occasions = [], isLoading, isError } = useOccasions();
 
   if (isLoading) {
     return <p className="text-sm text-text-muted">{t("loading")}</p>;
@@ -44,6 +27,9 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
   if (isError) {
     return <p className="text-sm text-text-danger">{t("error")}</p>;
   }
+
+  // Nothing to filter by
+  if (occasions.length === 0) return null;
 
   return (
     <section className="space-y-3 border-b border-border-plain pb-4">
@@ -74,9 +60,7 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
               onClick={() => onChange(isSelected ? null : occasion.id)}
               className={cn(
                 "relative aspect-[4/3] h-auto w-full overflow-hidden rounded-xl p-0",
-                isSelected
-                  ? "shadow-lg shadow-bg-primary/50"
-                  : "shadow-sm hover:shadow-none"
+                isSelected ? "shadow-lg shadow-bg-primary/50" : "shadow-sm hover:shadow-none"
               )}
             >
               {occasion.image && (
@@ -103,10 +87,6 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
           );
         })}
       </div>
-
-      {isFetchingNextPage && (
-        <p className="py-2 text-center text-sm text-text-muted">{t("loadingMore")}</p>
-      )}
     </section>
   );
 }

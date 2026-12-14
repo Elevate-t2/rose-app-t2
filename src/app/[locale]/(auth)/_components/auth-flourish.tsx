@@ -1,12 +1,12 @@
 import Image from "next/image";
 
+import { cn } from "@/shared/lib/utils/tailwindcn.utils";
+
 interface AuthFlourishProps {
   position: "top" | "bottom";
 }
 
-export default function AuthFlourish({
-  position,
-}: AuthFlourishProps) {
+export default function AuthFlourish({ position }: AuthFlourishProps) {
   const isBottom = position === "bottom";
 
   return (
@@ -17,7 +17,7 @@ export default function AuthFlourish({
         alt=""
         width={280}
         height={45}
-        className={`${isBottom ? "rotate-180" : ""} h-auto max-w-full dark:hidden`}
+        className={cn("h-auto max-w-full dark:hidden", isBottom && "rotate-180")}
       />
 
       {/* Dark Theme */}
@@ -26,7 +26,7 @@ export default function AuthFlourish({
         alt=""
         width={280}
         height={45}
-        className={`hidden ${isBottom ? "rotate-180" : ""} h-auto max-w-full dark:block`}
+        className={cn("hidden h-auto max-w-full dark:block", isBottom && "rotate-180")}
       />
     </div>
   );
