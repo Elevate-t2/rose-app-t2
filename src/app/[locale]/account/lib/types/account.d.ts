@@ -1,3 +1,5 @@
+import type { ActionErrorCode } from "@/shared/lib/types/api";
+
 export type Gender = "MALE" | "FEMALE";
 
 export interface UserProfile {
@@ -14,12 +16,6 @@ export interface UserProfile {
   role: string;
   createdAt: string;
   updatedAt: string;
-}
-
-export interface ApiSuccess<T> {
-  status: true;
-  code: number;
-  payload: T;
 }
 
 export interface ApiFieldError {
@@ -51,17 +47,8 @@ export interface ChangePasswordBody {
   confirmPassword: string;
 }
 
-export type ActionErrorCode =
-  | "notConfigured"
-  | "unauthenticated"
-  | "network"
-  | "badRequest"
-  | "unknown";
-
 export type ActionResult = { ok: true } | { ok: false; code: ActionErrorCode };
 
 export type ProfileResult =
   | { ok: true; user: UserProfile }
   | { ok: false; code: ActionErrorCode };
-
-export type FetchResult<T> = { ok: true; data: T } | { ok: false; code: ActionErrorCode };

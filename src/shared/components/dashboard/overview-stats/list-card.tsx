@@ -1,22 +1,22 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
-import { dashboardFontClassName } from "@/shared/lib/fonts/dashboard.font";
 import { cn } from "@/shared/lib/utils/tailwindcn.utils";
 
 type ListCardProps = {
   title: string;
-  titleId: string;
   className?: string;
   children: ReactNode;
 };
 
-export function ListCard({ title, titleId, className, children }: ListCardProps) {
+export function ListCard({ title, className, children }: ListCardProps) {
+  // Hooks
+  const titleId = useId();
+
   return (
     <section
       aria-labelledby={titleId}
       className={cn(
         "flex h-full min-h-0 w-full flex-col gap-6 rounded-2xl bg-bg-plain p-6",
-        dashboardFontClassName,
         className
       )}
     >

@@ -1,6 +1,6 @@
 "use server";
 
-import { authorizedFetch } from "@/app/[locale]/account/lib/server/authorized-fetch";
+import { authorizedFetch } from "@/shared/lib/server/authorized-fetch";
 import { STATISTICS_ENDPOINTS } from "@/shared/lib/apis/dashboard/statistics.endpoint";
 import type { AdminStatistics, RevenuePeriod } from "@/shared/lib/types/dashboard/statistics";
 

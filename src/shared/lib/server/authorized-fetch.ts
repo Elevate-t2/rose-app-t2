@@ -1,7 +1,7 @@
 import { getToken as getJwt } from "next-auth/jwt";
 import { cookies, headers } from "next/headers";
 
-import type { ActionErrorCode, ApiSuccess, FetchResult } from "../types/account";
+import type { ActionErrorCode, ApiSuccess, FetchResult } from "@/shared/lib/types/api";
 
 // The API token lives inside the NextAuth JWT cookie (see src/auth.ts).
 async function getToken(): Promise<string | undefined> {
@@ -38,7 +38,7 @@ function buildAuthorizedUrl(baseUrl: string, path: string): string | null {
       : `/${rawPathname}`;
     const endpointPath =
       basePath.endsWith("/api") &&
-      (normalizedPath === "/api" || normalizedPath.startsWith("/api/"))
+        (normalizedPath === "/api" || normalizedPath.startsWith("/api/"))
         ? normalizedPath.slice("/api".length)
         : normalizedPath;
 

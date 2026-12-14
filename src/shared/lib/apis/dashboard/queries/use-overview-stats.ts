@@ -7,8 +7,7 @@ import {
   DEFAULT_CURRENCY,
   OVERVIEW_STATS_PERIOD,
 } from "@/shared/lib/constants/overview-stats.constant";
-import type { StatisticsTotal } from "@/shared/lib/types/dashboard/overview-statistics";
-import type { AdminStatistics } from "@/shared/lib/types/dashboard/statistics";
+import type { AdminStatistics, StatisticsTotal } from "@/shared/lib/types/dashboard/statistics";
 import { statisticsQueryOptions } from "../statistics.options";
 
 // Every card reads its own part of the same cached response, so one bad part only breaks its own card.

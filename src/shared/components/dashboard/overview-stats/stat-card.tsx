@@ -4,28 +4,24 @@ import type { ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { StatValueSkeleton } from "@/shared/components/skeletons/dashboard/stat-value.skeleton";
-import {
-  useStatisticsCurrency,
-  useStatisticsTotal,
-} from "@/shared/lib/apis/dashboard/queries/use-overview-stats";
-import type { StatisticsTotal } from "@/shared/lib/types/dashboard/overview-statistics";
+import { useStatisticsTotal } from "@/shared/lib/apis/dashboard/queries/use-overview-stats";
+import type { StatisticsTotal } from "@/shared/lib/types/dashboard/statistics";
 import { cn } from "@/shared/lib/utils/tailwindcn.utils";
 
 type StatCardProps = {
   total: StatisticsTotal;
   icon: ReactNode;
   className: string;
-  withCurrency?: boolean;
+  currency?: string;
 };
 
-export function StatCard({ total, icon, className, withCurrency = false }: StatCardProps) {
+export function StatCard({ total, icon, className, currency }: StatCardProps) {
   // Translation
-  const t = useTranslations("overviewStats.stats");
+  const t = useTranslations("dashboard.overviewStats.stats");
   const format = useFormatter();
 
   // Query
   const { data: value, isPending, isError, refetch } = useStatisticsTotal(total);
-  const { data: currency } = useStatisticsCurrency();
 
   // Functions
   const renderValue = () => {
@@ -46,7 +42,7 @@ export function StatCard({ total, icon, className, withCurrency = false }: StatC
     return (
       <p className="text-2xl leading-none font-semibold">
         {format.number(value)}
-        {withCurrency && currency && (
+        {currency && (
           <span className="ms-1.5 text-xs font-medium">{t("currency", { currency })}</span>
         )}
       </p>

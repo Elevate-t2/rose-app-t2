@@ -1,37 +1,39 @@
 {
-  "overviewStats": {
-    "retry": "Try again",
-    "stats": {
-      "statsLabel": "Store statistics",
-      "loading": "Loading...",
-      "totalError": "Couldn't load. Try again",
-      "currency": "{currency}",
-      "totalProducts": "Total products",
-      "totalOrders": "Total orders",
-      "totalCategories": "Total categories",
-      "totalRevenue": "Total revenue"
-    },
-    "allCategories": {
-      "title": "All Categories",
-      "products": "{count, plural, one {# Product} other {# Products}}",
-      "loading": "Loading categories...",
-      "empty": "There are no categories yet.",
-      "error": "We couldn't load the categories."
-    },
-    "topSelling": {
-      "title": "Top Selling Products",
-      "price": "({price} {currency})",
-      "sales": "{count, plural, one {<bold>#</bold> Sale} other {<bold>#</bold> Sales}}",
-      "loading": "Loading top selling products...",
-      "empty": "There are no sales yet.",
-      "error": "We couldn't load the top selling products."
-    },
-    "lowStock": {
-      "title": "Low Stock Products",
-      "stock": "{count, plural, one {# Product} other {# Products}}",
-      "loading": "Loading low stock products...",
-      "empty": "No products are low on stock.",
-      "error": "We couldn't load the low stock products."
+  "dashboard": {
+    "overviewStats": {
+      "retry": "Try again",
+      "stats": {
+        "statsLabel": "Store statistics",
+        "loading": "Loading...",
+        "totalError": "Couldn't load. Try again",
+        "currency": "{currency}",
+        "totalProducts": "Total products",
+        "totalOrders": "Total orders",
+        "totalCategories": "Total categories",
+        "totalRevenue": "Total revenue"
+      },
+      "allCategories": {
+        "title": "All Categories",
+        "products": "{count, plural, one {# Product} other {# Products}}",
+        "loading": "Loading categories...",
+        "empty": "There are no categories yet.",
+        "error": "We couldn't load the categories."
+      },
+      "topSelling": {
+        "title": "Top Selling Products",
+        "price": "({price} {currency})",
+        "sales": "{count, plural, one {<bold>#</bold> Sale} other {<bold>#</bold> Sales}}",
+        "loading": "Loading top selling products...",
+        "empty": "There are no sales yet.",
+        "error": "We couldn't load the top selling products."
+      },
+      "lowStock": {
+        "title": "Low Stock Products",
+        "stock": "{count, plural, one {# Product} other {# Products}}",
+        "loading": "Loading low stock products...",
+        "empty": "No products are low on stock.",
+        "error": "We couldn't load the low stock products."
+      }
     }
   },
   "home": {

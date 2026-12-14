@@ -1,7 +1,7 @@
 "use server";
 
+import { authorizedFetch } from "@/shared/lib/server/authorized-fetch";
 import { ACCOUNT_ENDPOINTS } from "../apis/account.endpoint";
-import { authorizedFetch } from "../server/authorized-fetch";
 import type { ActionResult, ChangePasswordBody, UpdateProfileBody } from "../types/account";
 
 export async function changePasswordAction(body: ChangePasswordBody): Promise<ActionResult> {

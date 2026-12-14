@@ -12,7 +12,7 @@ export function ListEmpty({ message }: { message: string }) {
 
 export function ListError({ message, onRetry }: { message: string; onRetry: () => void }) {
   // Translation
-  const t = useTranslations("overviewStats");
+  const t = useTranslations("dashboard.overviewStats");
 
   return (
     <div

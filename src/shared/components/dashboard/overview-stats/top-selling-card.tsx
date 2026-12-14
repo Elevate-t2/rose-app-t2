@@ -18,7 +18,7 @@ import { ListEmpty, ListError } from "./list-states";
 
 export function TopSellingCard({ className }: { className?: string }) {
   // Translation
-  const t = useTranslations("overviewStats.topSelling");
+  const t = useTranslations("dashboard.overviewStats.topSelling");
   const format = useFormatter();
 
   // Query
@@ -71,7 +71,7 @@ export function TopSellingCard({ className }: { className?: string }) {
   };
 
   return (
-    <ListCard title={t("title")} titleId="top-selling-title" className={className}>
+    <ListCard title={t("title")} className={className}>
       {renderContent()}
     </ListCard>
   );

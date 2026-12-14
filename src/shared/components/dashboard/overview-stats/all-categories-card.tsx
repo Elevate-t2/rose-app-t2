@@ -12,7 +12,7 @@ import { ListEmpty, ListError } from "./list-states";
 
 export function AllCategoriesCard({ className }: { className?: string }) {
   // Translation
-  const t = useTranslations("overviewStats.allCategories");
+  const t = useTranslations("dashboard.overviewStats.allCategories");
 
   // Query
   const { data: categories, isPending, isError, refetch } = useCategoriesProducts();
@@ -49,7 +49,7 @@ export function AllCategoriesCard({ className }: { className?: string }) {
   };
 
   return (
-    <ListCard title={t("title")} titleId="all-categories-title" className={cn("gap-4", className)}>
+    <ListCard title={t("title")} className={cn("gap-4", className)}>
       {renderContent()}
     </ListCard>
   );

@@ -12,7 +12,7 @@ import { ListEmpty, ListError } from "./list-states";
 
 export function LowStockCard({ className }: { className?: string }) {
   // Translation
-  const t = useTranslations("overviewStats.lowStock");
+  const t = useTranslations("dashboard.overviewStats.lowStock");
 
   // Query
   const { data: products, isPending, isError, refetch } = useLowStockProducts();
@@ -51,7 +51,7 @@ export function LowStockCard({ className }: { className?: string }) {
   };
 
   return (
-    <ListCard title={t("title")} titleId="low-stock-title" className={className}>
+    <ListCard title={t("title")} className={className}>
       {renderContent()}
     </ListCard>
   );

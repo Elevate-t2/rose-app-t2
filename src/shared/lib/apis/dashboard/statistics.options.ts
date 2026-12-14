@@ -4,6 +4,7 @@ import { getStatisticsAction } from "@/shared/lib/actions/dashboard/get-statisti
 import type { RevenuePeriod } from "@/shared/lib/types/dashboard/statistics";
 import { statisticsKeys } from "./statistics.keys";
 
+// The one source for the statistics request: the charts and the overview stats hooks both spread it.
 export function statisticsQueryOptions(revenuePeriod: RevenuePeriod) {
   return queryOptions({
     queryKey: statisticsKeys.byPeriod(revenuePeriod),
