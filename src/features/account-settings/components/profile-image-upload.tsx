@@ -12,7 +12,11 @@ interface Props {
 }
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+const ALLOWED_FILES = {
+  jpg: "image/jpeg",
+  png: "image/png",
+  gif: "image/gif",
+} as const;
 
 export function ProfileImageUpload({ photo }: Props) {
   const t = useTranslations("account.profile");
@@ -35,13 +39,15 @@ export function ProfileImageUpload({ photo }: Props) {
     if (!file) return;
 
     setError("");
-    if (!ALLOWED_TYPES.includes(file.type)) {
+    const extension = file.name.split(".").pop()?.toLowerCase();
+    const expectedMime = extension && ALLOWED_FILES[extension as keyof typeof ALLOWED_FILES];
+    if (!expectedMime || file.type !== expectedMime) {
       setError(t("avatarInvalidType"));
       event.target.value = "";
       return;
     }
     if (file.size > MAX_FILE_SIZE) {
-      setError(t("avatarTooLarge"));
+      setError(t("avatarTooLargeForAction"));
       event.target.value = "";
       return;
     }
@@ -58,7 +64,7 @@ export function ProfileImageUpload({ photo }: Props) {
 
       setPreview(null);
     } catch (uploadError) {
-      setError(uploadError instanceof Error ? uploadError.message : "Photo upload failed.");
+      setError(t("avatarUploadFailed"));
     } finally {
       event.target.value = "";
     }
@@ -78,7 +84,7 @@ export function ProfileImageUpload({ photo }: Props) {
           {photoSource ? (
             <Image
               src={photoSource}
-              alt="Profile photo"
+              alt={t("photoAlt")}
               width={64}
               height={64}
               className="size-full object-cover cursor-pointer"
@@ -102,7 +108,7 @@ export function ProfileImageUpload({ photo }: Props) {
         <input
           ref={inputRef}
           type="file"
-          accept="image/jpeg,image/png,image/gif,image/webp"
+          accept=".jpg,.png,.gif"
           onChange={handleFileChange}
           disabled={isUploading}
           className="hidden"
@@ -111,7 +117,7 @@ export function ProfileImageUpload({ photo }: Props) {
 
       <div className="min-w-0 space-y-1">
         <h2 className="text-xl font-semibold text-text-plain">{t("uploadPhoto")}</h2>
-        <p className="text-[16px]  leading-relaxed text-text-soft">{t("uploadHint")}</p>
+        <p className="text-[16px] leading-relaxed text-text-soft">{t("uploadHintForAction")}</p>
         {isUploading && (
           <p className="text-[10px] text-text-soft" role="status">
             {t("avatarUploading")}

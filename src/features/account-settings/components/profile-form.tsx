@@ -4,23 +4,29 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { useEffect } from "react";
+import { LoaderCircle } from "lucide-react";
 
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
+import { useErrorMessage } from "@/shared/lib/hooks/use-error-message";
 
 import { mapProfileToFormValues } from "../utils/map-profile";
+import { useDeleteAccount } from "../hooks/use-delete-account";
 import { useProfile, useUpdateProfile } from "../hooks/use-profile";
 import { profileSchema, type ProfileFormValues } from "../schemas/profile.schema";
+import { DeleteAccountDialog } from "./delete-account-dialog";
 import { ProfileImageUpload } from "./profile-image-upload";
-import { LoaderCircle } from "lucide-react";
 
 const fieldClassName =
   "h-9 w-full rounded-md border border-border-muted bg-bg-plain px-3 text-xs text-text-plain shadow-xs outline-none transition-colors placeholder:text-text-muted hover:border-border-default focus:border-border-primary focus:ring-2 focus:ring-border-primary/20";
 
 export function ProfileForm() {
   const t = useTranslations("account.profile");
-  const { data, isLoading, isError, error } = useProfile();
+  const validation = useTranslations("account.validation");
+  const getErrorMessage = useErrorMessage();
+  const { data, isLoading, isError } = useProfile();
   const updateMutation = useUpdateProfile();
+  const deleteMutation = useDeleteAccount();
   const user = data?.payload.user;
 
   const {
@@ -47,20 +53,32 @@ export function ProfileForm() {
   };
 
   if (isLoading) {
-    return <p className=" text-text-soft flex items-center justify-center   "> <LoaderCircle className="animate-spin" /> </p>;
+    return (
+      <p className="flex items-center justify-center text-text-soft" role="status">
+        <LoaderCircle className="animate-spin" aria-hidden="true" />
+      </p>
+    );
   }
 
   if (isError) {
     return (
       <p className="text-sm text-text-danger" role="alert">
-        {error.message || "Failed to load profile"}
+        {t("loadError")}
       </p>
     );
   }
 
   if (!user) return null;
 
-  const genderLabel = user.gender === "MALE" ? "Male" : "Female";
+  const genderLabel = user.gender === "MALE" ? t("genders.male") : t("genders.female");
+
+  function errorText(message?: string) {
+    return message ? validation(message) : undefined;
+  }
+
+  function confirmDelete(closeDialog: () => void) {
+    deleteMutation.mutate(undefined, { onSuccess: closeDialog });
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -68,33 +86,29 @@ export function ProfileForm() {
 
       <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
         <label className="block min-w-0">
-          <span className="mb-1 block text-base font-medium text-text-plain">
-            {t("firstName")}
-          </span>
+          <span className="mb-1 block text-base font-medium text-text-plain">{t("firstName")}</span>
           <input
             {...register("firstName")}
             aria-invalid={Boolean(errors.firstName)}
-            className={`${fieldClassName}  text-[14px] ` }
+            className={`${fieldClassName} text-[14px]`}
           />
           {errors.firstName && (
             <span className="mt-1 block text-base text-text-danger" role="alert">
-              {errors.firstName.message}
+              {errorText(errors.firstName.message)}
             </span>
           )}
         </label>
 
         <label className="block min-w-0">
-          <span className="mb-1 block text-base font-medium text-text-plain">
-            {t("lastName")}
-          </span>
+          <span className="mb-1 block text-base font-medium text-text-plain">{t("lastName")}</span>
           <input
             {...register("lastName")}
             aria-invalid={Boolean(errors.lastName)}
-         className={`${fieldClassName}  text-[14px] ` }
+            className={`${fieldClassName} text-[14px]`}
           />
           {errors.lastName && (
             <span className="mt-1 block text-base text-text-danger" role="alert">
-              {errors.lastName.message}
+              {errorText(errors.lastName.message)}
             </span>
           )}
         </label>
@@ -129,7 +143,7 @@ export function ProfileForm() {
           />
           {errors.phone && (
             <span className="mt-1 block text-base text-text-danger" role="alert">
-              {errors.phone.message}
+              {errorText(errors.phone.message)}
             </span>
           )}
         </label>
@@ -140,25 +154,25 @@ export function ProfileForm() {
             value={genderLabel}
             readOnly
             aria-readonly="true"
-            className={`${fieldClassName} text-[14px] cursor-not-allowed border-transparent bg-bg-[rgb(244,244,245)] text-text-muted`}
+            className={`${fieldClassName} cursor-not-allowed border-transparent bg-bg-muted text-[14px] text-text-muted`}
           />
         </label>
       </div>
 
       <div className="flex items-center justify-between pt-4">
-        <span className="text-base font-medium text-text-danger">{t("delete")}</span>
+        <DeleteAccountDialog isPending={deleteMutation.isPending} onConfirm={confirmDelete} />
         <Button
           type="submit"
           loading={updateMutation.isPending}
           className="h-9 min-w-28 rounded-md py-3.5 px-4  text-xs"
         >
-          {updateMutation.isPending ? "Saving..." : t("save")}
+          {updateMutation.isPending ? t("saving") : t("save")}
         </Button>
       </div>
 
       {updateMutation.isError && (
         <p className="text-xs text-text-danger" role="alert">
-          {updateMutation.error.message}
+          {getErrorMessage(updateMutation.error)}
         </p>
       )}
     </form>

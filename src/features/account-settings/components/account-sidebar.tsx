@@ -2,9 +2,9 @@
 
 import { LockKeyhole, LogOut, UserRoundPen } from "lucide-react";
 import { signOut } from "next-auth/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/shared/lib/utils/tailwindcn.utils";
 import { removeAuthToken } from "@/shared/lib/utils/token.util";
 
@@ -19,13 +19,13 @@ const links = [
 
 export function AccountSidebar() {
   const t = useTranslations("account.sidebar");
-  const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
 
   async function handleLogout() {
     removeAuthToken();
     await signOut({ redirect: false }).catch(() => null);
-    window.location.assign(`/${locale}/login`);
+    router.replace("/login");
   }
 
   return (

@@ -1,4 +1,4 @@
-import type { ActionErrorCode } from "../types/account-settings";
+import type { ActionErrorCode } from "../types/action";
 
 export class ActionError extends Error {
   readonly code: ActionErrorCode;

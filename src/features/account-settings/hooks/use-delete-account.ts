@@ -1,22 +1,25 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
+import { signOut } from "next-auth/react";
+import { useLocale } from "next-intl";
 import { toast } from "sonner";
 
+import { ActionError } from "@/shared/lib/errors/action-error";
+import { useErrorMessage } from "@/shared/lib/hooks/use-error-message";
+
 import { deleteAccountAction } from "../api/account-settings.actions";
-import { ActionError } from "./action-error";
 
 export function useDeleteAccount() {
-  const errorText = useTranslations("account.errors");
+  const locale = useLocale();
+  const getErrorMessage = useErrorMessage();
 
   return useMutation({
     mutationFn: async () => {
       const result = await deleteAccountAction();
       if (!result.ok) throw new ActionError(result.code);
     },
-    onError: (error: Error) => {
-      toast.error(errorText(error instanceof ActionError ? error.code : "unknown"));
-    },
+    onSuccess: () => signOut({ callbackUrl: `/${locale}/login` }),
+    onError: (error: Error) => toast.error(getErrorMessage(error)),
   });
 }

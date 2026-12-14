@@ -1,4 +1,3 @@
-
 export type Gender = "MALE" | "FEMALE";
 
 export type UserRole = "USER" | "ADMIN";

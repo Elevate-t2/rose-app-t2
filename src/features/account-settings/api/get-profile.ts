@@ -1,30 +1,15 @@
+import { ActionError } from "@/shared/lib/errors/action-error";
 
+import { getProfileAction } from "./account-settings.actions";
 import type { ProfileResponse } from "../types/profile";
 
 export async function getProfile(): Promise<ProfileResponse> {
-  const response = await fetch("/api/account/profile", {
-    cache: "no-store",
-  });
+  const result = await getProfileAction();
+  if (!result.ok) throw new ActionError(result.code);
 
-  const text = await response.text();
-
-  if (!text.trim()) {
-    throw new Error(
-      `Profile API returned an empty response. Status: ${response.status}`
-    );
-  }
-
-  let data: ProfileResponse & { message?: string };
-
-  try {
-    data = JSON.parse(text);
-  } catch {
-    throw new Error("Profile API returned invalid JSON.");
-  }
-
-  if (!response.ok || !data.status) {
-    throw new Error(data.message || "Failed to fetch profile");
-  }
-
-  return data;
+  return {
+    status: true,
+    code: 200,
+    payload: { user: result.data },
+  };
 }
