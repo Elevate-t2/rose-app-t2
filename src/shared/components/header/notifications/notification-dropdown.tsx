@@ -58,21 +58,21 @@ export function NotificationDropdown() {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="relative flex h-10 w-6 items-center justify-center
+          className="relative flex size-10 items-center justify-center
       group cursor-pointer border-0 bg-transparent outline-none"
           aria-label={t("title")}
         >
           <Bell className="h-6 w-6 group-hover:text-primary" />
 
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground">
+            <span className="absolute -top-1 -end-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground">
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           )}
         </button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="w-[380px] p-0 border-0 bg-bg-plain shadow-lg">
+      <DropdownMenuContent align="end" className="w-[calc(100vw-2rem)] max-w-95 p-0 border-0 bg-bg-plain shadow-lg">
         <NotificationHeader
           count={notifications.length}
           onClearAll={handleClearAll}

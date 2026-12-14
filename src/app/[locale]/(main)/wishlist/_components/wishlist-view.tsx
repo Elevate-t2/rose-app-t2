@@ -55,7 +55,7 @@ export function WishlistView({
   const showCount = !isLoading && !isError;
 
   // Functions
-  const goToProducts = () => router.push("/product");
+  const goToProducts = () => router.push("/products");
   const handleClear = () => clearAll(() => setConfirmOpen(false));
 
   return (
