@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
-import { authorizedFetch } from "@/shared/lib/server/authorized-fetch";
+import { authorizedFetch } from "@/app/[locale]/account/lib/server/authorized-fetch";
 import type { ActionResult } from "@/app/[locale]/account/lib/types/account";
 import { getReviews } from "../server/get-reviews";
 import type { AddReviewBody, GetReviewsParams, ReviewsResult } from "../types/review";
