@@ -34,7 +34,7 @@ export function DashboardMobileNav() {
 
   return (
     <nav
-      aria-label={t("navigation.overview")}
+      aria-label={t("navigationLabel")}
       className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-bg-plain px-2 pb-[env(safe-area-inset-bottom)] pt-2 md:hidden"
     >
       <div className="relative flex items-center justify-around">

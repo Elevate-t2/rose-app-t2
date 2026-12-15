@@ -20,27 +20,8 @@
       "loadErrorMessage": "Please check your connection and try again.",
       "retry": "Retry",
       "currency": "EGP"
-    },"dashboard": {
-  "previewWebsite": "Preview Website",
-  "userMenu": "User menu",
-  "breadcrumb": "Dashboard breadcrumb",
-  "navigation": {
-    "overview": "Overview",
-    "categories": "Categories",
-    "occasions": "Occasions",
-    "products": "Products"
-  },
-  "breadcrumbLabels": {
-    "add": "Add",
-    "edit": "Edit"
-  }
-},"account": "Account",
-"logout": "Log out",
-"overviewDescription": "Manage your store from one place.",
-"welcomeTitle": "Welcome to Rose Dashboard",
-"welcomeDescription": "Your dashboard workspace is ready. More management features will be available soon."
-,
-  "carousel": {
+    },
+    "carousel": {
       "previous": "Previous products",
       "next": "Next products"
     },
@@ -444,6 +425,7 @@
     "previewWebsite": "Preview website",
     "breadcrumb": "Dashboard breadcrumb",
     "breadcrumbRoot": "Dashboard",
+    "navigationLabel": "Dashboard navigation",
     "userMenu": "User menu",
     "fallbackUser": "Admin User",
     "account": "Account",
@@ -460,7 +442,8 @@
     },
     "breadcrumbLabels": {
       "add": "Add",
-      "edit": "Edit"
+      "edit": "Edit",
+      "account": "Account"
     }
   }
 }

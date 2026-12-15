@@ -11,20 +11,35 @@ interface DashboardBreadcrumbProps {
 }
 
 const navigationSegments = new Set(["categories", "occasions", "products"]);
-const actionSegments = new Set(["add", "edit"]);
+const labelSegments = new Set(["add", "edit", "account"]);
 
 export function DashboardBreadcrumb({ pathname }: DashboardBreadcrumbProps) {
   const t = useTranslations("dashboard");
   const segments = pathname.split("/").filter(Boolean);
   const childSegments = segments.slice(1);
 
+  const visibleItems = childSegments.reduce<Array<{ segment: string; href: string; label: string }>>(
+    (acc, segment, index) => {
+      const href = `/dashboard/${childSegments.slice(0, index + 1).join("/")}`;
+
+      if (labelSegments.has(segment)) {
+        acc.push({ segment, href, label: t(`breadcrumbLabels.${segment}`) });
+      } else if (navigationSegments.has(segment)) {
+        acc.push({ segment, href, label: t(`navigation.${segment}`) });
+      }
+
+      return acc;
+    },
+    []
+  );
+
   return (
     <nav aria-label={t("breadcrumb")} className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
       <Link
         href="/dashboard"
-        aria-current={childSegments.length === 0 ? "page" : undefined}
+        aria-current={visibleItems.length === 0 ? "page" : undefined}
         className={
-          childSegments.length === 0
+          visibleItems.length === 0
             ? "text-sm font-semibold text-text-primary"
             : "text-sm font-medium text-text-soft transition-colors hover:text-text-plain"
         }
@@ -32,15 +47,8 @@ export function DashboardBreadcrumb({ pathname }: DashboardBreadcrumbProps) {
         {t("breadcrumbRoot")}
       </Link>
 
-      {childSegments.map((segment, index) => {
-        const isLast = index === childSegments.length - 1;
-        const href = `/dashboard/${childSegments.slice(0, index + 1).join("/")}`;
-
-        const label = actionSegments.has(segment)
-          ? t(`breadcrumbLabels.${segment}`)
-          : navigationSegments.has(segment)
-            ? t(`navigation.${segment}`)
-            : segment;
+      {visibleItems.map(({ segment, href, label }, index) => {
+        const isLast = index === visibleItems.length - 1;
 
         return (
           <Fragment key={`${segment}-${index}`}>

@@ -16,6 +16,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
+import { DASHBOARD_ACCOUNT_PATH } from "./dashboard-nav.constant";
 
 interface DashboardUserMenuProps {
   variant?: "sidebar" | "header";
@@ -107,7 +108,7 @@ export function DashboardUserMenu({ variant = "sidebar" }: DashboardUserMenuProp
       <DropdownMenuSeparator />
 
       <DropdownMenuItem asChild>
-        <Link href="/account" className="flex w-full cursor-pointer items-center gap-3">
+        <Link href={DASHBOARD_ACCOUNT_PATH} className="flex w-full cursor-pointer items-center gap-3">
           <UserRound size={16} aria-hidden="true" />
           <span>{variant === "header" ? t("profile") : t("account")}</span>
         </Link>

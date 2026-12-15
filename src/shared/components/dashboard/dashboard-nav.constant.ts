@@ -1,5 +1,7 @@
 import { CalendarDays, LayoutDashboard, Package, Tags } from "lucide-react";
 
+export const DASHBOARD_ACCOUNT_PATH = "/dashboard/account";
+
 export const dashboardNavItems = [
   { label: "overview", href: "/dashboard", icon: LayoutDashboard },
   { label: "categories", href: "/dashboard/categories", icon: Tags },

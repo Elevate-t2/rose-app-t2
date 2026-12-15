@@ -37,7 +37,7 @@ export function DashboardSidebar() {
         </Link>
       </Button>
 
-      <nav aria-label={t("navigation.overview")} className="flex-1 space-y-1.5">
+      <nav aria-label={t("navigationLabel")} className="flex-1 space-y-1.5">
         {dashboardNavItems.map((item) => {
           const Icon = item.icon;
           const isActive = isDashboardRouteActive(pathname, item.href);
