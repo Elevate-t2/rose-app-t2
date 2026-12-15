@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis, type ActiveDotProps } from "recharts";
 
 import { REVENUE_COLOR } from "@/shared/lib/constants/dashboard.constants";
@@ -9,7 +9,8 @@ import { formatRevenuePeriod } from "@/shared/lib/utils/dashboard/revenue.utils"
 import { ChartContainer, ChartTooltip, type ChartConfig } from "@/shared/ui/chart";
 import { RevenueActiveDot, RevenueHighlight } from "./revenue-chart-parts";
 
-const CHART_CONFIG: ChartConfig = {};
+// ChartContainer turns the revenue color from the config into this CSS variable.
+const REVENUE_CHART_COLOR = "var(--color-revenue)";
 const GRADIENT_ID = "revenue-gradient";
 const RTL_LOCALE = "ar";
 const Y_AXIS_TICK_COUNT = 6;
@@ -31,24 +32,30 @@ export default function RevenueAreaChart({ points, revenuePeriod }: RevenueAreaC
   // Translation
   const t = useTranslations("dashboard.revenue");
   const locale = useLocale();
+  const format = useFormatter();
 
   // Variables
+  const chartConfig: ChartConfig = {
+    revenue: { label: t("title"), color: REVENUE_COLOR },
+  };
   const isRtl = locale === RTL_LOCALE;
   const chartData = points.map((point) => ({
     ...point,
-    label: formatRevenuePeriod(point.period, revenuePeriod, locale),
+    label: formatRevenuePeriod(point, revenuePeriod, locale),
   }));
 
   // Functions
   const renderActiveDot = ({ cx, cy, payload }: ActiveDotProps) => {
     const { revenue } = payload as RevenuePoint;
-    return <RevenueActiveDot cx={cx} cy={cy} label={t("amount", { amount: revenue })} />;
+    return (
+      <RevenueActiveDot cx={cx} cy={cy} label={t("amount", { amount: format.number(revenue) })} />
+    );
   };
 
   return (
     <>
       <ChartContainer
-        config={CHART_CONFIG}
+        config={chartConfig}
         role="img"
         aria-label={t("chartLabel")}
         className="aspect-auto h-64.5 w-full flex-1"
@@ -56,8 +63,8 @@ export default function RevenueAreaChart({ points, revenuePeriod }: RevenueAreaC
         <AreaChart data={chartData} margin={CHART_MARGIN} accessibilityLayer={false}>
           <defs>
             <linearGradient id={GRADIENT_ID} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={REVENUE_COLOR} stopOpacity={0.5} />
-              <stop offset="100%" stopColor={REVENUE_COLOR} stopOpacity={0} />
+              <stop offset="0%" stopColor={REVENUE_CHART_COLOR} stopOpacity={0.5} />
+              <stop offset="100%" stopColor={REVENUE_CHART_COLOR} stopOpacity={0} />
             </linearGradient>
           </defs>
 
@@ -84,6 +91,7 @@ export default function RevenueAreaChart({ points, revenuePeriod }: RevenueAreaC
             domain={[0, "auto"]}
             niceTicks="snap125"
             tickCount={Y_AXIS_TICK_COUNT}
+            tickFormatter={(amount: number) => format.number(amount)}
             tick={AXIS_TICK}
             tickLine={false}
             axisLine={false}
@@ -97,7 +105,7 @@ export default function RevenueAreaChart({ points, revenuePeriod }: RevenueAreaC
           <Area
             dataKey="revenue"
             type="monotone"
-            stroke={REVENUE_COLOR}
+            stroke={REVENUE_CHART_COLOR}
             strokeWidth={1}
             fill={`url(#${GRADIENT_ID})`}
             activeDot={renderActiveDot}
@@ -108,7 +116,9 @@ export default function RevenueAreaChart({ points, revenuePeriod }: RevenueAreaC
 
       <ul className="sr-only" aria-label={t("chartLabel")}>
         {chartData.map(({ period, label, revenue }) => (
-          <li key={period}>{t("summaryItem", { period: label, amount: revenue })}</li>
+          <li key={period}>
+            {t("summaryItem", { period: label, amount: format.number(revenue) })}
+          </li>
         ))}
       </ul>
     </>

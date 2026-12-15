@@ -10,7 +10,6 @@ import type {
 } from "@/shared/lib/types/dashboard/statistics";
 import { ChartContainer, type ChartConfig } from "@/shared/ui/chart";
 
-const CHART_CONFIG: ChartConfig = {};
 const DONUT_RADIUS = 85;
 const DONUT_HOLE_RADIUS = 48;
 const BUBBLE_RADIUS = 15.75;
@@ -34,10 +33,16 @@ export default function OrdersStatusDonut({ segments }: { segments: OrdersStatus
   const t = useTranslations("dashboard.ordersStatus");
 
   // Variables
+  const chartConfig: ChartConfig = {
+    completed: { label: t("completed"), color: ORDER_STATUS_COLORS.completed },
+    inProgress: { label: t("inProgress"), color: ORDER_STATUS_COLORS.inProgress },
+    canceled: { label: t("canceled"), color: ORDER_STATUS_COLORS.canceled },
+  };
+  // ChartContainer turns each config color into a --color-<group> CSS variable.
   const slices = SLICE_ORDER.flatMap((group) =>
     segments
       .filter((segment) => segment.group === group && segment.count > 0)
-      .map((segment) => ({ ...segment, fill: ORDER_STATUS_COLORS[group] }))
+      .map((segment) => ({ ...segment, fill: `var(--color-${group})` }))
   );
 
   // Functions
@@ -68,7 +73,7 @@ export default function OrdersStatusDonut({ segments }: { segments: OrdersStatus
 
   return (
     <ChartContainer
-      config={CHART_CONFIG}
+      config={chartConfig}
       role="img"
       aria-label={t("chartLabel")}
       className="mx-auto -my-4 aspect-square size-50.5"

@@ -16,9 +16,10 @@ export function RevenuePeriodToggle({ value, onValueChange }: RevenuePeriodToggl
   const t = useTranslations("dashboard.revenue");
 
   // Functions
-  // Clicking the active button again sends an empty value, so it is ignored.
+  // Only a known period is passed on. Clicking the active button again sends "", which is ignored.
   const handleValueChange = (nextValue: string) => {
-    if (nextValue) onValueChange(nextValue as RevenuePeriod);
+    const nextPeriod = REVENUE_PERIODS.find((revenuePeriod) => revenuePeriod === nextValue);
+    if (nextPeriod) onValueChange(nextPeriod);
   };
 
   return (

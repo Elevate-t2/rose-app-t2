@@ -1,4 +1,4 @@
-import type { RevenuePeriod } from "@/shared/lib/types/dashboard/statistics";
+import type { RevenuePeriod, RevenuePoint } from "@/shared/lib/types/dashboard/statistics";
 
 const PERIOD_LABEL_FORMAT: Record<RevenuePeriod, Intl.DateTimeFormatOptions> = {
   monthly: { month: "short", timeZone: "UTC" },
@@ -7,11 +7,14 @@ const PERIOD_LABEL_FORMAT: Record<RevenuePeriod, Intl.DateTimeFormatOptions> = {
 
 // The API label is English only ("Jan"), so the label is rebuilt from the date in the page language.
 export function formatRevenuePeriod(
-  period: string,
+  point: RevenuePoint,
   revenuePeriod: RevenuePeriod,
   locale: string
 ): string {
-  return new Intl.DateTimeFormat(locale, PERIOD_LABEL_FORMAT[revenuePeriod]).format(
-    new Date(period)
-  );
+  const date = new Date(point.period);
+
+  // An invalid date makes Intl.DateTimeFormat throw, so the API label is shown instead.
+  if (Number.isNaN(date.getTime())) return point.label;
+
+  return new Intl.DateTimeFormat(locale, PERIOD_LABEL_FORMAT[revenuePeriod]).format(date);
 }

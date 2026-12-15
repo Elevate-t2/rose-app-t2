@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 
@@ -27,6 +27,7 @@ export function RevenueCard() {
   const { data: statistics, isPending, isError, refetch } = useGetStatistics(revenuePeriod);
 
   // Variables
+  const titleId = useId();
   const points = statistics?.revenue.points ?? [];
   const hasRevenue = points.some(({ revenue }) => revenue > 0);
 
@@ -42,7 +43,7 @@ export function RevenueCard() {
   return (
     <ChartCard
       title={t("title")}
-      titleId="revenue-title"
+      titleId={titleId}
       className="px-6"
       action={<RevenuePeriodToggle value={revenuePeriod} onValueChange={setRevenuePeriod} />}
     >
