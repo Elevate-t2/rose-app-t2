@@ -5,33 +5,30 @@ import type { PaginatedPayload } from "@/types/product";
 import { mapOrder } from "../mappers/map-order";
 import type { ApiOrder, OrdersResult } from "../types/order";
 
-const ORDERS_PATH = "/api/orders";
-const DEFAULT_PAGE = 1;
-const DEFAULT_LIMIT = 10;
+const LIMIT = 10;
 
-type GetOrdersParams = {
-  page?: number;
-  limit?: number;
-};
+// The list endpoint returns products without rating, so each order is
+// completed from GET /api/orders/{id}. If that call fails, keep the list data.
+async function withDetails(order: ApiOrder): Promise<ApiOrder> {
+  const result = await authorizedFetch<{ order: ApiOrder }>(`/api/orders/${order.id}`);
+  return result.ok ? result.data.order : order;
+}
 
-export async function getOrders({
-  page = DEFAULT_PAGE,
-  limit = DEFAULT_LIMIT,
-}: GetOrdersParams = {}): Promise<OrdersResult> {
+export async function getOrders(page = 1): Promise<OrdersResult> {
   const result = await authorizedFetch<PaginatedPayload<ApiOrder>>(
-    `${ORDERS_PATH}?page=${page}&limit=${limit}`
+    `/api/orders?page=${page}&limit=${LIMIT}`
   );
 
   if (!result.ok) return result;
 
-  const { data = [], metadata } = result.data ?? {};
+  const orders = await Promise.all(result.data.data.map(withDetails));
 
   return {
     ok: true,
     page: {
-      orders: data.map(mapOrder),
-      page: metadata?.page ?? page,
-      totalPages: metadata?.totalPages ?? DEFAULT_PAGE,
+      orders: orders.map(mapOrder),
+      page,
+      totalPages: result.data.metadata.totalPages,
     },
   };
 }
