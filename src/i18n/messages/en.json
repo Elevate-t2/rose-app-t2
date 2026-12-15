@@ -419,5 +419,44 @@
     "addError": "Failed to add item to wishlist",
     "removeError": "Failed to remove item from wishlist",
     "clearError": "Failed to clear wishlist"
+  },
+  "orders": {
+    "title": "Orders",
+    "orderNumber": "Order #{number}",
+    "createdAt": "Created in:",
+    "totalPrice": "Total Price:",
+    "currency": "EGP",
+    "paid": "Paid",
+    "status": "Status:",
+    "paymentMethod": "Payment Method:",
+    "deliveryStatus": "Delivery Status:",
+    "orderItems": "Order Items:",
+    "showAll": "Show All",
+    "ratingOutOf": "Rating: {rating}/5",
+    "ratingsCount": "{count, plural, one {(# rating)} other {(# ratings)}}",
+    "quantity": "(×{count})",
+    "loadMore": "Load more orders",
+    "loadMoreError": "We couldn't load more orders. Please try again.",
+    "loading": "Loading orders...",
+    "empty": "You have no orders yet.",
+    "emptyDescription": "When you place an order, it will show up here.",
+    "startShopping": "Start shopping",
+    "statusValue": {
+      "inProgress": "In Progress",
+      "canceled": "Canceled",
+      "done": "Done",
+      "unknown": "Unknown"
+    },
+    "paymentValue": {
+      "cash": "Cash",
+      "card": "Credit Card",
+      "unknown": "Unknown"
+    },
+    "deliveryValue": {
+      "pending": "Pending",
+      "canceled": "Canceled",
+      "delivered": "Delivered",
+      "unknown": "Unknown"
+    }
   }
 }
