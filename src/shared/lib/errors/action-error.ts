@@ -1,6 +1,5 @@
-import type { ActionErrorCode } from "../types/account";
+import type { ActionErrorCode } from "../types/action";
 
-// Thrown by the mutation hooks so the UI can translate the error by its code.
 export class ActionError extends Error {
   readonly code: ActionErrorCode;
 

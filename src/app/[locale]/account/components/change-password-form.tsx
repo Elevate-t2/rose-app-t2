@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { useChangePasswordMutation } from "../lib/apis/mutations/use-change-password";
-import { passwordSchema, type PasswordFields } from "../lib/schemes/password.schema";
+import { passwordSchema, type PasswordFields } from "@/shared/lib/schemes/password.schema";
 
 export function ChangePasswordForm() {
   // Translation
