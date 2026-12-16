@@ -420,6 +420,32 @@
     "removeError": "Failed to remove item from wishlist",
     "clearError": "Failed to clear wishlist"
   },
+  "dashboard": {
+    "logoAlt": "Rose App",
+    "previewWebsite": "Preview website",
+    "breadcrumb": "Dashboard breadcrumb",
+    "breadcrumbRoot": "Dashboard",
+    "navigationLabel": "Dashboard navigation",
+    "userMenu": "User menu",
+    "fallbackUser": "Admin User",
+    "account": "Account",
+    "profile": "Profile",
+    "logout": "Log out",
+    "overviewDescription": "Manage your store catalog, categories, occasions, and products.",
+    "welcomeTitle": "Welcome to Rose Dashboard",
+    "welcomeDescription": "Use the navigation menu to browse and manage your store sections.",
+    "navigation": {
+      "overview": "Overview",
+      "categories": "Categories",
+      "occasions": "Occasions",
+      "products": "Products"
+    },
+    "breadcrumbLabels": {
+      "add": "Add",
+      "edit": "Edit",
+      "account": "Account"
+    }
+  },
   "unauthorized": {
     "title": "You are not authorized to access this page.",
     "description": "If you think this is wrong, please contact the support.",

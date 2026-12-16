@@ -422,6 +422,32 @@
     "removeError": "فشل حذف المنتج من المفضلة",
     "clearError": "فشل مسح قائمة المفضلة"
   },
+  "dashboard": {
+    "logoAlt": "تطبيق روز",
+    "previewWebsite": "معاينة الموقع",
+    "breadcrumb": "مسار التنقل في لوحة التحكم",
+    "breadcrumbRoot": "لوحة التحكم",
+    "navigationLabel": "قائمة تنقل لوحة التحكم",
+    "userMenu": "قائمة المستخدم",
+    "fallbackUser": "مستخدم لوحة التحكم",
+    "account": "الحساب",
+    "profile": "الملف الشخصي",
+    "logout": "تسجيل الخروج",
+    "overviewDescription": "إدارة أقسام المتجر والتصنيفات والمناسبات والمنتجات.",
+    "welcomeTitle": "مرحبًا بك في لوحة تحكم روز",
+    "welcomeDescription": "استخدم قائمة التنقل لاستعراض وإدارة أقسام متجرك.",
+    "navigation": {
+      "overview": "نظرة عامة",
+      "categories": "التصنيفات",
+      "occasions": "المناسبات",
+      "products": "المنتجات"
+    },
+    "breadcrumbLabels": {
+      "add": "إضافة",
+      "edit": "تعديل",
+      "account": "الحساب"
+    }
+  },
   "unauthorized": {
     "title": "غير مصرح لك بالوصول إلى هذه الصفحة.",
     "description": "إذا كنت تعتقد أن هذا غير صحيح، فيرجى التواصل مع الدعم.",
