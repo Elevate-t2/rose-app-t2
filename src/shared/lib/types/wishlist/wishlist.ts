@@ -9,7 +9,7 @@ export type WishlistProduct = {
   ratings: number;
   stock: number;
   price: string;
-  discountType: DiscountType | "PERCENTAGE";
+  discountType: DiscountType;
   discountValue: string | null;
   cover: string;
   gallery: string;
