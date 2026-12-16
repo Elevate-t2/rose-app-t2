@@ -10,6 +10,12 @@ interface DashboardBreadcrumbProps {
   pathname: string;
 }
 
+interface BreadcrumbItem {
+  segment: string;
+  href: string;
+  label: string;
+}
+
 const navigationSegments = new Set(["categories", "occasions", "products"]);
 const labelSegments = new Set(["add", "edit", "account"]);
 
@@ -18,20 +24,21 @@ export function DashboardBreadcrumb({ pathname }: DashboardBreadcrumbProps) {
   const segments = pathname.split("/").filter(Boolean);
   const childSegments = segments.slice(1);
 
-  const visibleItems = childSegments.reduce<Array<{ segment: string; href: string; label: string }>>(
-    (acc, segment, index) => {
+  const visibleItems = childSegments
+    .map<BreadcrumbItem | null>((segment, index) => {
       const href = `/dashboard/${childSegments.slice(0, index + 1).join("/")}`;
 
       if (labelSegments.has(segment)) {
-        acc.push({ segment, href, label: t(`breadcrumbLabels.${segment}`) });
-      } else if (navigationSegments.has(segment)) {
-        acc.push({ segment, href, label: t(`navigation.${segment}`) });
+        return { segment, href, label: t(`breadcrumbLabels.${segment}`) };
       }
 
-      return acc;
-    },
-    []
-  );
+      if (navigationSegments.has(segment)) {
+        return { segment, href, label: t(`navigation.${segment}`) };
+      }
+
+      return null;
+    })
+    .filter((item): item is BreadcrumbItem => item !== null);
 
   return (
     <nav aria-label={t("breadcrumb")} className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
