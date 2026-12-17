@@ -434,8 +434,6 @@
     "profile": "الملف الشخصي",
     "logout": "تسجيل الخروج",
     "overviewDescription": "إدارة أقسام المتجر والتصنيفات والمناسبات والمنتجات.",
-    "welcomeTitle": "مرحبًا بك في لوحة تحكم روز",
-    "welcomeDescription": "استخدم قائمة التنقل لاستعراض وإدارة أقسام متجرك.",
     "navigation": {
       "overview": "نظرة عامة",
       "categories": "التصنيفات",
@@ -446,6 +444,31 @@
       "add": "إضافة",
       "edit": "تعديل",
       "account": "الحساب"
+    },
+    "retry": "حاول مرة أخرى",
+    "ordersStatus": {
+      "title": "حالة الطلبات",
+      "completed": "مكتملة",
+      "inProgress": "قيد التنفيذ",
+      "canceled": "ملغاة",
+      "countWithPercentage": "{count} ({percent}%)",
+      "percentage": "{percent}%",
+      "chartLabel": "الطلبات حسب الحالة",
+      "loading": "جاري تحميل حالة الطلبات...",
+      "empty": "لا توجد طلبات حتى الآن.",
+      "error": "تعذر تحميل حالة الطلبات."
+    },
+    "revenue": {
+      "title": "الإيرادات",
+      "periodLabel": "فترة الإيرادات",
+      "monthly": "شهري",
+      "week": "آخر أسبوع",
+      "amount": "{amount} ج.م",
+      "summaryItem": "{period}: {amount} ج.م",
+      "chartLabel": "الإيرادات على مدار الوقت",
+      "loading": "جاري تحميل الإيرادات...",
+      "empty": "لا توجد إيرادات في هذه الفترة.",
+      "error": "تعذر تحميل الإيرادات."
     }
   }
 }

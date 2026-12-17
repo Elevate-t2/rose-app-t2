@@ -432,8 +432,6 @@
     "profile": "Profile",
     "logout": "Log out",
     "overviewDescription": "Manage your store catalog, categories, occasions, and products.",
-    "welcomeTitle": "Welcome to Rose Dashboard",
-    "welcomeDescription": "Use the navigation menu to browse and manage your store sections.",
     "navigation": {
       "overview": "Overview",
       "categories": "Categories",
@@ -444,6 +442,31 @@
       "add": "Add",
       "edit": "Edit",
       "account": "Account"
+    },
+    "retry": "Try again",
+    "ordersStatus": {
+      "title": "Orders Status",
+      "completed": "Completed",
+      "inProgress": "In progress",
+      "canceled": "Canceled",
+      "countWithPercentage": "{count} ({percent}%)",
+      "percentage": "{percent}%",
+      "chartLabel": "Orders by status",
+      "loading": "Loading orders status...",
+      "empty": "There are no orders yet.",
+      "error": "We couldn't load the orders status."
+    },
+    "revenue": {
+      "title": "Revenue",
+      "periodLabel": "Revenue period",
+      "monthly": "Monthly",
+      "week": "Last Week",
+      "amount": "{amount} EGP",
+      "summaryItem": "{period}: {amount} EGP",
+      "chartLabel": "Revenue over time",
+      "loading": "Loading revenue...",
+      "empty": "There is no revenue in this period.",
+      "error": "We couldn't load the revenue."
     }
   }
 }
