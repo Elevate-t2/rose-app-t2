@@ -16,8 +16,8 @@ export function DashboardSidebar() {
   const t = useTranslations("dashboard");
 
   return (
-    <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col border-e border-border bg-bg-plain p-5">
-      <div className="mb-8 flex justify-center">
+    <aside className="sticky top-0 flex h-dvh w-64 shrink-0 flex-col overflow-hidden border-e border-border bg-bg-plain p-5">
+      <div className="mb-6 flex justify-center">
         <Link href="/dashboard" aria-label={t("navigation.overview")}>
           <Image
             src={LOGO}
@@ -30,7 +30,7 @@ export function DashboardSidebar() {
         </Link>
       </div>
 
-      <Button asChild variant="primary" size="lg" className="mb-6 w-full">
+      <Button asChild variant="primary" size="lg" className="mb-5 w-full">
         <Link href="/" target="_blank" rel="noopener noreferrer">
           <Flower2 size={18} aria-hidden="true" />
           <span>{t("previewWebsite")}</span>

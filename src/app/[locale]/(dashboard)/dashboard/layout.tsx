@@ -6,7 +6,7 @@ import { DashboardSidebar } from "@/shared/components/dashboard/dashboard-sideba
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen overflow-x-hidden bg-bg-subtle">
+    <div className="flex min-h-screen overflow-x-clip bg-bg-subtle">
       <div className="hidden md:block">
         <DashboardSidebar />
       </div>
