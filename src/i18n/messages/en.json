@@ -432,8 +432,6 @@
     "profile": "Profile",
     "logout": "Log out",
     "overviewDescription": "Manage your store catalog, categories, occasions, and products.",
-    "welcomeTitle": "Welcome to Rose Dashboard",
-    "welcomeDescription": "Use the navigation menu to browse and manage your store sections.",
     "navigation": {
       "overview": "Overview",
       "categories": "Categories",

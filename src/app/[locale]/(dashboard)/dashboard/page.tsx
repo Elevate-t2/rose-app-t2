@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
+import { OverviewCharts } from "@/shared/components/dashboard/overview-charts";
+
 export default async function DashboardPage() {
   const t = await getTranslations("dashboard");
 
@@ -11,11 +13,7 @@ export default async function DashboardPage() {
         <p className="mt-2 text-sm text-text-soft">{t("overviewDescription")}</p>
       </div>
 
-      <div className="rounded-xl border border-border bg-bg-plain p-6">
-        <h2 className="text-lg font-semibold text-text-plain">{t("welcomeTitle")}</h2>
-
-        <p className="mt-2 text-sm text-text-soft">{t("welcomeDescription")}</p>
-      </div>
+      <OverviewCharts />
     </section>
   );
 }
