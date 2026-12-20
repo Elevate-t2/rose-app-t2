@@ -453,7 +453,7 @@
   },
   "notFound": {
     "title": "This page does not exist.",
-    "description": "We couldn’t find the page your are looking for, please make sure you are in the right path.",
+    "description": "We couldn’t find the page you are looking for, please make sure you are in the right path.",
     "homeAction": "Go to Homepage"
   },
   "systemError": {
