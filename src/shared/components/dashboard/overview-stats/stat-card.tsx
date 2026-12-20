@@ -28,14 +28,17 @@ export function StatCard({ total, icon, className, currency }: StatCardProps) {
     if (isPending) return <StatValueSkeleton label={t("loading")} />;
 
     if (isError) {
+      // The wrapper announces the error; the button keeps its own role for the retry.
       return (
-        <button
-          type="button"
-          onClick={() => refetch()}
-          className="text-start text-sm font-medium text-text-danger underline-offset-2 hover:underline"
-        >
-          {t("totalError")}
-        </button>
+        <div role="alert">
+          <button
+            type="button"
+            onClick={() => refetch()}
+            className="text-start text-sm font-medium text-text-danger underline-offset-2 hover:underline"
+          >
+            {t("totalError")}
+          </button>
+        </div>
       );
     }
 
