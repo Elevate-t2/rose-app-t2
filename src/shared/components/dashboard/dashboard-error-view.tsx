@@ -18,7 +18,7 @@ export function DashboardErrorView({ reset }: DashboardErrorViewProps) {
       title={t("title")}
       description={t("description")}
       titleId="dashboard-error-title"
-      image={{ src: "/images/auth/server-down 1.png", alt: "", width: 400, height: 400 }}
+      image={{ src: "/images/auth/server-down.png", alt: "", width: 400, height: 400 }}
       action={
         <Button onClick={reset} className="w-full sm:w-auto">
           {t("retry")}

@@ -1,11 +1,31 @@
 import type { NextRequest } from "next/server";
+import type { JWT } from "next-auth/jwt";
 import createMiddleware from "next-intl/middleware";
 import { getToken } from "next-auth/jwt";
 import { NextResponse } from "next/server";
 
+import { DASHBOARD_ROLES } from "@/shared/lib/constants/auth.constants";
+import { isAccessTokenExpired } from "@/shared/lib/utils/access-token.util";
 import { routing } from "./i18n/routing";
 
 const intlMiddleware = createMiddleware(routing);
+
+function isSignedIn(token: JWT | null): token is JWT {
+  if (!token?.accessToken) return false;
+
+  return !isAccessTokenExpired(token.accessToken);
+}
+
+function canOpenDashboard(role: string | undefined): boolean {
+  return DASHBOARD_ROLES.some((dashboardRole) => dashboardRole === role);
+}
+
+function redirectToLogin(request: NextRequest, locale: string) {
+  const loginUrl = new URL(`/${locale}/login`, request.url);
+  loginUrl.searchParams.set("callbackUrl", `${request.nextUrl.pathname}${request.nextUrl.search}`);
+
+  return NextResponse.redirect(loginUrl);
+}
 
 export async function proxy(request: NextRequest) {
   const pathSegments = request.nextUrl.pathname.split("/");
@@ -17,17 +37,11 @@ export async function proxy(request: NextRequest) {
 
   const token = await getToken({ req: request });
 
-  if (!token) {
-    const loginUrl = new URL(`/${locale}/login`, request.url);
-    loginUrl.searchParams.set(
-      "callbackUrl",
-      `${request.nextUrl.pathname}${request.nextUrl.search}`
-    );
-
-    return NextResponse.redirect(loginUrl);
+  if (!isSignedIn(token)) {
+    return redirectToLogin(request, locale);
   }
 
-  if (token.role !== "ADMIN") {
+  if (!canOpenDashboard(token.role)) {
     return NextResponse.redirect(new URL(`/${locale}/unauthorized`, request.url));
   }
 
@@ -35,9 +49,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/en/dashboard/:path*",
-    "/ar/dashboard/:path*",
-    "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
-  ],
+  matcher: ["/((?!api|trpc|_next|_vercel|.*\\..*).*)"],
 };

@@ -447,6 +447,7 @@
     }
   },
   "unauthorized": {
+    "metaTitle": "Unauthorized",
     "title": "You are not authorized to access this page.",
     "description": "If you think this is wrong, please contact the support.",
     "homeAction": "Go to Homepage"
