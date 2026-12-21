@@ -2,10 +2,11 @@ import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
 import authConfig from "./auth.config";
-import { loginApi } from "./lib/auth/apis/login.api";
+import { LoginApiError, loginApi } from "./lib/auth/apis/login.api";
 
 export const authOptions: NextAuthOptions = {
   ...authConfig,
+  secret: process.env.NEXTAUTH_SECRET,
 
   providers: [
     CredentialsProvider({
@@ -23,25 +24,28 @@ export const authOptions: NextAuthOptions = {
       },
 
       async authorize(credentials) {
-        if (!credentials?.username || !credentials?.password) {
+        const username = credentials?.username?.trim();
+        const password = credentials?.password;
+
+        if (!username || !password) {
           return null;
         }
 
         try {
           const response = await loginApi({
-            username: credentials.username,
-            password: credentials.password,
+            username,
+            password,
           });
 
-          if (!response.status || !response.payload?.user) {
+          if (!response.status || !response.payload?.user || !response.payload?.token) {
             return null;
           }
 
           const user = response.payload.user;
 
           return {
-            id: user.id,
-            name: `${user.firstName} ${user.lastName}`,
+            id: String(user.id),
+            name: `${user.firstName} ${user.lastName}`.trim() || user.username,
             email: user.email,
             username: user.username,
             role: user.role,
@@ -49,7 +53,15 @@ export const authOptions: NextAuthOptions = {
           };
         } catch (error) {
           console.error("Login error:", error);
-          return null;
+
+          if (error instanceof LoginApiError) {
+            if (error.code === "INVALID_CREDENTIALS") {
+              return null;
+            }
+            throw new Error(error.code);
+          }
+
+          throw new Error("SERVER_ERROR");
         }
       },
     }),
@@ -66,11 +78,13 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
 
-async session({ session, token }) {
-  session.user.role = token.role;
-  session.user.username = token.username;
+    async session({ session, token }) {
+      if (session.user) {
+        session.user.role = token.role;
+        session.user.username = token.username;
+      }
 
-  return session;
-},
+      return session;
+    },
   },
 };

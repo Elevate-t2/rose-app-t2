@@ -64,4 +64,6 @@ export type ProfileResult =
   | { ok: true; user: UserProfile }
   | { ok: false; code: ActionErrorCode };
 
-export type FetchResult<T> = { ok: true; data: T } | { ok: false; code: ActionErrorCode };
+export type FetchResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; code: ActionErrorCode; status?: number; message?: string };

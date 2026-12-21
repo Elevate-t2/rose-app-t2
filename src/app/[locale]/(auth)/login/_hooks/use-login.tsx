@@ -10,6 +10,18 @@ export default function useLogin() {
   const locale = useLocale();
   const t = useTranslations("Login");
 
+  const getErrorMessage = (errorCode?: string | null) => {
+    switch (errorCode) {
+      case "NETWORK_ERROR":
+        return t("networkError");
+      case "SERVER_ERROR":
+      case "CONFIG_ERROR":
+        return t("serverError");
+      default:
+        return t("invalidCredentials");
+    }
+  };
+
   return useMutation({
     mutationFn: async (values: LoginFormValues) => {
       const response = await signIn("credentials", {
@@ -19,8 +31,12 @@ export default function useLogin() {
         callbackUrl: `/${locale}`,
       });
 
-      if (!response?.ok || response.error) {
-        throw new Error(t("invalidCredentials"));
+      if (!response) {
+        throw new Error(t("networkError"));
+      }
+
+      if (!response.ok || response.error) {
+        throw new Error(getErrorMessage(response.error));
       }
 
       return response;

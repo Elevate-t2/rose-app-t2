@@ -13,6 +13,7 @@ export interface Occasion {
     title: string;
     description: string | null;
     image: string | null;
+    immutable?: boolean;
     createdAt: string;
     updatedAt: string;
 }

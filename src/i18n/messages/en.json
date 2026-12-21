@@ -302,6 +302,8 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "invalidCredentials": "Invalid username or password.",
+    "networkError": "Could not connect to the authentication server. Check your network, firewall, or proxy and try again.",
+    "serverError": "The authentication service is currently unavailable. Please try again later.",
     "usernameRequired": "Username is required.",
     "passwordRequired": "Password is required.",
     "createAccount": "Don't have an account?",
@@ -442,8 +444,105 @@
     },
     "breadcrumbLabels": {
       "add": "Add",
+      "new": "New",
       "edit": "Edit",
       "account": "Account"
+    },
+    "occasions": {
+      "title": "Occasions",
+      "subtitle": "Manage store occasions shown across catalogs and gift filters.",
+      "addButton": "Add Occasion",
+      "searchPlaceholder": "Search occasions...",
+      "searchAriaLabel": "Search occasions",
+      "totalCount": "{count, plural, one {# occasion} other {# occasions}}",
+      "table": {
+        "image": "Image",
+        "title": "Title",
+        "description": "Description",
+        "updatedAt": "Updated",
+        "status": "Status",
+        "actions": "Actions",
+        "noDescription": "No description",
+        "noImage": "No image",
+        "immutableBadge": "System"
+      },
+      "actions": {
+        "edit": "Edit",
+        "editAria": "Edit {title}",
+        "delete": "Delete",
+        "deleteAria": "Delete {title}",
+        "retry": "Retry",
+        "clearSearch": "Clear search",
+        "backToList": "Back to occasions",
+        "cancel": "Cancel",
+        "close": "Close",
+        "openInNewTab": "Open full image"
+      },
+      "states": {
+        "loading": "Loading occasions...",
+        "emptyTitle": "No occasions found",
+        "emptyDescription": "Create your first occasion to start organizing gift collections.",
+        "emptySearchTitle": "No matching occasions",
+        "emptySearchDescription": "Try adjusting your search query or clearing the filter.",
+        "errorTitle": "Could not load occasions",
+        "notFoundTitle": "Occasion not found",
+        "notFoundDescription": "This occasion may have been removed or is no longer available."
+      },
+      "form": {
+        "createTitle": "Add Occasion",
+        "createSubtitle": "Create a new occasion with a title, optional description, and image.",
+        "editTitle": "Update Occasion: {title}",
+        "editSubtitle": "Update occasion details or replace its image.",
+        "titleLabel": "Title",
+        "titlePlaceholder": "e.g. Wedding",
+        "descriptionLabel": "Description",
+        "descriptionPlaceholder": "Describe this occasion...",
+        "imageLabel": "Image",
+        "imageHint": "Allowed formats: JPEG, PNG, GIF, WebP. Maximum size: 5 MB.",
+        "viewImage": "View Occasion Image",
+        "imagePreviewTitle": "Occasion Image: {title}",
+        "imagePreviewAlt": "Preview of {title}",
+        "currentImageBadge": "Current image",
+        "newImageBadge": "New image selected",
+        "createSubmit": "Add Occasion",
+        "updateSubmit": "Update Occasion",
+        "submitting": "Saving..."
+      },
+      "deleteDialog": {
+        "title": "Delete Occasion",
+        "description": "Are you sure you want to delete \"{title}\"? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete",
+        "deleting": "Deleting..."
+      },
+      "validation": {
+        "titleRequired": "Occasion title is required",
+        "titleMaxLength": "Title must be 120 characters or fewer",
+        "descriptionMaxLength": "Description must be 500 characters or fewer",
+        "imageRequired": "Occasion image is required",
+        "invalidImageType": "Please upload a JPEG, PNG, GIF, or WebP image",
+        "imageTooLarge": "Image size must not exceed 5 MB"
+      },
+      "messages": {
+        "createSuccess": "Occasion created successfully",
+        "updateSuccess": "Occasion updated successfully",
+        "deleteSuccess": "Occasion deleted successfully",
+        "noChanges": "No changes to save"
+      },
+      "errors": {
+        "notConfigured": "API service is not configured.",
+        "unauthenticated": "You must be signed in to manage occasions.",
+        "forbidden": "You do not have permission to manage occasions. An admin account is required.",
+        "network": "Network error. Please check your connection and try again.",
+        "badRequest": "Please review your input and try again.",
+        "notFound": "Occasion not found.",
+        "validation": "Please check the required occasion fields.",
+        "invalidImageType": "Unsupported image format. Use JPEG, PNG, GIF, or WebP.",
+        "imageTooLarge": "Image exceeds the 5 MB size limit.",
+        "linkedToProducts": "This occasion cannot be deleted because it is linked to existing products.",
+        "serverError": "Something went wrong. Please try again later.",
+        "unknown": "Something went wrong. Please try again later."
+      }
     }
   }
 }

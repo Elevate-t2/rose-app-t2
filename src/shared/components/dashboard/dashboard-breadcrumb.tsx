@@ -17,7 +17,7 @@ interface BreadcrumbItem {
 }
 
 const navigationSegments = new Set(["categories", "occasions", "products"]);
-const labelSegments = new Set(["add", "edit", "account"]);
+const labelSegments = new Set(["add", "new", "edit", "account"]);
 
 export function DashboardBreadcrumb({ pathname }: DashboardBreadcrumbProps) {
   const t = useTranslations("dashboard");

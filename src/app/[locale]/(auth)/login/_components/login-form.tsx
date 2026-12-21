@@ -76,7 +76,9 @@ export default function LoginForm() {
 
         {/* API Error */}
         {loginMutation.isError && (
-          <p className="text-sm text-text-danger">{t("invalidCredentials")}</p>
+          <p role="alert" className="text-sm text-text-danger">
+            {loginMutation.error?.message || t("invalidCredentials")}
+          </p>
         )}
 
         {/* Submit */}

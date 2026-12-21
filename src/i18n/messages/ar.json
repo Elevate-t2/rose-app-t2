@@ -269,6 +269,8 @@
     "showPassword": "إظهار كلمة المرور",
     "hidePassword": "إخفاء كلمة المرور",
     "invalidCredentials": "اسم المستخدم أو كلمة المرور غير صحيحة.",
+    "networkError": "تعذّر الاتصال بخادم تسجيل الدخول. تحقق من الإنترنت أو جدار الحماية أو البروكسي وحاول مرة أخرى.",
+    "serverError": "خدمة تسجيل الدخول غير متاحة حاليًا. حاول مرة أخرى لاحقًا.",
     "usernameRequired": "اسم المستخدم مطلوب.",
     "passwordRequired": "كلمة المرور مطلوبة.",
     "createAccount": "ليس لديك حساب؟",
@@ -444,8 +446,105 @@
     },
     "breadcrumbLabels": {
       "add": "إضافة",
+      "new": "جديد",
       "edit": "تعديل",
       "account": "الحساب"
+    },
+    "occasions": {
+      "title": "المناسبات",
+      "subtitle": "إدارة مناسبات المتجر المعروضة في الأقسام وفلاتر الهدايا.",
+      "addButton": "إضافة مناسبة",
+      "searchPlaceholder": "ابحث عن مناسبة...",
+      "searchAriaLabel": "البحث في المناسبات",
+      "totalCount": "{count, plural, one {مناسبة واحدة} other {# مناسبات}}",
+      "table": {
+        "image": "الصورة",
+        "title": "العنوان",
+        "description": "الوصف",
+        "updatedAt": "آخر تحديث",
+        "status": "الحالة",
+        "actions": "الإجراءات",
+        "noDescription": "لا يوجد وصف",
+        "noImage": "لا توجد صورة",
+        "immutableBadge": "أساسي"
+      },
+      "actions": {
+        "edit": "تعديل",
+        "editAria": "تعديل {title}",
+        "delete": "حذف",
+        "deleteAria": "حذف {title}",
+        "retry": "إعادة المحاولة",
+        "clearSearch": "مسح البحث",
+        "backToList": "العودة إلى المناسبات",
+        "cancel": "إلغاء",
+        "close": "إغلاق",
+        "openInNewTab": "فتح الصورة بالحجم الكامل"
+      },
+      "states": {
+        "loading": "جارٍ تحميل المناسبات...",
+        "emptyTitle": "لا توجد مناسبات",
+        "emptyDescription": "أنشئ أول مناسبة للبدء في تنظيم مجموعات الهدايا.",
+        "emptySearchTitle": "لا توجد نتائج مطابقة",
+        "emptySearchDescription": "جرّب تعديل كلمة البحث أو مسح الفلتر.",
+        "errorTitle": "تعذر تحميل المناسبات",
+        "notFoundTitle": "المناسبة غير موجودة",
+        "notFoundDescription": "ربما تم حذف هذه المناسبة أو لم تعد متوفرة."
+      },
+      "form": {
+        "createTitle": "إضافة مناسبة",
+        "createSubtitle": "أضف مناسبة جديدة بعنوان ووصف اختياري وصورة.",
+        "editTitle": "تعديل المناسبة: {title}",
+        "editSubtitle": "حدّث بيانات المناسبة أو استبدل صورتها.",
+        "titleLabel": "العنوان",
+        "titlePlaceholder": "مثال: زفاف",
+        "descriptionLabel": "الوصف",
+        "descriptionPlaceholder": "اكتب وصفًا للمناسبة...",
+        "imageLabel": "الصورة",
+        "imageHint": "الصيغ المسموح بها: JPEG, PNG, GIF, WebP. الحد الأقصى: 5 ميجابايت.",
+        "viewImage": "عرض صورة المناسبة",
+        "imagePreviewTitle": "صورة المناسبة: {title}",
+        "imagePreviewAlt": "معاينة {title}",
+        "currentImageBadge": "الصورة الحالية",
+        "newImageBadge": "تم اختيار صورة جديدة",
+        "createSubmit": "إضافة المناسبة",
+        "updateSubmit": "تحديث المناسبة",
+        "submitting": "جارٍ الحفظ..."
+      },
+      "deleteDialog": {
+        "title": "حذف المناسبة",
+        "description": "هل أنت متأكد من رغبتك في حذف \"{title}\"؟ لا يمكن التراجع عن هذا الإجراء.",
+        "cancel": "إلغاء",
+        "confirm": "حذف",
+        "deleting": "جارٍ الحذف..."
+      },
+      "validation": {
+        "titleRequired": "عنوان المناسبة مطلوب",
+        "titleMaxLength": "يجب ألا يتجاوز العنوان 120 حرفًا",
+        "descriptionMaxLength": "يجب ألا يتجاوز الوصف 500 حرف",
+        "imageRequired": "صورة المناسبة مطلوبة",
+        "invalidImageType": "يرجى رفع صورة بصيغة JPEG أو PNG أو GIF أو WebP",
+        "imageTooLarge": "يجب ألا يتجاوز حجم الصورة 5 ميجابايت"
+      },
+      "messages": {
+        "createSuccess": "تم إنشاء المناسبة بنجاح",
+        "updateSuccess": "تم تحديث المناسبة بنجاح",
+        "deleteSuccess": "تم حذف المناسبة بنجاح",
+        "noChanges": "لا توجد تغييرات للحفظ"
+      },
+      "errors": {
+        "notConfigured": "إعدادات الخادم غير مكتملة.",
+        "unauthenticated": "يجب تسجيل الدخول لإدارة المناسبات.",
+        "forbidden": "ليست لديك صلاحية لإدارة المناسبات. يلزم استخدام حساب مسؤول (Admin).",
+        "network": "خطأ في الشبكة. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+        "badRequest": "يرجى مراجعة البيانات المدخلة والمحاولة مرة أخرى.",
+        "notFound": "المناسبة غير موجودة.",
+        "validation": "يرجى التحقق من الحقول المطلوبة.",
+        "invalidImageType": "صيغة الصورة غير مدعومة. استخدم JPEG أو PNG أو GIF أو WebP.",
+        "imageTooLarge": "حجم الصورة يتجاوز الحد المسموح به (5 ميجابايت).",
+        "linkedToProducts": "لا يمكن حذف هذه المناسبة لأنها مرتبطة بمنتجات حالية.",
+        "serverError": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقًا.",
+        "unknown": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقًا."
+      }
     }
   }
 }
