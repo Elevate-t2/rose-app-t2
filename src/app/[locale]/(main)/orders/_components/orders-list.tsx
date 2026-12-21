@@ -1,10 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 
 import { Button } from "@/shared/ui/button";
-import { getOrdersPageAction } from "../_lib/actions/orders.action";
+import { useOrders } from "../_lib/hooks/use-orders";
 import type { OrdersPage, OrderView } from "../_lib/types/order";
 import { OrderCard } from "./order-card";
 
@@ -12,40 +11,22 @@ type OrdersListProps = {
   initialPage: OrdersPage;
 };
 
+// A new order can shift the pages, so the same order may come twice: keep the first one.
+function getUniqueOrders(pages: OrdersPage[]): OrderView[] {
+  const orders = pages.flatMap((page) => page.orders);
+  return orders.filter((order, index) => orders.findIndex((o) => o.id === order.id) === index);
+}
+
 export function OrdersList({ initialPage }: OrdersListProps) {
   // Translation
   const t = useTranslations("orders");
 
-  // State
-  const [orders, setOrders] = useState<OrderView[]>(initialPage.orders);
-  const [currentPage, setCurrentPage] = useState(initialPage.page);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const [hasLoadError, setHasLoadError] = useState(false);
+  // Data
+  const { data, hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } =
+    useOrders(initialPage);
 
   // Variables
-  const hasMore = currentPage < initialPage.totalPages;
-
-  // Functions
-  async function loadMore(): Promise<void> {
-    setIsLoadingMore(true);
-    setHasLoadError(false);
-
-    const nextPage = currentPage + 1;
-    const result = await getOrdersPageAction(nextPage);
-
-    if (result.ok) {
-      // Skip orders we already have (a new order can shift the pages).
-      setOrders((current) => {
-        const knownIds = new Set(current.map((order) => order.id));
-        return [...current, ...result.page.orders.filter((order) => !knownIds.has(order.id))];
-      });
-      setCurrentPage(nextPage);
-    } else {
-      setHasLoadError(true);
-    }
-
-    setIsLoadingMore(false);
-  }
+  const orders = getUniqueOrders(data.pages);
 
   return (
     <div className="space-y-4">
@@ -53,14 +34,20 @@ export function OrdersList({ initialPage }: OrdersListProps) {
         <OrderCard key={order.id} order={order} />
       ))}
 
-      {hasLoadError && (
+      {isFetchNextPageError && (
         <p role="alert" className="text-center text-sm text-text-danger">
           {t("loadMoreError")}
         </p>
       )}
 
-      {hasMore && (
-        <Button type="button" variant="outline" loading={isLoadingMore} onClick={loadMore} className="w-full">
+      {hasNextPage && (
+        <Button
+          type="button"
+          variant="outline"
+          loading={isFetchingNextPage}
+          onClick={() => fetchNextPage()}
+          className="w-full"
+        >
           {t("loadMore")}
         </Button>
       )}

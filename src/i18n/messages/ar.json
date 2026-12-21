@@ -73,6 +73,7 @@
     }
   },
   "common": {
+    "currency": "ج.م",
     "appName": "تطبيق روز",
     "welcome": "أساس متقن لما سيأتي.",
     "description": "أصبح Next.js ونظام التصميم الدلالي والسمات وتعدد اللغات جاهزًا للفريق.",
@@ -427,15 +428,12 @@
     "orderNumber": "طلب رقم {number}",
     "createdAt": "تاريخ الإنشاء:",
     "totalPrice": "السعر الإجمالي:",
-    "currency": "ج.م",
     "paid": "تم الدفع",
     "status": "الحالة:",
     "paymentMethod": "طريقة الدفع:",
     "deliveryStatus": "حالة التوصيل:",
     "orderItems": "عناصر الطلب:",
     "showAll": "عرض الكل",
-    "ratingOutOf": "التقييم: {rating}/5",
-    "ratingsCount": "{count, plural, one {(تقييم واحد)} two {(تقييمان)} few {(# تقييمات)} many {(# تقييمًا)} other {(# تقييم)}}",
     "quantity": "(×{count})",
     "loadMore": "عرض المزيد من الطلبات",
     "loadMoreError": "تعذّر تحميل المزيد من الطلبات. حاول مرة أخرى.",

@@ -55,8 +55,6 @@ function mapOrderItem(item: ApiOrderItem): OrderItemView {
     id: item.id,
     title: item.product.title,
     cover: item.product.cover,
-    rating: item.product.rating ?? 0,
-    ratings: item.product.ratings ?? 0,
     quantity: item.quantity,
     lineTotal: Number(item.price) * item.quantity,
   };

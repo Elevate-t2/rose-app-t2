@@ -10,8 +10,6 @@ import type { OrderView } from "../_lib/types/order";
 import { OrderItems } from "./order-items";
 import { StatusPill } from "./status-pill";
 
-// Fixed zone so the server and the browser print the same time (no hydration mismatch).
-const ORDER_TIME_ZONE = "Africa/Cairo";
 const MAX_FRACTION_DIGITS = 2;
 
 type OrderCardProps = {
@@ -21,6 +19,7 @@ type OrderCardProps = {
 export function OrderCard({ order }: OrderCardProps) {
   // Translation
   const t = useTranslations("orders");
+  const tCommon = useTranslations("common");
   const format = useFormatter();
 
   // Variables
@@ -34,7 +33,6 @@ export function OrderCard({ order }: OrderCardProps) {
     year: "numeric",
     hour: "numeric",
     minute: "2-digit",
-    timeZone: ORDER_TIME_ZONE,
   });
 
   return (
@@ -55,7 +53,7 @@ export function OrderCard({ order }: OrderCardProps) {
             <p className="text-xl text-text-plain">
               {t("totalPrice")}{" "}
               <strong className="font-bold">
-                {formattedTotal} {t("currency")}
+                {formattedTotal} {tCommon("currency")}
               </strong>
             </p>
             {order.isPaid && (

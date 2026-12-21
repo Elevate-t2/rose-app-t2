@@ -10,9 +10,6 @@ export interface ApiOrderItem {
     id: string;
     title: string;
     cover: string | null;
-    // Missing in the list endpoint, present in GET /api/orders/{id}.
-    rating?: number;
-    ratings?: number;
   };
 }
 
@@ -36,8 +33,6 @@ export interface OrderItemView {
   id: string;
   title: string;
   cover: string | null;
-  rating: number;
-  ratings: number;
   quantity: number;
   lineTotal: number;
 }
