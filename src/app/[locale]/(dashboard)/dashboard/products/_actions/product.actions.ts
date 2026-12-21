@@ -58,8 +58,8 @@ function buildBody(formData: FormData, images: UploadedImages) {
       ? { discountType: "PERCENT", discountValue: Number(getText(formData, "discount") || 0) }
       : {}),
     ...(has("categoryId") ? { categoryId: getText(formData, "categoryId") } : {}),
-    // Swagger: the body field is `occasion`, an array of occasion ids.
-    ...(has("occasionId") ? { occasion: [getText(formData, "occasionId")] } : {}),
+    // TODO: the API rejects `occasion` here ("Unrecognized key"). The occasion link seems to be
+    // created by another endpoint, so the selected occasion is not sent yet.
     ...(images.cover ? { cover: images.cover } : {}),
     ...(images.gallery ? { gallery: images.gallery } : {}),
   };

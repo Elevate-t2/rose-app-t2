@@ -29,11 +29,20 @@ function getErrorCode(status: number): RequestErrorCode {
   return "unknown";
 }
 
-// The API answers errors as { status: false, code, message }.
-async function readErrorMessage(response: Response): Promise<string | undefined> {
+// The API answers errors as { status: false, code, message } and may add the failing fields.
+async function readErrorMessage(response: Response, path: string): Promise<string | undefined> {
   try {
-    const body = (await response.json()) as { message?: string };
-    return body.message;
+    const body = (await response.json()) as {
+      message?: string;
+      errors?: unknown;
+      payload?: unknown;
+    };
+
+    // Server terminal only: the error body has no token, and it shows which field failed.
+    console.error("[authorizedRequest] API error", response.status, path, JSON.stringify(body));
+
+    const details = body.errors ?? body.payload;
+    return details ? `${body.message ?? ""} ${JSON.stringify(details)}`.trim() : body.message;
   } catch {
     return undefined;
   }
@@ -79,7 +88,7 @@ export async function authorizedRequest<T>(
     return {
       ok: false,
       code: getErrorCode(response.status),
-      message: await readErrorMessage(response),
+      message: await readErrorMessage(response, path),
     };
   }
 
