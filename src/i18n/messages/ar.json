@@ -467,5 +467,31 @@
     "galleryPreviewTitle": "معرض صور المنتج",
     "loadError": "تعذّر تحميل المنتج.",
     "retry": "حاول مرة أخرى"
+  },
+  "dashboard": {
+    "logoAlt": "تطبيق روز",
+    "previewWebsite": "معاينة الموقع",
+    "breadcrumb": "مسار التنقل في لوحة التحكم",
+    "breadcrumbRoot": "لوحة التحكم",
+    "navigationLabel": "قائمة تنقل لوحة التحكم",
+    "userMenu": "قائمة المستخدم",
+    "fallbackUser": "مستخدم لوحة التحكم",
+    "account": "الحساب",
+    "profile": "الملف الشخصي",
+    "logout": "تسجيل الخروج",
+    "overviewDescription": "إدارة أقسام المتجر والتصنيفات والمناسبات والمنتجات.",
+    "welcomeTitle": "مرحبًا بك في لوحة تحكم روز",
+    "welcomeDescription": "استخدم قائمة التنقل لاستعراض وإدارة أقسام متجرك.",
+    "navigation": {
+      "overview": "نظرة عامة",
+      "categories": "التصنيفات",
+      "occasions": "المناسبات",
+      "products": "المنتجات"
+    },
+    "breadcrumbLabels": {
+      "add": "إضافة",
+      "edit": "تعديل",
+      "account": "الحساب"
+    }
   }
 }
