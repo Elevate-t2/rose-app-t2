@@ -54,6 +54,7 @@ export interface ChangePasswordBody {
 export type ActionErrorCode =
   | "notConfigured"
   | "unauthenticated"
+  | "forbidden"
   | "network"
   | "badRequest"
   | "unknown";

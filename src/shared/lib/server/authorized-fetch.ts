@@ -24,6 +24,7 @@ async function readJson(response: Response): Promise<unknown> {
 
 function toErrorCode(status: number): ActionErrorCode {
   if (status === 401) return "unauthenticated";
+  if (status === 403) return "forbidden";
   if (status === 400 || status === 422) return "badRequest";
   return "unknown";
 }

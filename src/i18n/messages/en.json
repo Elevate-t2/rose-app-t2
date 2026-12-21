@@ -398,6 +398,7 @@
     "errors": {
       "notConfigured": "The service is not available right now. Please try again later.",
       "unauthenticated": "Your session has expired. Please log in again.",
+      "forbidden": "You don't have permission to do this.",
       "network": "Could not reach the server. Check your connection and try again.",
       "badRequest": "The request was rejected. Please check your input and try again.",
       "unknown": "Something went wrong. Please try again."

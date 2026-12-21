@@ -7,6 +7,7 @@ export interface ApiSuccess<T> {
 export type ActionErrorCode =
     | "notConfigured"
     | "unauthenticated"
+    | "forbidden"
     | "network"
     | "badRequest"
     | "unknown";
