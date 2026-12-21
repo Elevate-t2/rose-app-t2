@@ -445,5 +445,21 @@
       "edit": "Edit",
       "account": "Account"
     }
+  },
+  "unauthorized": {
+    "metaTitle": "Unauthorized",
+    "title": "You are not authorized to access this page.",
+    "description": "If you think this is wrong, please contact the support.",
+    "homeAction": "Go to Homepage"
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "description": "We couldn’t find the page you are looking for, please make sure you are in the right path.",
+    "homeAction": "Go to Homepage"
+  },
+  "systemError": {
+    "title": "Oops, something went wrong!",
+    "description": "Something unexpected happened, please refresh the page or try again shortly.",
+    "retry": "Try again"
   }
 }
