@@ -1,8 +1,8 @@
 import type { ActionErrorCode } from "@/app/[locale]/account/lib/types/account";
 
-// What the backend returns (shape taken from the real POST /api/orders response).
-// Money values come as strings. There is no orderNumber and no deliveryStatus field.
-export interface ApiOrderItem {
+// What the backend returns (shape taken from the real GET /api/orders response).
+// Money values come as strings. The API has no order number and no delivery status.
+export interface OrderLine {
   id: string;
   quantity: number;
   price: string;
@@ -13,7 +13,7 @@ export interface ApiOrderItem {
   };
 }
 
-export interface ApiOrder {
+export interface Order {
   id: string;
   status: string;
   paymentStatus: string;
@@ -21,36 +21,11 @@ export interface ApiOrder {
   total: string;
   trackingNumber: string | null;
   createdAt: string;
-  orderItems?: ApiOrderItem[];
-}
-
-// What the components use. The mapper is the only place that knows the API names.
-export type OrderStatus = "inProgress" | "canceled" | "done" | "unknown";
-export type DeliveryStatus = "pending" | "canceled" | "delivered" | "unknown";
-export type PaymentMethod = "cash" | "card" | "unknown";
-
-export interface OrderItemView {
-  id: string;
-  title: string;
-  cover: string | null;
-  quantity: number;
-  lineTotal: number;
-}
-
-export interface OrderView {
-  id: string;
-  number: string;
-  createdAt: string;
-  status: OrderStatus;
-  isPaid: boolean;
-  paymentMethod: PaymentMethod;
-  deliveryStatus: DeliveryStatus;
-  total: number;
-  items: OrderItemView[];
+  orderItems: OrderLine[];
 }
 
 export interface OrdersPage {
-  orders: OrderView[];
+  orders: Order[];
   page: number;
   totalPages: number;
 }

@@ -428,10 +428,9 @@
     "orderNumber": "طلب رقم {number}",
     "createdAt": "تاريخ الإنشاء:",
     "totalPrice": "السعر الإجمالي:",
-    "paid": "تم الدفع",
     "status": "الحالة:",
     "paymentMethod": "طريقة الدفع:",
-    "deliveryStatus": "حالة التوصيل:",
+    "paymentStatus": "حالة الدفع:",
     "orderItems": "عناصر الطلب:",
     "showAll": "عرض الكل",
     "quantity": "(×{count})",
@@ -440,23 +439,6 @@
     "loading": "جارٍ تحميل الطلبات...",
     "empty": "ليس لديك أي طلبات بعد.",
     "emptyDescription": "عند إتمام طلب سيظهر هنا.",
-    "startShopping": "ابدأ التسوق",
-    "statusValue": {
-      "inProgress": "قيد التنفيذ",
-      "canceled": "ملغي",
-      "done": "مكتمل",
-      "unknown": "غير معروف"
-    },
-    "paymentValue": {
-      "cash": "نقدًا",
-      "card": "بطاقة ائتمان",
-      "unknown": "غير معروف"
-    },
-    "deliveryValue": {
-      "pending": "قيد الانتظار",
-      "canceled": "ملغي",
-      "delivered": "تم التوصيل",
-      "unknown": "غير معروف"
-    }
+    "startShopping": "ابدأ التسوق"
   }
 }

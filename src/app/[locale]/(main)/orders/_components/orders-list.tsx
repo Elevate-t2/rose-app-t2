@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/shared/ui/button";
 import { useOrders } from "../_lib/hooks/use-orders";
-import type { OrdersPage, OrderView } from "../_lib/types/order";
+import type { Order, OrdersPage } from "../_lib/types/order";
 import { OrderCard } from "./order-card";
 
 type OrdersListProps = {
@@ -12,7 +12,7 @@ type OrdersListProps = {
 };
 
 // A new order can shift the pages, so the same order may come twice: keep the first one.
-function getUniqueOrders(pages: OrdersPage[]): OrderView[] {
+function getUniqueOrders(pages: OrdersPage[]): Order[] {
   const orders = pages.flatMap((page) => page.orders);
   return orders.filter((order, index) => orders.findIndex((o) => o.id === order.id) === index);
 }

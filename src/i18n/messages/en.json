@@ -426,10 +426,9 @@
     "orderNumber": "Order #{number}",
     "createdAt": "Created in:",
     "totalPrice": "Total Price:",
-    "paid": "Paid",
     "status": "Status:",
     "paymentMethod": "Payment Method:",
-    "deliveryStatus": "Delivery Status:",
+    "paymentStatus": "Payment Status:",
     "orderItems": "Order Items:",
     "showAll": "Show All",
     "quantity": "(×{count})",
@@ -438,23 +437,6 @@
     "loading": "Loading orders...",
     "empty": "You have no orders yet.",
     "emptyDescription": "When you place an order, it will show up here.",
-    "startShopping": "Start shopping",
-    "statusValue": {
-      "inProgress": "In Progress",
-      "canceled": "Canceled",
-      "done": "Done",
-      "unknown": "Unknown"
-    },
-    "paymentValue": {
-      "cash": "Cash",
-      "card": "Credit Card",
-      "unknown": "Unknown"
-    },
-    "deliveryValue": {
-      "pending": "Pending",
-      "canceled": "Canceled",
-      "delivered": "Delivered",
-      "unknown": "Unknown"
-    }
+    "startShopping": "Start shopping"
   }
 }

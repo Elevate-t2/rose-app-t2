@@ -5,14 +5,14 @@ import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 
 import { cn } from "@/shared/lib/utils/tailwindcn.utils";
-import type { OrderItemView } from "../_lib/types/order";
+import type { OrderLine } from "../_lib/types/order";
 import { OrderItem } from "./order-item";
 
 // Three items or more do not fit in "a row and a half": collapse them behind "Show All".
 const SHOW_ALL_MIN_ITEMS = 3;
 
 type OrderItemsProps = {
-  items: OrderItemView[];
+  items: OrderLine[];
 };
 
 export function OrderItems({ items }: OrderItemsProps) {

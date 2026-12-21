@@ -2,13 +2,12 @@ import "server-only";
 
 import { authorizedFetch } from "@/app/[locale]/account/lib/server/authorized-fetch";
 import type { PaginatedPayload } from "@/types/product";
-import { mapOrder } from "../mappers/map-order";
-import type { ApiOrder, OrdersResult } from "../types/order";
+import type { Order, OrdersResult } from "../types/order";
 
 const LIMIT = 10;
 
 export async function getOrders(page = 1): Promise<OrdersResult> {
-  const result = await authorizedFetch<PaginatedPayload<ApiOrder>>(
+  const result = await authorizedFetch<PaginatedPayload<Order>>(
     `/api/orders?page=${page}&limit=${LIMIT}`
   );
 
@@ -17,7 +16,7 @@ export async function getOrders(page = 1): Promise<OrdersResult> {
   return {
     ok: true,
     page: {
-      orders: result.data.data.map(mapOrder),
+      orders: result.data.data,
       page,
       totalPages: result.data.metadata.totalPages,
     },

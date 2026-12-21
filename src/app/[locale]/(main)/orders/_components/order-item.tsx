@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
 
-import type { OrderItemView } from "../_lib/types/order";
+import type { OrderLine } from "../_lib/types/order";
 
 const MAX_FRACTION_DIGITS = 2;
 
 type OrderItemProps = {
-  item: OrderItemView;
+  item: OrderLine;
 };
 
 export function OrderItem({ item }: OrderItemProps) {
@@ -16,20 +16,26 @@ export function OrderItem({ item }: OrderItemProps) {
   const format = useFormatter();
 
   // Variables
-  const formattedTotal = format.number(item.lineTotal, {
+  const formattedTotal = format.number(Number(item.price) * item.quantity, {
     maximumFractionDigits: MAX_FRACTION_DIGITS,
   });
 
   return (
     <li className="flex min-h-36 overflow-hidden rounded-lg bg-bg-subtle">
       <div className="relative w-28 shrink-0 bg-bg-muted">
-        {item.cover && (
-          <Image src={item.cover} alt={item.title} fill sizes="112px" className="object-cover" />
+        {item.product.cover && (
+          <Image
+            src={item.product.cover}
+            alt={item.product.title}
+            fill
+            sizes="112px"
+            className="object-cover"
+          />
         )}
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 px-4 py-3">
-        <h4 className="truncate text-lg font-semibold text-text-primary">{item.title}</h4>
+        <h4 className="truncate text-lg font-semibold text-text-primary">{item.product.title}</h4>
 
         <p className="flex items-baseline gap-1">
           <span className="text-sm text-text-primary">{t("quantity", { count: item.quantity })}</span>
