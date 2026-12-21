@@ -73,6 +73,7 @@
     }
   },
   "common": {
+    "currency": "EGP",
     "appName": "Rose App",
     "welcome": "A thoughtful foundation for what comes next.",
     "description": "Next.js, semantic design tokens, themes, and internationalization are ready for the team.",
@@ -419,5 +420,23 @@
     "addError": "Failed to add item to wishlist",
     "removeError": "Failed to remove item from wishlist",
     "clearError": "Failed to clear wishlist"
+  },
+  "orders": {
+    "title": "Orders",
+    "orderNumber": "Order #{number}",
+    "createdAt": "Created in:",
+    "totalPrice": "Total Price:",
+    "status": "Status:",
+    "paymentMethod": "Payment Method:",
+    "paymentStatus": "Payment Status:",
+    "orderItems": "Order Items:",
+    "showAll": "Show All",
+    "quantity": "(×{count})",
+    "loadMore": "Load more orders",
+    "loadMoreError": "We couldn't load more orders. Please try again.",
+    "loading": "Loading orders...",
+    "empty": "You have no orders yet.",
+    "emptyDescription": "When you place an order, it will show up here.",
+    "startShopping": "Start shopping"
   }
 }

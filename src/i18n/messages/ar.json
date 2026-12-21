@@ -73,6 +73,7 @@
     }
   },
   "common": {
+    "currency": "ج.م",
     "appName": "تطبيق روز",
     "welcome": "أساس متقن لما سيأتي.",
     "description": "أصبح Next.js ونظام التصميم الدلالي والسمات وتعدد اللغات جاهزًا للفريق.",
@@ -421,5 +422,23 @@
     "addError": "فشل إضافة المنتج إلى المفضلة",
     "removeError": "فشل حذف المنتج من المفضلة",
     "clearError": "فشل مسح قائمة المفضلة"
+  },
+  "orders": {
+    "title": "الطلبات",
+    "orderNumber": "طلب رقم {number}",
+    "createdAt": "تاريخ الإنشاء:",
+    "totalPrice": "السعر الإجمالي:",
+    "status": "الحالة:",
+    "paymentMethod": "طريقة الدفع:",
+    "paymentStatus": "حالة الدفع:",
+    "orderItems": "عناصر الطلب:",
+    "showAll": "عرض الكل",
+    "quantity": "(×{count})",
+    "loadMore": "عرض المزيد من الطلبات",
+    "loadMoreError": "تعذّر تحميل المزيد من الطلبات. حاول مرة أخرى.",
+    "loading": "جارٍ تحميل الطلبات...",
+    "empty": "ليس لديك أي طلبات بعد.",
+    "emptyDescription": "عند إتمام طلب سيظهر هنا.",
+    "startShopping": "ابدأ التسوق"
   }
 }
