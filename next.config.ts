@@ -6,6 +6,10 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // Product images go through a Server Action (the default limit is 1 MB).
+    serverActions: { bodySizeLimit: "20mb" },
+  },
   images: {
     remotePatterns: [
       {
