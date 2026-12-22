@@ -442,6 +442,52 @@
       "occasions": "المناسبات",
       "products": "المنتجات"
     },
+    "products": {
+      "title": "كل المنتجات",
+      "addProduct": "إضافة منتج جديد",
+      "searchLabel": "البحث في المنتجات",
+      "searchPlaceholder": "بحث...",
+      "tableLabel": "المنتجات",
+      "columns": {
+        "name": "الاسم",
+        "price": "السعر",
+        "stock": "المخزون",
+        "sales": "المبيعات",
+        "ratings": "التقييمات",
+        "actions": "الإجراءات"
+      },
+      "price": "{price} ج.م",
+      "rating": "{rating}/{max}",
+      "ratingsCount": "({count})",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "editProduct": "تعديل {name}",
+      "deleteProduct": "حذف {name}",
+      "rowActions": "إجراءات {name}",
+      "loading": "جارٍ تحميل المنتجات",
+      "empty": {
+        "title": "لا توجد منتجات بعد",
+        "description": "المنتجات التي تضيفها ستظهر هنا."
+      },
+      "noResults": {
+        "title": "لا توجد نتائج",
+        "description": "لا يوجد منتج يطابق \"{search}\". جرّب اسمًا آخر."
+      },
+      "error": {
+        "title": "تعذّر تحميل المنتجات",
+        "retry": "حاول مرة أخرى"
+      },
+      "deleteDialog": {
+        "title": "هل أنت متأكد من حذف هذا المنتج؟",
+        "description": "سيتم حذف {name} من المتجر.",
+        "cancel": "إلغاء",
+        "confirm": "تأكيد"
+      },
+      "toast": {
+        "deleted": "تم حذف المنتج",
+        "deleteFailed": "تعذّر حذف المنتج. حاول مرة أخرى."
+      }
+    },
     "breadcrumbLabels": {
       "add": "إضافة",
       "edit": "تعديل",
