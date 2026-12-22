@@ -440,6 +440,52 @@
       "occasions": "Occasions",
       "products": "Products"
     },
+    "products": {
+      "title": "All Products",
+      "addProduct": "Add a new product",
+      "searchLabel": "Search products",
+      "searchPlaceholder": "Search...",
+      "tableLabel": "Products",
+      "columns": {
+        "name": "Name",
+        "price": "Price",
+        "stock": "Stock",
+        "sales": "Sales",
+        "ratings": "Ratings",
+        "actions": "Actions"
+      },
+      "price": "{price} EGP",
+      "rating": "{rating}/{max}",
+      "ratingsCount": "({count})",
+      "edit": "Edit",
+      "delete": "Delete",
+      "editProduct": "Edit {name}",
+      "deleteProduct": "Delete {name}",
+      "rowActions": "Actions for {name}",
+      "loading": "Loading products",
+      "empty": {
+        "title": "No products yet",
+        "description": "Products you add will show up here."
+      },
+      "noResults": {
+        "title": "No products found",
+        "description": "Nothing matches \"{search}\". Try another name."
+      },
+      "error": {
+        "title": "Couldn't load the products",
+        "retry": "Try again"
+      },
+      "deleteDialog": {
+        "title": "Are you sure you want to delete this product?",
+        "description": "{name} will be removed from the store.",
+        "cancel": "Cancel",
+        "confirm": "Confirm"
+      },
+      "toast": {
+        "deleted": "Product deleted",
+        "deleteFailed": "Couldn't delete the product. Try again."
+      }
+    },
     "breadcrumbLabels": {
       "add": "Add",
       "edit": "Edit",
