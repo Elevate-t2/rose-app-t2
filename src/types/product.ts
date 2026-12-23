@@ -1,7 +1,7 @@
 // Shapes returned by the Rose App backend (api-docs OpenAPI 3.0).
 // Only the fields consumed by the Home page sections are typed here.
 
-export type DiscountType = "PERCENT" | "FIXED" | null;
+export type DiscountType = "PERCENT" | "PERCENTAGE" | "FIXED" | null;
 
 export interface ProductCategory {
     id: string;

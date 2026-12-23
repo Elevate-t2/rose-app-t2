@@ -39,7 +39,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
           <div className="relative h-screen w-full">
             <Image
               src="/images/auth/Cover.png"
-              alt="Gift boxes"
+              alt=""
               fill
               priority
               sizes="50vw"

@@ -1,15 +1,17 @@
 "use client";
 
-import { Toaster } from "sonner";
+import { useLocale } from "next-intl";
 import { useTheme } from "next-themes";
+import { Toaster } from "sonner";
 
 export function SonnerProvider() {
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
+  const locale = useLocale();
 
   return (
     <Toaster
-      position="top-right"
-      theme={theme === "dark" ? "dark" : "light"}
+      position={locale === "ar" ? "top-left" : "top-right"}
+      theme={resolvedTheme === "dark" ? "dark" : "light"}
       richColors
       closeButton
     />

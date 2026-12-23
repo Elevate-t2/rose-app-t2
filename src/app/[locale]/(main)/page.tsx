@@ -12,12 +12,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
 
   return (
-    <>
+    <main>
       <BestSellingSection />
       <MostPopularSection />
       <GallerySection />
       <TestimonialsSection />
       <CompaniesSection />
-    </>
+    </main>
   );
 }

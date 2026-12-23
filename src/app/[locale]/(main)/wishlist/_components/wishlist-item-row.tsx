@@ -64,8 +64,8 @@ export function WishlistItemRow({
           </h2>
 
           <div className="flex items-center gap-2 pt-0.5">
-            <span className="inline-flex items-center gap-1 rounded bg-bg-warning px-1.5 py-0.5 text-xs font-bold leading-none text-black">
-              <Star className="size-3 fill-black text-black" />
+            <span className="inline-flex items-center gap-1 rounded bg-bg-warning px-1.5 py-0.5 text-xs font-bold leading-none text-text-on-elevated">
+              <Star className="size-3 fill-text-on-elevated text-text-on-elevated" />
               <span>{rating}/5</span>
             </span>
             <span className="text-xs text-text-info">
