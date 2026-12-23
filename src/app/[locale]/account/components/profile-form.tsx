@@ -80,7 +80,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
     deleteAccount(undefined, {
       onSuccess: () => {
         closeDialog();
-        signOut({ callbackUrl: `/${locale}` });
+        signOut({ callbackUrl: `/${locale}/login` });
       },
     });
   }

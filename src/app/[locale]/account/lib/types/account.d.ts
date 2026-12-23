@@ -1,3 +1,5 @@
+import type { ActionErrorCode } from "@/shared/lib/types/action";
+
 export type Gender = "MALE" | "FEMALE";
 
 export interface UserProfile {
@@ -51,17 +53,11 @@ export interface ChangePasswordBody {
   confirmPassword: string;
 }
 
-export type ActionErrorCode =
-  | "notConfigured"
-  | "unauthenticated"
-  | "network"
-  | "badRequest"
-  | "unknown";
+export type {
+  ActionErrorCode,
+  ActionResult,
+  FetchResult,
+  ApiSuccess,
+} from "@/shared/lib/types/action";
 
-export type ActionResult = { ok: true } | { ok: false; code: ActionErrorCode };
-
-export type ProfileResult =
-  | { ok: true; user: UserProfile }
-  | { ok: false; code: ActionErrorCode };
-
-export type FetchResult<T> = { ok: true; data: T } | { ok: false; code: ActionErrorCode };
+export type ProfileResult = { ok: true; user: UserProfile } | { ok: false; code: ActionErrorCode };
