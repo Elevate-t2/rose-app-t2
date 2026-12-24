@@ -1,41 +1,4 @@
 {
-  "dashboard": {
-    "overviewStats": {
-      "retry": "حاول مرة أخرى",
-      "stats": {
-        "statsLabel": "إحصائيات المتجر",
-        "loading": "جاري التحميل...",
-        "totalError": "تعذر التحميل. حاول مرة أخرى",
-        "currency": "{currency, select, EGP {ج.م} other {{currency}}}",
-        "totalProducts": "إجمالي المنتجات",
-        "totalOrders": "إجمالي الطلبات",
-        "totalCategories": "إجمالي التصنيفات",
-        "totalRevenue": "إجمالي الإيرادات"
-      },
-      "allCategories": {
-        "title": "كل التصنيفات",
-        "products": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
-        "loading": "جاري تحميل التصنيفات...",
-        "empty": "لا توجد تصنيفات حتى الآن.",
-        "error": "تعذر تحميل التصنيفات."
-      },
-      "topSelling": {
-        "title": "المنتجات الأكثر مبيعًا",
-        "price": "({price} {currency, select, EGP {ج.م} other {{currency}}})",
-        "sales": "{count, plural, one {<bold>#</bold> عملية بيع} two {<bold>#</bold> عمليتا بيع} few {<bold>#</bold> عمليات بيع} other {<bold>#</bold> عملية بيع}}",
-        "loading": "جاري تحميل المنتجات الأكثر مبيعًا...",
-        "empty": "لا توجد مبيعات حتى الآن.",
-        "error": "تعذر تحميل المنتجات الأكثر مبيعًا."
-      },
-      "lowStock": {
-        "title": "منتجات قليلة المخزون",
-        "stock": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
-        "loading": "جاري تحميل المنتجات قليلة المخزون...",
-        "empty": "لا توجد منتجات قليلة المخزون.",
-        "error": "تعذر تحميل المنتجات قليلة المخزون."
-      }
-    }
-  },
   "home": {
     "product": {
       "new": "جديد",
@@ -358,6 +321,10 @@
       "required": "هذا الحقل مطلوب",
       "invalidEmail": "أدخل بريداً إلكترونياً صحيحاً",
       "invalidPhone": "أدخل رقم هاتف صحيحاً",
+      "firstNameTooShort": "يجب ألا يقل الاسم الأول عن حرفين",
+      "firstNameTooLong": "يجب ألا يزيد الاسم الأول عن 50 حرفًا",
+      "lastNameTooShort": "يجب ألا يقل اسم العائلة عن حرفين",
+      "lastNameTooLong": "يجب ألا يزيد اسم العائلة عن 50 حرفًا",
       "passwordTooShort": "يجب ألا تقل كلمة المرور عن 8 أحرف",
       "passwordNeedsUppercase": "يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل",
       "passwordNeedsNumber": "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل",
@@ -373,9 +340,17 @@
       "gender": "النوع",
       "uploadPhoto": "رفع صورة",
       "uploadHint": "يمكنك رفع صورة بصيغة .jpg أو .png أو .gif بحد أقصى 5 ميجابايت.",
+      "uploadHintForAction": "يمكنك رفع صورة بصيغة .jpg أو .png أو .gif حتى 5 ميجابايت.",
       "avatarInvalidType": "يُسمح فقط بملفات .jpg و .png و .gif.",
       "avatarTooLarge": "يجب ألا يتجاوز حجم الصورة 5 ميجابايت.",
+      "avatarTooLargeForAction": "يجب ألا يتجاوز حجم الصورة 5 ميجابايت.",
+      "avatarUploading": "جارٍ رفع الصورة…",
+      "avatarUploadFailed": "تعذر رفع الصورة. حاول مرة أخرى.",
+      "avatarUploadSuccess": "تم رفع الصورة بنجاح.",
+      "photoAlt": "الصورة الشخصية",
+      "loadError": "تعذر تحميل الملف الشخصي. حاول مرة أخرى.",
       "save": "حفظ التغييرات",
+      "saving": "جارٍ الحفظ…",
       "saveSuccess": "تم تحديث الملف الشخصي بنجاح",
       "delete": "حذف حسابي",
       "genders": {
@@ -459,5 +434,82 @@
     "addError": "فشل إضافة المنتج إلى المفضلة",
     "removeError": "فشل حذف المنتج من المفضلة",
     "clearError": "فشل مسح قائمة المفضلة"
+  },
+  "dashboard": {
+    "overviewStats": {
+      "retry": "حاول مرة أخرى",
+      "stats": {
+        "statsLabel": "إحصائيات المتجر",
+        "loading": "جاري التحميل...",
+        "totalError": "تعذر التحميل. حاول مرة أخرى",
+        "currency": "{currency, select, EGP {ج.م} other {{currency}}}",
+        "totalProducts": "إجمالي المنتجات",
+        "totalOrders": "إجمالي الطلبات",
+        "totalCategories": "إجمالي التصنيفات",
+        "totalRevenue": "إجمالي الإيرادات"
+      },
+      "allCategories": {
+        "title": "كل التصنيفات",
+        "products": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
+        "loading": "جاري تحميل التصنيفات...",
+        "empty": "لا توجد تصنيفات حتى الآن.",
+        "error": "تعذر تحميل التصنيفات."
+      },
+      "topSelling": {
+        "title": "المنتجات الأكثر مبيعًا",
+        "price": "({price} {currency, select, EGP {ج.م} other {{currency}}})",
+        "sales": "{count, plural, one {<bold>#</bold> عملية بيع} two {<bold>#</bold> عمليتا بيع} few {<bold>#</bold> عمليات بيع} other {<bold>#</bold> عملية بيع}}",
+        "loading": "جاري تحميل المنتجات الأكثر مبيعًا...",
+        "empty": "لا توجد مبيعات حتى الآن.",
+        "error": "تعذر تحميل المنتجات الأكثر مبيعًا."
+      },
+      "lowStock": {
+        "title": "منتجات قليلة المخزون",
+        "stock": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
+        "loading": "جاري تحميل المنتجات قليلة المخزون...",
+        "empty": "لا توجد منتجات قليلة المخزون.",
+        "error": "تعذر تحميل المنتجات قليلة المخزون."
+      }
+    },
+    "logoAlt": "تطبيق روز",
+    "previewWebsite": "معاينة الموقع",
+    "breadcrumb": "مسار التنقل في لوحة التحكم",
+    "breadcrumbRoot": "لوحة التحكم",
+    "navigationLabel": "قائمة تنقل لوحة التحكم",
+    "userMenu": "قائمة المستخدم",
+    "fallbackUser": "مستخدم لوحة التحكم",
+    "account": "الحساب",
+    "profile": "الملف الشخصي",
+    "logout": "تسجيل الخروج",
+    "overviewDescription": "إدارة أقسام المتجر والتصنيفات والمناسبات والمنتجات.",
+    "welcomeTitle": "مرحبًا بك في لوحة تحكم روز",
+    "welcomeDescription": "استخدم قائمة التنقل لاستعراض وإدارة أقسام متجرك.",
+    "navigation": {
+      "overview": "نظرة عامة",
+      "categories": "التصنيفات",
+      "occasions": "المناسبات",
+      "products": "المنتجات"
+    },
+    "breadcrumbLabels": {
+      "add": "إضافة",
+      "edit": "تعديل",
+      "account": "الحساب"
+    }
+  },
+  "unauthorized": {
+    "metaTitle": "غير مصرح",
+    "title": "غير مصرح لك بالوصول إلى هذه الصفحة.",
+    "description": "إذا كنت تعتقد أن هذا غير صحيح، فيرجى التواصل مع الدعم.",
+    "homeAction": "العودة إلى الصفحة الرئيسية"
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "description": "لم نتمكن من العثور على الصفحة التي تبحث عنها، يرجى التأكد من أنك في المسار الصحيح.",
+    "homeAction": "العودة إلى الصفحة الرئيسية"
+  },
+  "systemError": {
+    "title": "حدث خطأ ما",
+    "description": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى أو العودة إلى الصفحة الرئيسية.",
+    "retry": "حاول مرة أخرى"
   }
 }

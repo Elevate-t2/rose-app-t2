@@ -1,41 +1,4 @@
 {
-  "dashboard": {
-    "overviewStats": {
-      "retry": "Try again",
-      "stats": {
-        "statsLabel": "Store statistics",
-        "loading": "Loading...",
-        "totalError": "Couldn't load. Try again",
-        "currency": "{currency}",
-        "totalProducts": "Total products",
-        "totalOrders": "Total orders",
-        "totalCategories": "Total categories",
-        "totalRevenue": "Total revenue"
-      },
-      "allCategories": {
-        "title": "All Categories",
-        "products": "{count, plural, one {# Product} other {# Products}}",
-        "loading": "Loading categories...",
-        "empty": "There are no categories yet.",
-        "error": "We couldn't load the categories."
-      },
-      "topSelling": {
-        "title": "Top Selling Products",
-        "price": "({price} {currency})",
-        "sales": "{count, plural, one {<bold>#</bold> Sale} other {<bold>#</bold> Sales}}",
-        "loading": "Loading top selling products...",
-        "empty": "There are no sales yet.",
-        "error": "We couldn't load the top selling products."
-      },
-      "lowStock": {
-        "title": "Low Stock Products",
-        "stock": "{count, plural, one {# Product} other {# Products}}",
-        "loading": "Loading low stock products...",
-        "empty": "No products are low on stock.",
-        "error": "We couldn't load the low stock products."
-      }
-    }
-  },
   "home": {
     "product": {
       "new": "NEW",
@@ -356,6 +319,10 @@
       "required": "This field is required",
       "invalidEmail": "Enter a valid email address",
       "invalidPhone": "Enter a valid phone number",
+      "firstNameTooShort": "First name must be at least 2 characters",
+      "firstNameTooLong": "First name must not exceed 50 characters",
+      "lastNameTooShort": "Last name must be at least 2 characters",
+      "lastNameTooLong": "Last name must not exceed 50 characters",
       "passwordTooShort": "Password must be at least 8 characters",
       "passwordNeedsUppercase": "Password must include at least one uppercase letter",
       "passwordNeedsNumber": "Password must include at least one number",
@@ -371,9 +338,17 @@
       "gender": "Gender",
       "uploadPhoto": "Upload Photo",
       "uploadHint": "You can upload a .jpg, .png, or .gif photo with max size of 5MB.",
+      "uploadHintForAction": "You can upload a .jpg, .png, or .gif photo up to 5MB.",
       "avatarInvalidType": "Only .jpg, .png and .gif files are allowed.",
       "avatarTooLarge": "The photo must be 5MB or smaller.",
+      "avatarTooLargeForAction": "The photo must be 5MB or smaller.",
+      "avatarUploading": "Uploading photo…",
+      "avatarUploadFailed": "Photo upload failed. Please try again.",
+      "avatarUploadSuccess": "Photo uploaded successfully.",
+      "photoAlt": "Profile photo",
+      "loadError": "Failed to load profile. Please try again.",
       "save": "Save Changes",
+      "saving": "Saving…",
       "saveSuccess": "Profile updated successfully",
       "delete": "Delete My Account",
       "genders": {
@@ -457,5 +432,82 @@
     "addError": "Failed to add item to wishlist",
     "removeError": "Failed to remove item from wishlist",
     "clearError": "Failed to clear wishlist"
+  },
+  "dashboard": {
+    "overviewStats": {
+      "retry": "Try again",
+      "stats": {
+        "statsLabel": "Store statistics",
+        "loading": "Loading...",
+        "totalError": "Couldn't load. Try again",
+        "currency": "{currency}",
+        "totalProducts": "Total products",
+        "totalOrders": "Total orders",
+        "totalCategories": "Total categories",
+        "totalRevenue": "Total revenue"
+      },
+      "allCategories": {
+        "title": "All Categories",
+        "products": "{count, plural, one {# Product} other {# Products}}",
+        "loading": "Loading categories...",
+        "empty": "There are no categories yet.",
+        "error": "We couldn't load the categories."
+      },
+      "topSelling": {
+        "title": "Top Selling Products",
+        "price": "({price} {currency})",
+        "sales": "{count, plural, one {<bold>#</bold> Sale} other {<bold>#</bold> Sales}}",
+        "loading": "Loading top selling products...",
+        "empty": "There are no sales yet.",
+        "error": "We couldn't load the top selling products."
+      },
+      "lowStock": {
+        "title": "Low Stock Products",
+        "stock": "{count, plural, one {# Product} other {# Products}}",
+        "loading": "Loading low stock products...",
+        "empty": "No products are low on stock.",
+        "error": "We couldn't load the low stock products."
+      }
+    },
+    "logoAlt": "Rose App",
+    "previewWebsite": "Preview website",
+    "breadcrumb": "Dashboard breadcrumb",
+    "breadcrumbRoot": "Dashboard",
+    "navigationLabel": "Dashboard navigation",
+    "userMenu": "User menu",
+    "fallbackUser": "Admin User",
+    "account": "Account",
+    "profile": "Profile",
+    "logout": "Log out",
+    "overviewDescription": "Manage your store catalog, categories, occasions, and products.",
+    "welcomeTitle": "Welcome to Rose Dashboard",
+    "welcomeDescription": "Use the navigation menu to browse and manage your store sections.",
+    "navigation": {
+      "overview": "Overview",
+      "categories": "Categories",
+      "occasions": "Occasions",
+      "products": "Products"
+    },
+    "breadcrumbLabels": {
+      "add": "Add",
+      "edit": "Edit",
+      "account": "Account"
+    }
+  },
+  "unauthorized": {
+    "metaTitle": "Unauthorized",
+    "title": "You are not authorized to access this page.",
+    "description": "If you think this is wrong, please contact the support.",
+    "homeAction": "Go to Homepage"
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "description": "We couldn’t find the page you are looking for, please make sure you are in the right path.",
+    "homeAction": "Go to Homepage"
+  },
+  "systemError": {
+    "title": "Oops, something went wrong!",
+    "description": "Something unexpected happened, please refresh the page or try again shortly.",
+    "retry": "Try again"
   }
 }

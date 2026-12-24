@@ -7,7 +7,5 @@ import { ActionError } from "../errors/action-error";
 export function useErrorMessage() {
   const t = useTranslations("account.errors");
 
-  return function getErrorMessage(error: Error): string {
-    return t(error instanceof ActionError ? error.code : "unknown");
-  };
+  return (error: unknown): string => t(error instanceof ActionError ? error.code : "unknown");
 }
