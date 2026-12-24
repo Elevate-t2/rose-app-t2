@@ -1,5 +1,5 @@
 export type ActionErrorCode =
-  "notConfigured" | "unauthenticated" | "network" | "badRequest" | "unknown";
+  "notConfigured" | "unauthenticated" | "forbidden" | "network" | "badRequest" | "unknown";
 
 export type ActionResult = { ok: true } | { ok: false; code: ActionErrorCode };
 

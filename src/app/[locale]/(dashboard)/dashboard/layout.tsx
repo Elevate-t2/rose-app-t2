@@ -3,10 +3,12 @@ import type { ReactNode } from "react";
 import { DashboardHeader } from "@/shared/components/dashboard/dashboard-header";
 import { DashboardMobileNav } from "@/shared/components/dashboard/dashboard-mobile-nav";
 import { DashboardSidebar } from "@/shared/components/dashboard/dashboard-sidebar";
+import { dashboardFontClassName } from "@/shared/lib/fonts/dashboard.font";
+import { cn } from "@/shared/lib/utils/tailwindcn.utils";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen overflow-x-hidden bg-bg-subtle">
+    <div className={cn("flex min-h-screen overflow-x-hidden bg-bg-subtle", dashboardFontClassName)}>
       <div className="hidden md:block">
         <DashboardSidebar />
       </div>

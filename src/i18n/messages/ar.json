@@ -375,6 +375,7 @@
     "errors": {
       "notConfigured": "الخدمة غير متاحة حاليًا. حاول مرة أخرى لاحقًا.",
       "unauthenticated": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.",
+      "forbidden": "ليس لديك صلاحية للقيام بهذا الإجراء.",
       "network": "تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.",
       "badRequest": "تم رفض الطلب. راجع البيانات التي أدخلتها وحاول مرة أخرى.",
       "unknown": "حدث خطأ ما. حاول مرة أخرى."
@@ -435,6 +436,41 @@
     "clearError": "فشل مسح قائمة المفضلة"
   },
   "dashboard": {
+    "overviewStats": {
+      "retry": "حاول مرة أخرى",
+      "stats": {
+        "statsLabel": "إحصائيات المتجر",
+        "loading": "جاري التحميل...",
+        "totalError": "تعذر التحميل. حاول مرة أخرى",
+        "currency": "{currency, select, EGP {ج.م} other {{currency}}}",
+        "totalProducts": "إجمالي المنتجات",
+        "totalOrders": "إجمالي الطلبات",
+        "totalCategories": "إجمالي التصنيفات",
+        "totalRevenue": "إجمالي الإيرادات"
+      },
+      "allCategories": {
+        "title": "كل التصنيفات",
+        "products": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
+        "loading": "جاري تحميل التصنيفات...",
+        "empty": "لا توجد تصنيفات حتى الآن.",
+        "error": "تعذر تحميل التصنيفات."
+      },
+      "topSelling": {
+        "title": "المنتجات الأكثر مبيعًا",
+        "price": "({price} {currency, select, EGP {ج.م} other {{currency}}})",
+        "sales": "{count, plural, one {<bold>#</bold> عملية بيع} two {<bold>#</bold> عمليتا بيع} few {<bold>#</bold> عمليات بيع} other {<bold>#</bold> عملية بيع}}",
+        "loading": "جاري تحميل المنتجات الأكثر مبيعًا...",
+        "empty": "لا توجد مبيعات حتى الآن.",
+        "error": "تعذر تحميل المنتجات الأكثر مبيعًا."
+      },
+      "lowStock": {
+        "title": "منتجات قليلة المخزون",
+        "stock": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
+        "loading": "جاري تحميل المنتجات قليلة المخزون...",
+        "empty": "لا توجد منتجات قليلة المخزون.",
+        "error": "تعذر تحميل المنتجات قليلة المخزون."
+      }
+    },
     "logoAlt": "تطبيق روز",
     "previewWebsite": "معاينة الموقع",
     "breadcrumb": "مسار التنقل في لوحة التحكم",
