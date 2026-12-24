@@ -5,10 +5,9 @@ import Image from "next/image";
 import { ImageIcon, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { useObjectUrl } from "@/shared/hooks/product-images/use-object-url";
 import type { ImageItem } from "@/shared/lib/types/dashboard/product-images";
 import { getImageName, shouldSkipImageOptimization } from "@/shared/lib/utils/product-images.util";
-
-import { NewFileThumbnail } from "./new-file-thumbnail";
 
 interface ImageThumbnailProps {
   item: ImageItem;
@@ -32,7 +31,11 @@ export function ImageThumbnail({
   // State
   const [isFailed, setIsFailed] = useState(false);
 
+  // Hooks
+  const fileUrl = useObjectUrl(item.kind === "new" ? item.file : null);
+
   // Variables
+  const src = item.kind === "new" ? fileUrl : item.url;
   const name = getImageName(item);
 
   return (
@@ -42,23 +45,21 @@ export function ImageThumbnail({
         type="button"
         aria-label={t("open", { name })}
         onClick={onOpen}
-        className="relative block size-16 overflow-hidden rounded-md border border-viewer-hairline bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-border-focus"
+        className="relative block size-16 overflow-hidden rounded-md border border-border-subtle bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-primary"
       >
-        {item.kind === "new" && <NewFileThumbnail file={item.file} />}
-
-        {item.kind === "existing" && isFailed && (
+        {isFailed && (
           <span aria-hidden="true" className="grid size-full place-items-center text-text-soft">
             <ImageIcon className="size-6" strokeWidth={1.25} />
           </span>
         )}
 
-        {item.kind === "existing" && !isFailed && (
+        {!isFailed && src && (
           <Image
-            src={item.url}
+            src={src}
             alt=""
             fill
             sizes="64px"
-            unoptimized={shouldSkipImageOptimization(item.url)}
+            unoptimized={shouldSkipImageOptimization(src)}
             className="object-cover"
             onError={() => setIsFailed(true)}
           />
@@ -74,7 +75,7 @@ export function ImageThumbnail({
         onClick={onRemove}
         className="group/remove absolute end-0 top-0 grid size-6 place-items-center rounded-full focus-visible:outline-none disabled:hidden"
       >
-        <span className="grid size-5 place-items-center rounded-full bg-background text-foreground shadow-sm transition-colors group-hover/remove:bg-bg-danger group-hover/remove:text-background group-focus-visible/remove:outline-2 group-focus-visible/remove:outline-field-border-focus">
+        <span className="grid size-5 place-items-center rounded-full bg-background text-foreground shadow-sm transition-colors group-hover/remove:bg-bg-danger group-hover/remove:text-background group-focus-visible/remove:outline-2 group-focus-visible/remove:outline-border-primary">
           <X aria-hidden="true" className="size-3" strokeWidth={2} />
         </span>
       </button>

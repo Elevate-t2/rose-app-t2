@@ -60,6 +60,3 @@ export interface FileSelectionResult {
 
 /** Internal: the upload field also shows chosen files, which have no URL until displayed. */
 export type ViewerSource = ViewerImage | { id: string; file: File; alt: string };
-
-export type PreviewState =
-  { status: "loading" } | { status: "ready"; url: string } | { status: "failed" };

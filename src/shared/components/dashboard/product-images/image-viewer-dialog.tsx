@@ -53,14 +53,14 @@ export function ImageViewerDialog({ open, title, onClose, children }: ImageViewe
           aria-describedby={undefined}
           onOpenAutoFocus={handleOpenAutoFocus}
           onCloseAutoFocus={handleCloseAutoFocus}
-          className="fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-233.25 flex-col gap-2.5 overflow-y-auto rounded-2xl bg-viewer-bg p-4 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 md:px-6 md:pt-6 md:pb-14"
+          className="fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-233.25 flex-col gap-2.5 overflow-y-auto rounded-2xl bg-bg-plain p-4 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 md:px-6 md:pt-6 md:pb-14"
         >
           {/* Accessible title */}
           <DialogTitle className="sr-only">{title}</DialogTitle>
 
           {/* Header */}
-          <div className="sticky top-0 z-10 flex justify-end bg-viewer-bg px-2.5 pb-3 md:pb-9">
-            <DialogClose className="grid size-6.25 place-items-center rounded-sm text-viewer-close/50 transition-colors hover:text-viewer-close focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-border-focus">
+          <div className="sticky top-0 z-10 flex justify-end bg-bg-plain px-2.5 pb-3 md:pb-9">
+            <DialogClose className="grid size-6.25 place-items-center rounded-sm text-text-plain/50 transition-colors hover:text-text-plain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-primary">
               <X aria-hidden="true" className="size-6.25" strokeWidth={1.5} />
               <span className="sr-only">{t("close")}</span>
             </DialogClose>

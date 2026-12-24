@@ -16,7 +16,7 @@ interface GalleryFooterProps {
 }
 
 const ARROW_CLASS_NAME =
-  "grid size-8.75 place-items-center rounded-full border border-viewer-arrow-border transition-colors hover:bg-viewer-arrow-border/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-border-focus";
+  "grid size-8.75 place-items-center rounded-full border border-border-primary-faint transition-colors hover:bg-bg-primary-fade focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-primary";
 
 // Footer: dots (or a "3 / 12" counter above 8 images) at the start, previous/next at the end.
 export function GalleryFooter({
@@ -49,15 +49,15 @@ export function GalleryFooter({
                 aria-current={isActive ? "true" : undefined}
                 onClick={() => onSelect(index)}
                 className={cn(
-                  "size-3.5 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-border-focus",
-                  isActive ? "bg-viewer-dot-active" : "bg-viewer-dot"
+                  "size-3.5 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-primary",
+                  isActive ? "bg-bg-primary-strong" : "bg-border-soft"
                 )}
               />
             );
           })}
         </div>
       ) : (
-        <p aria-live="polite" className="px-1.5 text-sm leading-none text-field-label tabular-nums">
+        <p aria-live="polite" className="px-1.5 text-sm leading-none text-text-plain tabular-nums">
           {t("counter", { current: currentIndex + 1, total })}
         </p>
       )}
@@ -72,7 +72,7 @@ export function GalleryFooter({
         >
           <ChevronLeft
             aria-hidden="true"
-            className="size-6.25 text-viewer-arrow-previous rtl:-scale-x-100"
+            className="size-6.25 text-text-primary-strong rtl:-scale-x-100"
             strokeWidth={2}
           />
         </button>
@@ -80,7 +80,7 @@ export function GalleryFooter({
         <button type="button" aria-label={t("next")} onClick={onNext} className={ARROW_CLASS_NAME}>
           <ChevronRight
             aria-hidden="true"
-            className="size-6.25 text-viewer-arrow rtl:-scale-x-100"
+            className="size-6.25 text-text-primary-strong rtl:-scale-x-100"
             strokeWidth={2}
           />
         </button>

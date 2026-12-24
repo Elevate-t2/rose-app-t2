@@ -30,7 +30,7 @@ export function ViewerImageArea({ source }: ViewerImageAreaProps) {
   const isUnavailable = !source || isFailed;
 
   return (
-    <div className="relative aspect-789/480 w-full overflow-hidden rounded-md border border-viewer-hairline">
+    <div className="relative aspect-789/480 w-full overflow-hidden rounded-md border border-border-subtle">
       {isUnavailable && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-text-soft">
           <ImageIcon aria-hidden="true" className="size-10" strokeWidth={1.25} />

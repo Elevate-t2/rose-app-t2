@@ -1,4 +1,4 @@
-import { THUMBNAIL_WIDTH } from "@/shared/lib/constants/product-images.constant";
+import { API_IMAGE_HOST } from "@/shared/lib/constants/image-host.constant";
 import type {
   FileRejection,
   FileSelectionResult,
@@ -8,18 +8,8 @@ import type {
 
 const BYTES_PER_MB = 1024 * 1024;
 
-let fallbackIdCounter = 0;
-
-export function createImageId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
-  }
-
-  fallbackIdCounter += 1;
-  return `image-${Date.now()}-${fallbackIdCounter}`;
-}
-
 // Two files are the same when name, size and lastModified all match.
+// Duplicates are rejected, so the key is also the id of a new image.
 export function getFileKey(file: File): string {
   return `${file.name}::${file.size}::${file.lastModified}`;
 }
@@ -36,14 +26,12 @@ export function getImageName(item: ImageItem): string {
   }
 }
 
-const OPTIMIZED_IMAGE_HOST = "rose-app.elevate-bootcamp.cloud";
-
 // next/image throws for hosts missing from next.config remotePatterns, and cannot optimise blob: URLs.
 export function shouldSkipImageOptimization(url: string): boolean {
   if (url.startsWith("/") && !url.startsWith("//")) return false;
 
   try {
-    return new URL(url).hostname !== OPTIMIZED_IMAGE_HOST;
+    return new URL(url).hostname !== API_IMAGE_HOST;
   } catch {
     return true;
   }
@@ -69,7 +57,6 @@ interface FileSelectionParams {
   accept: string[];
   maxSizeBytes: number;
   maxFiles?: number;
-  createId?: () => string;
 }
 
 // Pure selection rules: type → size → duplicate → max files. Valid files are kept, bad ones reported.
@@ -80,7 +67,6 @@ export function applyFileSelection({
   accept,
   maxSizeBytes,
   maxFiles,
-  createId = createImageId,
 }: FileSelectionParams): FileSelectionResult {
   const candidates = mode === "single" ? files.slice(0, 1) : files;
   const rejections: FileRejection[] = [];
@@ -101,7 +87,7 @@ export function applyFileSelection({
     }
   }
 
-  const toItem = (file: File): ImageItem => ({ kind: "new", id: createId(), file });
+  const toItem = (file: File): ImageItem => ({ kind: "new", id: getFileKey(file), file });
 
   if (mode === "single") {
     if (accepted.length === 0) return { next: null, removed: [], rejections };
@@ -116,38 +102,4 @@ export function applyFileSelection({
   if (added.length === 0) return { next: null, removed: [], rejections };
 
   return { next: [...value, ...added.map(toItem)], removed: [], rejections };
-}
-
-// Decodes a small version of the image so large files never render at full size in a thumbnail.
-export async function createThumbnailBlob(file: File, width = THUMBNAIL_WIDTH): Promise<Blob> {
-  const bitmap = await createImageBitmap(file, { resizeWidth: width, resizeQuality: "medium" });
-
-  try {
-    const canvas = document.createElement("canvas");
-    canvas.width = bitmap.width;
-    canvas.height = bitmap.height;
-
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("Canvas 2D context is unavailable");
-    context.drawImage(bitmap, 0, 0);
-
-    return await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob(
-        (blob) => (blob ? resolve(blob) : reject(new Error("Thumbnail encoding failed"))),
-        "image/webp",
-        0.8
-      );
-    });
-  } finally {
-    bitmap.close();
-  }
-}
-
-let thumbnailQueue: Promise<unknown> = Promise.resolve();
-
-// Runs thumbnail jobs one at a time so choosing many large files does not freeze the page.
-export function queueThumbnail(file: File, isCancelled: () => boolean): Promise<Blob | null> {
-  const job = thumbnailQueue.then(() => (isCancelled() ? null : createThumbnailBlob(file)));
-  thumbnailQueue = job.catch(() => null);
-  return job;
 }

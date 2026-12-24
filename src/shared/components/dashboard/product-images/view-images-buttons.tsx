@@ -25,7 +25,7 @@ const GALLERY_ICON_NODE: IconNode = [
 ];
 
 const BUTTON_CLASS_NAME =
-  "flex h-9.5 w-full items-center justify-start gap-1.5 rounded-md border border-viewer-hairline p-2.5 text-sm leading-none whitespace-nowrap text-field-link transition-colors hover:bg-bg-info-fade focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-border-focus md:w-auto";
+  "flex h-9.5 w-full items-center justify-start gap-1.5 rounded-md border border-border-subtle p-2.5 text-sm leading-none whitespace-nowrap text-text-info transition-colors hover:bg-bg-info-fade focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-primary md:w-auto";
 
 // Figma: Update Product. Row aligned to the inline end on desktop, stacked full width on mobile.
 export function ViewImagesButtons({ cover, gallery, className }: ViewImagesButtonsProps) {

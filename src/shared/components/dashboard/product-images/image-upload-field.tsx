@@ -24,7 +24,6 @@ import type {
 } from "@/shared/lib/types/dashboard/product-images";
 import {
   applyFileSelection,
-  createImageId,
   formatMegabytes,
   getImageName,
 } from "@/shared/lib/utils/product-images.util";
@@ -68,7 +67,7 @@ export function ImageUploadField({
   const t = useTranslations("dashboard.productImages");
 
   // State
-  const [rejections, setRejections] = useState<{ id: string; rejection: FileRejection }[]>([]);
+  const [rejections, setRejections] = useState<FileRejection[]>([]);
   const [viewer, setViewer] = useState<ViewerState>({ kind: "closed" });
 
   // Ref
@@ -107,7 +106,10 @@ export function ImageUploadField({
   // The rejection message wins over the form error until the next clean change.
   function getErrorLines(): ErrorLine[] {
     if (rejections.length > 0) {
-      return rejections.map(({ id, rejection }) => ({ id, message: formatRejection(rejection) }));
+      return rejections.map((rejection, index) => ({
+        id: `${rejection.kind}-${index}`,
+        message: formatRejection(rejection),
+      }));
     }
     return error ? [{ id: "form-error", message: error }] : [];
   }
@@ -120,7 +122,7 @@ export function ImageUploadField({
     if (files.length === 0) return;
 
     const result = applyFileSelection({ files, value, mode, accept, maxSizeBytes, maxFiles });
-    setRejections(result.rejections.map((rejection) => ({ id: createImageId(), rejection })));
+    setRejections(result.rejections);
 
     if (!result.next) return;
     result.removed.forEach((item) => onRemove?.(item));
@@ -176,16 +178,12 @@ export function ImageUploadField({
         htmlFor={inputId}
         className={cn(
           "text-sm leading-4.25 font-medium peer-disabled:opacity-100",
-          disabled
-            ? "text-field-label-disabled"
-            : hasError
-              ? "text-field-label-error"
-              : "text-field-label"
+          disabled ? "text-text-muted" : hasError ? "text-text-danger" : "text-text-plain"
         )}
       >
         {label}
         {required && (
-          <span aria-hidden="true" className="text-field-label-error">
+          <span aria-hidden="true" className="text-text-danger">
             {" *"}
           </span>
         )}
@@ -196,10 +194,10 @@ export function ImageUploadField({
         onClick={handleBoxClick}
         className={cn(
           "group flex h-12.5 items-center gap-3 rounded-md border px-4 transition-colors",
-          disabled && "cursor-not-allowed border-field-border-disabled bg-field-bg-disabled",
-          !disabled && hasError && "cursor-pointer border-field-border-error bg-field-bg",
+          disabled && "cursor-not-allowed border-transparent bg-bg-muted",
+          !disabled && hasError && "cursor-pointer border-border-danger bg-bg-plain",
           isDefaultState &&
-            "cursor-pointer border-field-border bg-field-bg hover:border-field-border-hover has-[input:focus-visible]:border-field-border-focus"
+            "cursor-pointer border-border-soft bg-bg-plain hover:border-border-default has-[input:focus-visible]:border-border-primary"
         )}
       >
         <input
@@ -221,7 +219,7 @@ export function ImageUploadField({
           <button
             type="button"
             onClick={handleReviewClick}
-            className="flex min-w-0 items-center gap-1 rounded-sm text-xs leading-3.75 text-field-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-border-focus"
+            className="flex min-w-0 items-center gap-1 rounded-sm text-xs leading-3.75 text-text-info focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-primary"
           >
             <ImageIcon aria-hidden="true" className="size-4.5 shrink-0" strokeWidth={1.25} />
             <span className="truncate">{t("review")}</span>
@@ -229,13 +227,13 @@ export function ImageUploadField({
         )}
 
         {!hasExisting && newItems.length === 1 && (
-          <span dir="auto" className="min-w-0 truncate text-xs leading-3.75 text-field-label">
+          <span dir="auto" className="min-w-0 truncate text-xs leading-3.75 text-text-plain">
             {getImageName(newItems[0])}
           </span>
         )}
 
         {!hasExisting && newItems.length > 1 && (
-          <span className="min-w-0 truncate text-xs leading-3.75 text-field-label">
+          <span className="min-w-0 truncate text-xs leading-3.75 text-text-plain">
             {t("imagesSelected", { count: newItems.length })}
           </span>
         )}
@@ -245,10 +243,10 @@ export function ImageUploadField({
           aria-hidden="true"
           className={cn(
             "ms-auto flex h-7.5 shrink-0 items-center gap-1.5 rounded-md text-sm leading-none whitespace-nowrap transition-colors",
-            disabled && "px-2.5 py-1.5 text-field-action-disabled",
-            !disabled && hasError && "px-2.5 py-1.5 text-field-action",
+            disabled && "px-2.5 py-1.5 text-text-muted",
+            !disabled && hasError && "px-2.5 py-1.5 text-text-primary-strong",
             isDefaultState &&
-              "text-field-action group-hover:px-2.5 group-hover:text-field-action-hover group-has-[input:focus-visible]:px-2.5 group-has-[input:focus-visible]:text-field-action"
+              "text-text-primary-strong group-hover:px-2.5 group-hover:text-text-primary group-has-[input:focus-visible]:px-2.5 group-has-[input:focus-visible]:text-text-primary-strong"
           )}
         >
           <Upload className="size-4.5" strokeWidth={1.67} />
@@ -261,7 +259,7 @@ export function ImageUploadField({
         <div
           id={errorId}
           role="alert"
-          className="flex flex-col gap-1 text-sm leading-4.25 text-field-error-text"
+          className="flex flex-col gap-1 text-sm leading-4.25 text-text-danger"
         >
           {errorLines.map((line) => (
             <p key={line.id}>{line.message}</p>

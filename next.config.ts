@@ -2,6 +2,8 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+import { API_IMAGE_HOST } from "./src/shared/lib/constants/image-host.constant";
+
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
@@ -10,12 +12,12 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "rose-app.elevate-bootcamp.cloud",
+        hostname: API_IMAGE_HOST,
         pathname: "/storage/**",
       },
       {
         protocol: "https",
-        hostname: "rose-app.elevate-bootcamp.cloud",
+        hostname: API_IMAGE_HOST,
         pathname: "/api/upload/**",
       },
     ],
