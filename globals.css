@@ -112,6 +112,7 @@
   --zinc-950: #09090b;
 
   /* dashboard accents (Figma: Overview) */
+  --purple-300: #c9a7f2;
   --purple-700: #753cbf;
   --green-700: #008961;
   --gold-500: #dfac16;
@@ -301,6 +302,9 @@
   --bg-companies-card: var(--zinc-700);
   --bg-heading-band: var(--zinc-700);
   --bg-overlay: color-mix(in srgb, var(--black) 50%, transparent);
+  --stat-products: var(--soft-pink-300);
+  --stat-categories: var(--purple-300);
+  --stat-revenue: var(--emerald-400);
 
   --bg-primary: var(--soft-pink-300);
   --bg-primary-saturated: var(--soft-pink-200);
