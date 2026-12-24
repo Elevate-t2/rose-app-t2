@@ -46,14 +46,14 @@ export async function TestimonialsSection() {
                         loop is seamless. Pauses on hover and under reduced-motion. */}
                     <ul className="animate-marquee flex w-max items-start gap-6 group-hover:[animation-play-state:paused] motion-reduce:animate-none">
                         {items.map((item) => (
-                            <li key={item.id} className="w-80 shrink-0">
+                            <li key={item.id} className="w-72 shrink-0 sm:w-80">
                                 <TestimonialCard {...item} />
                             </li>
                         ))}
 
                         {/* Duplicated set — hidden from assistive tech to avoid double reading */}
                         {items.map((item) => (
-                            <li key={`clone-${item.id}`} aria-hidden="true" className="w-80 shrink-0">
+                            <li key={`clone-${item.id}`} aria-hidden="true" className="w-72 shrink-0 sm:w-80">
                                 <TestimonialCard {...item} />
                             </li>
                         ))}

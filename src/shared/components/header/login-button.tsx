@@ -23,7 +23,7 @@ export function LoginButton() {
   return (
     <Button
       variant="ghost"
-      className="gap-2 hover:bg-transparent"
+      className="size-10 gap-2 p-0 hover:bg-transparent sm:size-auto sm:px-4 sm:py-2"
       aria-label={isAuthenticated ? t("account") : t("login")}
       onClick={() => router.push(isAuthenticated ? "/account-settings" : "/login")}
     >

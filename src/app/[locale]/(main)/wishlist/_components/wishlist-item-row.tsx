@@ -27,10 +27,12 @@ export function WishlistItemRow({
   onRemove,
   onExploreSimilar,
 }: WishlistItemRowProps) {
+  // Translation
   const t = useTranslations("wishlist");
 
+  // Variables
   const { product } = item;
-  const inStock = product.stock > 0;
+  const isInStock = product.stock > 0;
 
   // Same cart rule as the product card and details page
   const {
@@ -41,7 +43,7 @@ export function WishlistItemRow({
     isLoginPromptOpen,
     setIsLoginPromptOpen,
     handleAdd,
-  } = useCartItemAction({ productId: product.id, isOutOfStock: !inStock });
+  } = useCartItemAction({ productId: product.id, isOutOfStock: !isInStock });
 
   const pricing = getProductPricing(product);
 
@@ -50,14 +52,17 @@ export function WishlistItemRow({
   const ratingsCount = product.ratings ?? 0;
 
   return (
-    <li className="flex items-stretch justify-between gap-4 py-5 sm:gap-6">
+    <li className="flex flex-wrap items-stretch justify-between gap-4 py-5 sm:flex-nowrap sm:gap-6">
       <div className="relative h-[140px] w-[117px] shrink-0 overflow-hidden rounded-xl bg-bg-soft">
         <Image
           src={product.cover || LOGO}
           alt={product.title}
           fill
           sizes="117px"
-          className={cn("object-cover transition-opacity", inStock ? "opacity-100" : "opacity-60")}
+          className={cn(
+            "object-cover transition-opacity",
+            isInStock ? "opacity-100" : "opacity-60"
+          )}
         />
       </div>
 
@@ -66,10 +71,10 @@ export function WishlistItemRow({
           <span
             className={cn(
               "block text-xs font-medium",
-              inStock ? "text-text-success" : "text-text-danger"
+              isInStock ? "text-text-success" : "text-text-danger"
             )}
           >
-            {inStock ? t("inStock") : t("outOfStock")}
+            {isInStock ? t("inStock") : t("outOfStock")}
           </span>
 
           <h2 className="truncate text-base font-bold text-text-plain sm:text-lg">
@@ -93,14 +98,14 @@ export function WishlistItemRow({
           </span>
           <span className="text-xs font-semibold text-text-plain">{t("currency")}</span>
           {pricing.hasDiscount && (
-            <span className="text-xs text-text-muted line-through sm:text-sm ltr:ml-1 rtl:mr-1">
+            <span className="text-xs text-text-muted line-through sm:text-sm ms-1">
               {formatPrice(pricing.original)} {t("currency")}
             </span>
           )}
         </div>
       </div>
 
-      <div className="flex shrink-0 flex-col items-end justify-between py-0.5">
+      <div className="flex w-full shrink-0 flex-row-reverse items-center justify-between py-0.5 sm:w-auto sm:flex-col sm:items-end">
         <button
           type="button"
           aria-label={t("remove")}
@@ -115,7 +120,7 @@ export function WishlistItemRow({
           )}
         </button>
 
-        {inStock ? (
+        {isInStock ? (
           <Button
             variant="primary"
             size="sm"

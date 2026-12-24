@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
-import { X } from "lucide-react";
 import Image from "next/image";
-import { useOccasions } from "@/shared/hooks/product-filter/use-ossasion";
-import { Button } from "@/shared/ui/button";
-import { cn } from "@/shared/lib/utils/tailwindcn.utils";
+import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
+
+import { useOccasions } from "@/shared/hooks/product-filter/use-ossasion";
+import { cn } from "@/shared/lib/utils/tailwindcn.utils";
+import { Button } from "@/shared/ui/button";
 
 type OccasionFilterProps = {
   value: string | null;
@@ -14,42 +14,11 @@ type OccasionFilterProps = {
 };
 
 export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
+  // Translation
   const t = useTranslations("filters.occasion");
-  const observerTarget = useRef<HTMLDivElement>(null);
 
-  const {
-    data,
-    isLoading,
-    isError,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-  } = useOccasions();
-
-  const occasions = useMemo(() => {
-    return data?.pages.flatMap((page) => page.payload?.data ?? []) ?? [];
-  }, [data]);
-
-  useEffect(() => {
-    const target = observerTarget.current;
-
-    if (!target || !hasNextPage || isFetchingNextPage) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          fetchNextPage();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(target);
-
-    return () => observer.disconnect();
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+  // Query
+  const { data: occasions = [], isLoading, isError } = useOccasions();
 
   if (isLoading) {
     return <p className="text-sm text-text-muted">{t("loading")}</p>;
@@ -58,6 +27,9 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
   if (isError) {
     return <p className="text-sm text-text-danger">{t("error")}</p>;
   }
+
+  // Nothing to filter by
+  if (occasions.length === 0) return null;
 
   return (
     <section className="space-y-3 border-b border-border-plain pb-4">
@@ -77,7 +49,7 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
         {occasions.map((occasion) => {
           const isSelected = value === occasion.id;
 
@@ -88,9 +60,7 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
               onClick={() => onChange(isSelected ? null : occasion.id)}
               className={cn(
                 "relative aspect-[4/3] h-auto w-full overflow-hidden rounded-xl p-0",
-                isSelected
-                  ? "shadow-lg shadow-bg-primary/50"
-                  : "shadow-sm hover:shadow-none"
+                isSelected ? "shadow-lg shadow-bg-primary/50" : "shadow-sm hover:shadow-none"
               )}
             >
               {occasion.image && (
@@ -117,15 +87,6 @@ export function OccasionFilter({ value, onChange }: OccasionFilterProps) {
           );
         })}
       </div>
-
-      {hasNextPage && (
-        <div
-          ref={observerTarget}
-          className="py-2 text-center text-sm text-text-muted"
-        >
-          {isFetchingNextPage ? t("loadingMore") : ""}
-        </div>
-      )}
     </section>
   );
 }
