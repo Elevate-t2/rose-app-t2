@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { LoaderCircle, ShoppingCart, Star, Trash2 } from "lucide-react";
 
 import { LOGO } from "@/../public/assets";
+import { LoginPromptDialog } from "@/shared/components/cart/login-prompt-dialog";
+import { useCartItemAction } from "@/shared/hooks/cart/use-cart-item-action";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils/tailwindcn.utils";
 import { getProductPricing } from "@/shared/lib/utils/product";
@@ -31,8 +33,22 @@ export function WishlistItemRow({
   // Variables
   const { product } = item;
   const isInStock = product.stock > 0;
+
+  // Same cart rule as the product card and details page
+  const {
+    label: cartLabel,
+    isInCart,
+    isPending: isAddingToCart,
+    isDisabled: isCartDisabled,
+    isLoginPromptOpen,
+    setIsLoginPromptOpen,
+    handleAdd,
+  } = useCartItemAction({ productId: product.id, isOutOfStock: !isInStock });
+
   const pricing = getProductPricing(product);
-  const rating = product.rating ?? 0;
+
+  // One decimal, e.g. 3.666… → 3.7, 4.0 → 4
+  const rating = Number((product.rating ?? 0).toFixed(1));
   const ratingsCount = product.ratings ?? 0;
 
   return (
@@ -108,11 +124,17 @@ export function WishlistItemRow({
           <Button
             variant="primary"
             size="sm"
-            disabled
-            className="flex h-9 items-center gap-2 rounded-lg bg-bg-primary px-4 text-xs font-medium text-text-inverse opacity-60 shadow-none sm:text-sm"
+            disabled={isCartDisabled}
+            aria-busy={isAddingToCart}
+            onClick={handleAdd}
+            className="flex h-9 cursor-pointer items-center gap-2 rounded-lg bg-bg-primary px-4 text-xs font-medium text-text-inverse shadow-none disabled:opacity-60 sm:text-sm"
           >
-            <ShoppingCart className="size-4" />
-            {t("addToCart")}
+            {isAddingToCart ? (
+              <LoaderCircle className="size-4 animate-spin" />
+            ) : (
+              <ShoppingCart className="size-4" />
+            )}
+            {isInCart ? cartLabel : t("addToCart")}
           </Button>
         ) : (
           <Button
@@ -125,6 +147,8 @@ export function WishlistItemRow({
           </Button>
         )}
       </div>
+
+      <LoginPromptDialog isOpen={isLoginPromptOpen} onOpenChange={setIsLoginPromptOpen} />
     </li>
   );
 }

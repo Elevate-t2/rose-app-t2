@@ -1,6 +1,6 @@
 import "server-only";
 
-import { authorizedFetch } from "@/app/[locale]/account/lib/server/authorized-fetch";
+import { authorizedFetch } from "@/app/[locale]/(main)/account/lib/server/authorized-fetch";
 import type { PaginatedPayload } from "@/types/product";
 import type { Order, OrdersResult } from "../types/order";
 
