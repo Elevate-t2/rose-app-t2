@@ -53,6 +53,7 @@ export function MostPopularTabs({
                     value={activeId}
                     onValueChange={setActiveId}
                     dir={locale === "ar" ? "rtl" : "ltr"}
+                    className="max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                     <TabsList>
                         {occasions.map((occasion) => (
@@ -93,7 +94,7 @@ export function MostPopularTabs({
             {/* View more */}
             <div className="mt-8 flex justify-end">
                 <Link
-                    href="/product"
+                    href="/products"
                     className="inline-flex items-center gap-1 text-base font-semibold leading-none text-text-primary-strong hover:text-text-primary"
                 >
                     {viewMoreLabel}

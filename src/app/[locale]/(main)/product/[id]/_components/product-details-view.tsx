@@ -21,8 +21,8 @@ export default function ProductDetailsView({
   relatedProductsTitle,
 }: ProductDetailsViewProps) {
   return (
-    <div className="container mx-auto px-8 py-12">
-      <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-2">
+    <div className="container mx-auto px-4 py-8 sm:px-8 sm:py-12">
+      <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
         <ProductImageGallery product={product} />
         <ProductInformation product={product} />
       </div>
