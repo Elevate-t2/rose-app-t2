@@ -6,8 +6,8 @@ import { toast } from "sonner";
 
 import { useRouter } from "@/i18n/navigation";
 import { updateProfileAction } from "../../actions/account.action";
-import { ActionError } from "../../errors/action-error";
-import { useErrorMessage } from "../../hooks/use-error-message";
+import { ActionError } from "@/shared/lib/errors/action-error";
+import { useErrorMessage } from "@/shared/lib/hooks/use-error-message";
 import type { UpdateProfileBody } from "../../types/account";
 
 export function useUpdateProfileMutation() {

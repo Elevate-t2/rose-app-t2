@@ -4,8 +4,8 @@ import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { deleteAccountAction } from "../../actions/account.action";
-import { ActionError } from "../../errors/action-error";
-import { useErrorMessage } from "../../hooks/use-error-message";
+import { ActionError } from "@/shared/lib/errors/action-error";
+import { useErrorMessage } from "@/shared/lib/hooks/use-error-message";
 
 export function useDeleteAccountMutation() {
   const getErrorMessage = useErrorMessage();
