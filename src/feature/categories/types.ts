@@ -1,15 +1,14 @@
 export type Category = {
-  immutable: boolean | undefined;
   id: string;
   title: string;
   description: string | null;
   image: string | null;
+  immutable: boolean;
   createdAt: string;
   updatedAt: string;
   subCategories: { id: string; title: string }[];
   _count: { products: number };
 };
-
 
 export type CategoriesResponse = {
   status: boolean;
@@ -20,4 +19,6 @@ export type CategoriesResponse = {
   };
 };
 
-export type ActionResult = { success: boolean; message: string };
+export type CategoriesQuery = { page: number; limit: number; search?: string };
+
+export type CategoryFormValues = { title: string; image?: File };

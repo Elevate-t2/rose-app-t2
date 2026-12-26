@@ -62,7 +62,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body className={fontClass} suppressHydrationWarning>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider >
           <AppProviders>
             {children}
           </AppProviders>

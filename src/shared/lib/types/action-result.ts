@@ -1,0 +1,1 @@
+export type ActionResult = { isSuccess: boolean; apiMessage?: string };

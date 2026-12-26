@@ -1,5 +1,10 @@
-import { CategoriesTable } from "./categories-table";
+import { CategoriesList } from "@/feature/categories/component/categories-list";
+import { Suspense } from "react";
 
 export default function CategoriesPage() {
-  return <CategoriesTable />;
+  return (
+    <Suspense>
+      <CategoriesList />
+    </Suspense>
+  );
 }

@@ -1,21 +1,19 @@
-import { CategoryForm } from "../category-form";
-import { PageBreadcrumb } from "../page-breadcrumb";
+import { getTranslations } from "next-intl/server";
+import { FormPageLayout } from "@/shared/ui/form-page-layout";
+import { CategoryForm } from "@/feature/categories/component/category-form";
+export default async function NewCategoryPage() {
+  const t = await getTranslations("DashboardCategories");
 
-export default function NewCategoryPage() {
   return (
-    <>
-      <PageBreadcrumb
-        items={[
-          { label: "Dashboard", href: "/dashboard" },
-          { label: "Categories", href: "/dashboard/categories" },
-          { label: "Add Category" },
-        ]}
-      />
-
-      <div className="space-y-4 p-4 sm:p-6">
-        <h1 className="text-lg font-semibold sm:text-xl">Add a New Category</h1>
-        <CategoryForm />
-      </div>
-    </>
+    <FormPageLayout
+      title={t("addTitle")}
+      breadcrumbItems={[
+        { label: t("breadcrumbDashboard"), href: "/dashboard" },
+        { label: t("breadcrumbCategories"), href: "/dashboard/categories" },
+        { label: t("breadcrumbAdd") },
+      ]}
+    >
+      <CategoryForm />
+    </FormPageLayout>
   );
 }

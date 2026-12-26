@@ -9,5 +9,8 @@ export default getRequestConfig(async ({ requestLocale }) => {
     ? requestedLocale
     : routing.defaultLocale;
 
-  return { locale, messages: (await import(`./messages/${locale}.json`)).default };
+  const messages = (await import(`./messages/${locale}.json`)).default;
+  console.log("[i18n request]", { locale, messageKeys: Object.keys(messages) });
+
+  return { locale, messages };
 });
